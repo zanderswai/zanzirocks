@@ -2,7 +2,7 @@ const postcards = [
   {
     id: "stonetown",
     location: "Stone Town",
-    quote: "The spice of life is in Stonetown alleys.",
+    quote: "Clove smoke and carved doors in the Stone Town lanes.",
     image:
       "https://images.unsplash.com/photo-1644968519459-884c0c8b47d4?q=80&w=2671&auto=format&fit=crop",
     rotate: "-2deg",
@@ -10,8 +10,8 @@ const postcards = [
   },
   {
     id: "serengeti",
-    location: "Serengeti Wild",
-    quote: "Where the horizon never truly ends.",
+    location: "Serengeti",
+    quote: "Grass to the horizon, and the herds moving through it.",
     image:
       "https://images.unsplash.com/photo-1721840432289-d0041522103d?q=80&w=2670&auto=format&fit=crop",
     rotate: "3deg",
@@ -19,8 +19,8 @@ const postcards = [
   },
   {
     id: "coral",
-    location: "Coral Reefs",
-    quote: "Azure dreams and quiet tides.",
+    location: "Mnemba reef",
+    quote: "Low tide on the reef, an hour from the beach.",
     image:
       "https://plus.unsplash.com/premium_photo-1670349272577-58ee4aad079b?q=80&w=2574&auto=format&fit=crop",
     rotate: "-1deg",
@@ -28,78 +28,46 @@ const postcards = [
   },
   {
     id: "camp",
-    location: "Luxury Outpost",
-    quote: "Sundowners under a billion stars.",
+    location: "Tented camp",
+    quote: "Lanterns on at the tented camp after the evening drive.",
     image:
       "https://images.unsplash.com/photo-1527871899604-f1425bcce779?q=80&w=2670&auto=format&fit=crop",
     rotate: "2deg",
     offset: true,
-  },
-  {
-    id: "coral",
-    location: "Coral Reefs",
-    quote: "Azure dreams and quiet tides.",
-    image:
-      "https://plus.unsplash.com/premium_photo-1670349272577-58ee4aad079b?q=80&w=2574&auto=format&fit=crop",
-    rotate: "-1deg",
-    offset: false,
-  },
-  {
-    id: "camp",
-    location: "Luxury Outpost",
-    quote: "Sundowners under a billion stars.",
-    image:
-      "https://images.unsplash.com/photo-1527871899604-f1425bcce779?q=80&w=2670&auto=format&fit=crop",
-    rotate: "2deg",
-    offset: true,
-  },
-  {
-    id: "coral",
-    location: "Coral Reefs",
-    quote: "Azure dreams and quiet tides.",
-    image:
-      "https://plus.unsplash.com/premium_photo-1670349272577-58ee4aad079b?q=80&w=2574&auto=format&fit=crop",
-    rotate: "-1deg",
-    offset: false,
   },
 ] as const;
 
 export default function PostcardsSection() {
   return (
-    <section className="mb-32 md:mb-48">
-      <div className="flex justify-between items-end mb-24">
-        <div>
-          <h2 className="text-5xl font-headline mb-4">Sightseeing postcards</h2>
-          <p className="text-on-surface-variant font-normal">
-            Hover to bring the memories to life.
-          </p>
-        </div>
-        <span className="font-label text-outline text-xs hidden md:block font-medium">
-          Vintage archives // vol 01
-        </span>
+    <section className="py-20 md:py-28">
+      <div className="mb-10 md:mb-12 max-w-2xl">
+        <h2 className="font-headline text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+          Postcards from the road
+        </h2>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 place-items-center justify-items-center gap-10">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
         {postcards.map(({ id, location, quote, image, rotate, offset }) => (
           <div
             key={id}
-            className={`relative group cursor-pointer ${offset ? "pt-8 md:pt-12" : ""}`}
+            className={offset ? "md:pt-8" : ""}
           >
             <div
-              className="bg-white p-3 pb-8 shadow-lg transition-[color,background-color,border-color,opacity,transform] duration-300 group-hover:rotate-0"
+              className="bg-[#f4efe6] p-3 pb-5 rounded-sm shadow-md shadow-black/30"
               style={{ rotate }}
             >
-              <div className="overflow-hidden aspect-[3/4] mb-4">
+              <div className="overflow-hidden aspect-[3/4] mb-4 bg-[#e4ddd0]">
                 <img
                   alt={location}
                   className="w-full h-full object-cover postcard-filter"
+                  loading="lazy"
                   src={image}
                 />
               </div>
-              <p className="font-handwritten text-surface-dim text-xl leading-none text-center px-2">
+              <p className="font-headline text-[#2b2620] text-base md:text-lg leading-snug px-1">
                 {quote}
               </p>
-              <div className="mt-4 border-t border-black/10 pt-2 font-headline text-surface-dim text-right pr-2 text-xs">
+              <div className="mt-3 border-t border-black/10 pt-2 font-mono text-[#6b6355] text-xs px-1">
                 {location}
               </div>
             </div>

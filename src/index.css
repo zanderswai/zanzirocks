@@ -330,9 +330,17 @@
   white-space: nowrap;
 }
 
+.map-tooltip-coords {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #8c8374;
+  white-space: nowrap;
+}
+
 .map-tooltip-tag {
   display: block;
   font-size: 12px;
-  color: #8c8374;
+  color: #b5ac9c;
   white-space: nowrap;
 }

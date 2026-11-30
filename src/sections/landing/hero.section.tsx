@@ -1,40 +1,49 @@
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { RiSearchLine } from "@remixicon/react";
+import { RiArrowRightLine, RiWhatsappLine } from "@remixicon/react";
 
 export default function HeroSection() {
   return (
-    <section className="relative w-full h-screen flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0">
-        <img
-          alt="Savannah Sunrise"
-          className="w-full h-full object-cover"
-          src="/images/wallpaper.jpg"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-surface/0 via-surface/10 to-background" />
-      </div>
+    <section className="relative w-full min-h-[640px] h-svh overflow-hidden">
+      <img
+        alt="A catamaran anchored off a sandbank in the Zanzibar channel"
+        className="absolute inset-0 w-full h-full object-cover"
+        src="/images/wallpaper.jpg"
+      />
+      {/* Darken only the lower water where the copy sits */}
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
 
-      <div className="relative z-10 text-center px-4 max-w-4xl">
-        <span className="font-label text-primary mb-6 block text-xs">
-          A legacy of adventure
-        </span>
-        <h1 className="text-6xl md:text-7xl font-headline font-medium text-white mb-12 tracking-tight leading-none text-shadow-hero">
-          Unearth the <br />
-          <span className="text-stroke-primary font-normal">
-            Extraordinary
-          </span>
+      <div className="relative z-10 h-full max-w-6xl mx-auto px-6 md:px-8 flex flex-col justify-end pb-16 md:pb-24">
+        <p className="font-mono text-xs text-on-surface/70 mb-4">
+          6°10′S 39°12′E · Stone Town, Zanzibar
+        </p>
+        <h1 className="font-headline font-normal text-white text-[2.5rem] leading-[1.05] md:text-7xl md:leading-[1.02] tracking-[-0.02em] md:tracking-[-0.03em] max-w-3xl">
+          Safaris and island days across Tanzania
         </h1>
-
-        <div className="max-w-2xl mx-auto bg-surface-container/60 backdrop-blur-xl p-2 rounded-xl flex flex-col md:flex-row items-center gap-2 border border-outline-variant/30 shadow-lg">
-          <div className="flex-1 w-full px-4 flex items-center gap-3 md:border-r border-outline-variant/30">
-            <RiSearchLine className="text-primary shrink-0" />
-            <Input
-              className="bg-transparent border-none shadow-none focus-visible:ring-0 text-on-surface placeholder:text-outline font-body text-sm h-auto py-2"
-              placeholder="Explore destinations..."
-            />
-          </div>
-          <Button className="w-full md:w-auto bg-primary text-on-primary hover:bg-primary-container text-xs font-medium px-10">
-            Discover
+        <p className="mt-6 max-w-xl text-base md:text-lg text-on-surface/80 leading-relaxed">
+          Fixed-price trips run from Stone Town: the Serengeti, Ngorongoro, Tarangire and
+          Nyerere, then the beaches and reefs of Zanzibar and Mafia. Day trips from $550, six-day
+          journeys from $2,555.
+        </p>
+        <div className="mt-8 flex flex-col sm:flex-row gap-3">
+          <Button
+            asChild
+            className="h-11 px-5 rounded-lg bg-primary text-on-primary hover:bg-primary-fixed text-sm font-medium transition-colors"
+          >
+            <Link to="/packages">
+              Browse packages
+              <RiArrowRightLine className="size-4" />
+            </Link>
+          </Button>
+          <Button
+            asChild
+            variant="ghost"
+            className="h-11 px-5 rounded-lg text-on-surface hover:bg-white/10 border border-white/15 text-sm font-medium transition-colors"
+          >
+            <a href="https://wa.me/+255750908776" target="_blank" rel="noreferrer">
+              <RiWhatsappLine className="size-4" />
+              Plan on WhatsApp
+            </a>
           </Button>
         </div>
       </div>

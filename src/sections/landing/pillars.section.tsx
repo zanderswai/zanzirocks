@@ -7,13 +7,13 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import {
   RiArrowLeftLine,
   RiArrowRightLine,
   RiArrowRightSLine,
 } from "@remixicon/react";
 import { cn } from "@/lib/utils";
+import { formatCoords, PLACE_COORDS } from "@/lib/coords";
 
 type DestinationType = "safari" | "island" | "gateway";
 
@@ -32,7 +32,7 @@ const destinations: Destination[] = [
   {
     id: "zanzibar",
     name: "Zanzibar Island",
-    heroTag: "Your Gateway to Everything",
+    heroTag: "Stone Town, beaches and the flights to every park",
     description:
       "Your base for every adventure in Tanzania. UNESCO Stone Town, Indian Ocean beaches, spice tours — and direct fly-in connections to every safari in our collection.",
     highlights: [
@@ -48,7 +48,7 @@ const destinations: Destination[] = [
   {
     id: "nyerere",
     name: "Nyerere National Park",
-    heroTag: "Africa's Largest National Park",
+    heroTag: "Africa's largest national park",
     description:
       "Wilder, less crowded, and 45 minutes from Zanzibar by air. The Rufiji River winds through elephant country, and boat safaris bring you face to face with hippos and crocodiles.",
     highlights: [
@@ -64,7 +64,7 @@ const destinations: Destination[] = [
   {
     id: "serengeti",
     name: "Serengeti National Park",
-    heroTag: "The Great Migration",
+    heroTag: "Home of the great migration",
     description:
       "The greatest wildlife spectacle on earth. Endless golden plains, the Big Five at every turn, and a wildebeest migration that rewrites the map with each passing season.",
     highlights: [
@@ -80,7 +80,7 @@ const destinations: Destination[] = [
   {
     id: "ngorongoro",
     name: "Ngorongoro Crater",
-    heroTag: "The World's Largest Intact Caldera",
+    heroTag: "The world's largest intact caldera",
     description:
       "A world unto itself. The 100-square-mile caldera cradles a permanent community of lions, elephants, flamingos, and the rare black rhino — all accessible in a single half-day descent.",
     highlights: [
@@ -96,7 +96,7 @@ const destinations: Destination[] = [
   {
     id: "tarangire",
     name: "Tarangire National Park",
-    heroTag: "Land of the Giants",
+    heroTag: "Elephant herds and baobabs",
     description:
       "Follow the elephants. Hundreds strong, moving through ancient baobab forests beside the Tarangire River — the dry-season lifeline that draws every creature in northern Tanzania.",
     highlights: [
@@ -112,7 +112,7 @@ const destinations: Destination[] = [
   {
     id: "lake-manyara",
     name: "Lake Manyara",
-    heroTag: "The Jewel of the Rift Valley",
+    heroTag: "A lake at the foot of the Rift Valley",
     description:
       "Famous for tree-climbing lions and flamingo flocks that turn the lake pink. The dramatic Rift Valley escarpment drops into dense groundwater forest — 500+ bird species call it home.",
     highlights: [
@@ -128,7 +128,7 @@ const destinations: Destination[] = [
   {
     id: "mafia-island",
     name: "Mafia Island",
-    heroTag: "Swim With Giants",
+    heroTag: "Swim with whale sharks",
     description:
       "Swim alongside whale sharks — the world's largest fish — in the marine-protected waters of Mafia Island. The bucket-list moment that starts with a 50-minute scenic flight from Zanzibar.",
     highlights: [
@@ -144,9 +144,9 @@ const destinations: Destination[] = [
 ];
 
 const TYPE_LABELS: Record<DestinationType, string> = {
-  safari: "Safari Destination",
-  island: "Island Experience",
-  gateway: "Gateway City",
+  safari: "Safari",
+  island: "Island",
+  gateway: "Gateway",
 };
 
 // ─── Dot ──────────────────────────────────────────────────────────────────────
@@ -157,8 +157,8 @@ function Dot({ active, onClick }: { active: boolean; onClick: () => void }) {
       onClick={onClick}
       aria-label="Go to slide"
       className={cn(
-        "rounded-full bg-white/40 hover:bg-white/70 transition-[color,background-color,border-color,opacity,transform] duration-300",
-        active ? "w-6 h-1.5 bg-primary hover:bg-primary" : "size-1.5",
+        "h-1.5 rounded-full bg-white/40 hover:bg-white/70 transition-colors duration-200",
+        active ? "w-6 bg-white hover:bg-white" : "w-1.5",
       )}
     />
   );
@@ -184,20 +184,19 @@ export default function PillarsSection() {
   }, [api]);
 
   return (
-    <section className="mb-32 md:mb-48">
+    <section className="py-20 md:py-28">
       {/* Heading */}
-      <div className="text-center mb-16">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label text-xs mb-6"
-        >
-          The pillars of experience
-        </Badge>
-        <h2 className="font-headline text-5xl">Choose your horizon</h2>
+      <div className="mb-10 md:mb-12 max-w-2xl">
+        <h2 className="font-headline text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+          Seven places, one country
+        </h2>
+        <p className="mt-4 text-base text-on-surface-variant">
+          Four northern parks, one wild southern one, and two islands in the Indian Ocean.
+        </p>
       </div>
 
       {/* Carousel */}
-      <div className="relative rounded-xl overflow-hidden">
+      <div className="relative rounded-2xl overflow-hidden">
         <Carousel setApi={setApi} opts={{ loop: true }} className="w-full">
           {/* -ml-0 / pl-0 strip the default gutters for full-bleed slides */}
           <CarouselContent className={cn(SLIDE_H, "-ml-0")}>
@@ -221,16 +220,14 @@ export default function PillarsSection() {
 
                 {/* Slide content */}
                 <div className="absolute inset-0 flex flex-col justify-end px-8 md:px-16 pb-28 md:pb-32 max-w-3xl">
-                  <Badge
-                    variant="outline"
-                    className="w-fit border-primary/50 text-primary font-label text-xs mb-5"
-                  >
-                    {TYPE_LABELS[dest.type]}
-                  </Badge>
+                  <p className="font-mono text-xs text-white/70 mb-4">
+                    {TYPE_LABELS[dest.type]} · {formatCoords(PLACE_COORDS[dest.id === "mafia-island" ? "mafia" : dest.id] ?? [0, 0])}
+                  </p>
 
-                  <h3 className="font-headline text-5xl md:text-7xl text-white leading-none mb-5">
-                    {dest.heroTag}
+                  <h3 className="font-headline text-4xl md:text-6xl text-white leading-[1.05] tracking-[-0.02em]">
+                    {dest.name}
                   </h3>
+                  <p className="mt-2 mb-5 font-headline text-xl md:text-2xl text-white/80">{dest.heroTag}</p>
 
                   <p className="text-white/70 text-sm md:text-base font-normal leading-relaxed mb-6 max-w-lg">
                     {dest.description}
@@ -241,9 +238,9 @@ export default function PillarsSection() {
                     {dest.highlights.map((h, i) => (
                       <li
                         key={i}
-                        className="flex items-center gap-2.5 text-[13px] text-white/60 font-label font-medium"
+                        className="flex items-center gap-2.5 text-sm text-white/70"
                       >
-                        <span className="size-1.5 rounded-full bg-primary shrink-0" />
+                        <span className="size-1 rounded-full bg-white/50 shrink-0" />
                         {h}
                       </li>
                     ))}
@@ -251,7 +248,7 @@ export default function PillarsSection() {
 
                   <Button
                     asChild
-                    className="w-fit bg-primary text-on-primary hover:bg-primary-container font-medium text-xs px-8 gap-2"
+                    className="w-fit h-10 px-4 rounded-lg bg-primary text-on-primary hover:bg-primary-fixed text-sm font-medium gap-2 transition-colors"
                   >
                     <Link to={dest.href}>
                       Explore {dest.name}
@@ -266,7 +263,7 @@ export default function PillarsSection() {
           {/* Bottom navigation bar */}
           <div className="absolute bottom-0 inset-x-0 flex items-center justify-between px-8 md:px-16 py-6 z-10">
             {/* Slide counter */}
-            <span className="font-label text-[13px] text-white/40 font-medium tabular-nums select-none">
+            <span className="font-mono text-xs text-white/60 tabular-nums select-none">
               {String(current + 1).padStart(2, "0")}
               <span className="mx-2 text-white/20">/</span>
               {String(count).padStart(2, "0")}
@@ -289,7 +286,7 @@ export default function PillarsSection() {
                 variant="outline"
                 size="icon-sm"
                 onClick={() => api?.scrollPrev()}
-                className="rounded-full border-white/20 bg-white/10 text-white hover:bg-white/25 hover:text-white backdrop-blur-sm"
+                className="rounded-lg border-white/20 bg-black/30 text-white hover:bg-black/50 hover:text-white"
                 aria-label="Previous destination"
               >
                 <RiArrowLeftLine />
@@ -298,7 +295,7 @@ export default function PillarsSection() {
                 variant="outline"
                 size="icon-sm"
                 onClick={() => api?.scrollNext()}
-                className="rounded-full border-white/20 bg-white/10 text-white hover:bg-white/25 hover:text-white backdrop-blur-sm"
+                className="rounded-lg border-white/20 bg-black/30 text-white hover:bg-black/50 hover:text-white"
                 aria-label="Next destination"
               >
                 <RiArrowRightLine />
