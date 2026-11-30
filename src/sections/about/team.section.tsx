@@ -23,8 +23,8 @@ const TEAM: TeamMember[] = [
     firstName: "Alexander",
     role: "Co-Founder · Operations",
     bio: "Born and raised in Tanzania, Alexander has spent his life learning this country's parks, rhythms, and people. He built ZanziRocks on a single principle: that a great safari should feel effortless from the first message to the final drive.",
-    image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800&auto=format&fit=crop",
-    imageAlt: "Alexander Swai — Co-Founder, ZanziRocks",
+    image: "/images/team/alexander-swai.jpg",
+    imageAlt: "Alexander Swai, co-founder of ZanziRocks, in a black shirt",
     accentClass: "from-black/20",
     social: {
       platform: "linkedin",
@@ -38,8 +38,8 @@ const TEAM: TeamMember[] = [
     firstName: "Divine",
     role: "Co-Founder · Brand & Experience",
     bio: "Divine shapes how ZanziRocks shows up in the world — from the first piece of content you see to the last detail of your stay. If something feels considered, that's by design.",
-    image: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=800&auto=format&fit=crop",
-    imageAlt: "Divine — Co-Founder, ZanziRocks",
+    image: "/images/team/divine.jpg",
+    imageAlt: "Divine, co-founder of ZanziRocks, on the bow of a dhow off Stone Town",
     accentClass: "from-black/20",
     social: {
       platform: "instagram",
