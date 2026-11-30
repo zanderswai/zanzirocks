@@ -20,7 +20,7 @@ export default function TarangireBaobabSection() {
         <div className="absolute inset-0 bg-black/50" />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-8">
           <p className="font-label text-xs text-primary/70 mb-4">The baobab forests</p>
-          <h2 className="font-headline text-white leading-tight max-w-2xl text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+          <h2 className="font-headline text-white leading-tight max-w-2xl text-4xl md:text-5xl tracking-[-0.02em]">
 Baobabs older than most cities
 </h2>
           <p className="text-white/55 text-sm font-normal max-w-lg mt-6 leading-relaxed">

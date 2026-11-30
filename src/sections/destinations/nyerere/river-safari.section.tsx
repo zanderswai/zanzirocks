@@ -68,7 +68,7 @@ export default function NyerereRiverSafariSection() {
         <div className="bg-surface-container-low flex flex-col justify-center px-8 md:px-12 py-12 gap-8">
           <div>
             <p className="font-mono text-xs text-outline mb-4">Signature experiences</p>
-            <h2 className="font-headline leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+            <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
 By boat on the Rufiji
 </h2>
           </div>

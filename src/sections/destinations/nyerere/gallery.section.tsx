@@ -232,7 +232,7 @@ export default function NyerereGallerySection() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-10">
         <div>
           <p className="font-mono text-xs text-outline mb-4">In the Field</p>
-          <h2 className="font-headline leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+          <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
 Nyerere, as guests saw it
 </h2>
         </div>

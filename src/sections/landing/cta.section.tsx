@@ -16,7 +16,7 @@ export default function CTASection() {
       </div>
 
       <div className="relative z-10 text-center max-w-3xl mx-auto px-4">
-        <h2 className="font-headline font-medium text-white mb-10 leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+        <h2 className="font-headline font-medium text-white mb-10 leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
           Define your <br />
           <span className="font-normal">own legacy.</span>
         </h2>

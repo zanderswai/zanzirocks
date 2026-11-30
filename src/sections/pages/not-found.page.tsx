@@ -26,8 +26,8 @@ This page isn't here
 </h1>
 
         <p className="text-on-surface-variant text-sm md:text-base font-normal leading-relaxed mb-10 max-w-sm">
-          This page isn't here yet — but it's coming. Like the Great Migration,
-          some things arrive exactly when they're meant to.
+          The link may be old or the page may still be in progress. The trips
+          and places are all a click away from home.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4">

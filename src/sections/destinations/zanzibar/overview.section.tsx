@@ -34,7 +34,7 @@ export default function ZanzibarOverviewSection() {
         <div className="lg:sticky lg:top-24">
           <p className="font-mono text-xs text-outline mb-4">The Island</p>
 
-          <h2 className="font-headline leading-tight mb-8 text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+          <h2 className="font-headline leading-tight mb-8 text-4xl md:text-5xl tracking-[-0.02em]">
 More than a beach
 </h2>
 

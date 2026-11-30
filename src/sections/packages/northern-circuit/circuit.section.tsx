@@ -56,7 +56,7 @@ export default function NorthernCircuitSection() {
     <section className="mb-32 md:mb-48">
       <div className="mb-14">
         <p className="font-mono text-xs text-outline mb-4">The Circuit</p>
-        <h2 className="font-headline leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+        <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
 Arusha → Tarangire → Serengeti → Ngorongoro
 </h2>
         <p className="text-on-surface-variant text-sm font-normal mt-4 max-w-xl leading-relaxed">

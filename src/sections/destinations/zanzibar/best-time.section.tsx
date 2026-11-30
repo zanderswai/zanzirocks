@@ -41,7 +41,7 @@ export default function ZanzibarBestTimeSection() {
       {/* Header */}
       <div className="text-center mb-14">
         <p className="font-mono text-xs text-outline mb-4">Plan your visit</p>
-        <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+        <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl tracking-[-0.02em]">
 When to come to Zanzibar
 </h2>
         <p className="text-on-surface-variant text-sm font-normal max-w-md mx-auto leading-relaxed">

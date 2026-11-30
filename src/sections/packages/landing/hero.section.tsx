@@ -14,7 +14,7 @@ export default function PackagesHeroSection() {
       <div className="max-w-4xl">
         <p className="font-mono text-xs text-outline mb-4">Safari packages · Tanzania</p>
 
-        <h1 className="font-headline leading-[1.05] tracking-[-0.02em] mb-6 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
+        <h1 className="font-headline leading-[1.05] tracking-[-0.02em] mb-6 text-[2.5rem] md:text-6xl lg:text-7xl">
 Every trip we run, with prices
 </h1>
 

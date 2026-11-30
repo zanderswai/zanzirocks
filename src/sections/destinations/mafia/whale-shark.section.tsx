@@ -31,7 +31,7 @@ export default function MafiaWhaleSharkSection() {
         {/* Overlaid headline */}
         <div className="absolute inset-x-0 bottom-0 px-8 md:px-16 pb-10 max-w-3xl">
           <p className="font-mono text-xs text-outline mb-4">The Encounter</p>
-          <h2 className="font-headline text-white leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+          <h2 className="font-headline text-white leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
 As long as a school bus, two metres below you
 </h2>
         </div>

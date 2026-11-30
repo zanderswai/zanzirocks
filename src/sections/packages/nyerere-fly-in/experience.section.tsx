@@ -26,7 +26,7 @@ export default function NyerereExperienceSection() {
     <section className="mb-32 md:mb-48">
       <div className="text-center mb-14">
         <p className="font-mono text-xs text-outline mb-4">Three safari modes</p>
-        <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+        <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl tracking-[-0.02em]">
 By air, by boat and on foot
 </h2>
         <p className="text-on-surface-variant text-sm font-normal max-w-lg mx-auto leading-relaxed">

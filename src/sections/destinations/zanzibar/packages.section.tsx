@@ -115,7 +115,7 @@ export default function ZanzibarPackagesSection() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-12">
         <div>
           <p className="font-mono text-xs text-outline mb-4">Departing from here</p>
-          <h2 className="font-headline leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+          <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
 Trips that start here
 </h2>
         </div>

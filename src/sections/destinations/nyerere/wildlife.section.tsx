@@ -84,7 +84,7 @@ export default function NyerereWildlifeSection() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
         <div>
           <p className="font-mono text-xs text-outline mb-4">Wildlife directory</p>
-          <h2 className="font-headline leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+          <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
 What you're likely to see
 </h2>
         </div>

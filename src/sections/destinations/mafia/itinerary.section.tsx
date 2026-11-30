@@ -59,7 +59,7 @@ export default function MafiaItinerarySection() {
     <section className="mb-32 md:mb-48">
       <div className="text-center mb-14">
         <p className="font-mono text-xs text-outline mb-4">The day trip</p>
-        <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+        <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl tracking-[-0.02em]">
 One day, start to finish
 </h2>
         <p className="text-on-surface-variant text-sm font-normal max-w-md mx-auto leading-relaxed">
