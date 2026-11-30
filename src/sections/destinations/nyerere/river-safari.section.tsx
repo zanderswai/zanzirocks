@@ -69,7 +69,8 @@ export default function NyerereRiverSafariSection() {
           <div>
             <p className="font-mono text-xs text-outline mb-4">Signature experiences</p>
             <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-By boat on the Rufiji
+The river. The bush. <br />
+              <span className="italic text-primary">The wild.</span>
 </h2>
           </div>
 

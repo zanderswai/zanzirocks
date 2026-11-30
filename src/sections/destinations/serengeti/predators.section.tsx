@@ -114,7 +114,8 @@ export default function SerengetiPredatorsSection() {
       <div className="text-center mb-14">
         <p className="font-mono text-xs text-outline mb-4">Apex predators</p>
         <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl tracking-[-0.02em]">
-The big cats of the Serengeti
+The big cats of{" "}
+          <span className="italic text-primary">the Serengeti.</span>
 </h2>
         <p className="text-on-surface-variant text-sm font-normal max-w-lg mx-auto leading-relaxed">
           Nowhere on earth offers more consistent big cat sightings. Lions,

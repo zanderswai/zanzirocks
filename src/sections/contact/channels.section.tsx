@@ -41,7 +41,8 @@ export default function ContactChannelsSection() {
           Other ways to reach us
         </p>
         <h2 className="font-headline text-3xl md:text-4xl leading-tight">
-Or reach us directly
+Prefer to{" "}
+          <span className="italic text-primary">skip the form?</span>
 </h2>
       </div>
 

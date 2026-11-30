@@ -36,8 +36,9 @@ export default function CurationsSection() {
     <section className="py-20 md:py-28">
       <div className="mb-10 md:mb-12 max-w-2xl">
         <h2 className="font-headline leading-tight tracking-[-0.02em] text-4xl md:text-5xl">
-          Planned and run by one team in Stone Town
-        </h2>
+Masterful curation for the{" "}
+          <span className="italic text-primary">discerning voyager.</span>
+</h2>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">

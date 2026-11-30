@@ -188,7 +188,8 @@ export default function PillarsSection() {
       {/* Heading */}
       <div className="mb-10 md:mb-12 max-w-2xl">
         <h2 className="font-headline leading-tight tracking-[-0.02em] text-4xl md:text-5xl">
-          Seven places, one country
+          Choose your{" "}
+<span className="italic text-primary">horizon</span>
         </h2>
         <p className="mt-4 text-base text-on-surface-variant">
           Four northern parks, one wild southern one, and two islands in the Indian Ocean.

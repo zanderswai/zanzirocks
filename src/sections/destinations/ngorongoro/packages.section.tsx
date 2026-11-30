@@ -46,7 +46,7 @@ export default function NgorongoroPackagesSection() {
         <div>
           <p className="font-mono text-xs text-outline mb-4">Packages featuring Ngorongoro</p>
           <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-Trips that include the crater
+The crater is <span className="italic text-primary">always the highlight.</span>
 </h2>
         </div>
         <Button asChild variant="outline" className="border-primary/40 text-primary hover:bg-primary/10 hover:text-primary text-xs font-medium shrink-0 gap-2"><Link to="/packages">All packages <RiArrowRightLine /></Link></Button>

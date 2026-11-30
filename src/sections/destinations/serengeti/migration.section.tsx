@@ -62,7 +62,8 @@ export default function SerengetiMigrationSection() {
       <div className="text-center mb-14">
         <p className="font-mono text-xs text-outline mb-4">The Great Migration</p>
         <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl tracking-[-0.02em]">
-1.5 million animals on a yearly loop
+1.5 million animals.{" "}
+          <span className="italic text-primary">One endless circle.</span>
 </h2>
         <p className="text-on-surface-variant text-sm font-normal max-w-lg mx-auto leading-relaxed">
           The wildebeest migration never stops — it simply changes location.

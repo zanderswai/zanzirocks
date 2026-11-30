@@ -37,7 +37,8 @@ export default function NyerereHeroSection() {
           Fly-in · Nyerere National Park · southern Tanzania
         </span>
         <h1 className="font-headline text-white text-shadow-hero mb-6 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
-Fly into Nyerere for three days
+Africa's wildest park.{" "}
+          <span className="italic text-primary">Your own aircraft.</span>
 </h1>
 
         <div className="flex flex-wrap gap-2 mb-8">

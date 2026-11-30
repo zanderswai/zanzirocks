@@ -37,7 +37,8 @@ export default function NyerereHeroSection() {
         <p className="font-mono text-xs text-outline mb-4">Southern Circuit · safari destination</p>
 
         <h1 className="font-headline text-white mb-6 text-shadow-hero text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
-Nyerere, Africa's largest national park
+Africa's largest <br />
+          <span className="italic text-primary">national park.</span>
 </h1>
 
         <p className="text-white/55 text-base md:text-lg font-normal max-w-2xl mx-auto mb-12 leading-relaxed">

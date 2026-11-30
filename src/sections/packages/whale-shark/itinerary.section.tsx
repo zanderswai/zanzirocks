@@ -25,7 +25,8 @@ export default function WhaleSharkItinerarySection() {
       <div className="mb-14">
         <p className="font-mono text-xs text-outline mb-4">Day itinerary</p>
         <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-Your day, hour by hour
+Your day,{" "}
+          <span className="italic text-primary">hour by hour.</span>
 </h2>
       </div>
 

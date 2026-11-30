@@ -43,7 +43,8 @@ export default function GrandSafariWorldsSection() {
       <div className="text-center mb-14">
         <p className="font-mono text-xs text-outline mb-4">Two Worlds. One Journey.</p>
         <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl tracking-[-0.02em]">
-Three parks, then the coast
+Wild Africa.{" "}
+          <span className="italic text-primary">Then the ocean.</span>
 </h2>
         <p className="text-on-surface-variant text-sm font-normal max-w-lg mx-auto leading-relaxed">
           No other package in our collection delivers this contrast — raw

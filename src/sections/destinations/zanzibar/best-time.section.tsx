@@ -42,7 +42,8 @@ export default function ZanzibarBestTimeSection() {
       <div className="text-center mb-14">
         <p className="font-mono text-xs text-outline mb-4">Plan your visit</p>
         <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl tracking-[-0.02em]">
-When to come to Zanzibar
+When to come to{" "}
+          <span className="italic text-primary">Zanzibar</span>
 </h2>
         <p className="text-on-surface-variant text-sm font-normal max-w-md mx-auto leading-relaxed">
           Two dry seasons, separated by rains. Both are worth it — the rains are

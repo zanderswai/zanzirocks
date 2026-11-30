@@ -26,7 +26,8 @@ export default function MafiaPackageSection() {
       <div className="text-center mb-12">
         <p className="font-mono text-xs text-outline mb-4">The Package</p>
         <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-What the day includes
+Everything included.{" "}
+          <span className="italic text-primary">Nothing to arrange.</span>
 </h2>
       </div>
 

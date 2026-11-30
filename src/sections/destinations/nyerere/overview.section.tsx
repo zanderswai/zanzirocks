@@ -39,7 +39,8 @@ export default function NyerereOverviewSection() {
         <div className="pr-0 lg:pr-16 pb-10 lg:pb-0">
           <p className="font-mono text-xs text-outline mb-4">About the Park</p>
           <h2 className="font-headline text-3xl md:text-4xl leading-tight mb-6">
-Remote and rarely crowded
+Remote. Pristine. <br />
+            <span className="italic text-primary">Undisturbed.</span>
 </h2>
           <div className="flex flex-col gap-4 text-on-surface-variant text-sm leading-relaxed font-normal">
             <p>
@@ -65,7 +66,8 @@ Remote and rarely crowded
         <div className="pl-0 lg:pl-16 pt-10 lg:pt-0">
           <p className="font-mono text-xs text-outline mb-4">The Rufiji River</p>
           <h2 className="font-headline text-3xl md:text-4xl leading-tight mb-6">
-The Rufiji, Tanzania's largest river
+Tanzania's greatest <br />
+            <span className="italic text-primary">wild river.</span>
 </h2>
           <div className="flex flex-col gap-4 text-on-surface-variant text-sm leading-relaxed font-normal">
             <p>

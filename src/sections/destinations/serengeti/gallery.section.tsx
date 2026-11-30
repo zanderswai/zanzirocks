@@ -147,7 +147,8 @@ export default function SerengetiGallerySection() {
         <div>
           <p className="font-mono text-xs text-outline mb-4">Gallery</p>
           <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-The Serengeti, as guests saw it
+Seen through{" "}
+            <span className="italic text-primary">our guests' eyes.</span>
 </h2>
         </div>
         <ToggleGroup

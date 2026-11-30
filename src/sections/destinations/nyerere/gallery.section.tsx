@@ -234,7 +234,8 @@ export default function NyerereGallerySection() {
         <div>
           <p className="font-mono text-xs text-outline mb-4">In the Field</p>
           <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-Nyerere, as guests saw it
+No staging. No filters. <br />
+            <span className="italic text-primary">Just Nyerere.</span>
 </h2>
         </div>
 

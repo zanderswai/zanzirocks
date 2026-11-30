@@ -36,7 +36,9 @@ export default function ZanzibarOverviewSection() {
           <p className="font-mono text-xs text-outline mb-4">The Island</p>
 
           <h2 className="font-headline leading-tight mb-8 text-4xl md:text-5xl tracking-[-0.02em]">
-More than a beach
+More than a beach.{" "}
+            <br className="hidden md:block" />
+            <span className="italic text-primary">A world apart.</span>
 </h2>
 
           <div className="flex flex-col gap-5 text-on-surface-variant text-sm leading-relaxed font-normal">

@@ -27,7 +27,8 @@ export default function ErrorPage() {
         </span>
 
         <h1 className="font-headline text-white mb-4 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
-Something broke on our side
+Oops. <br />
+          <span className="italic text-primary">Our fault.</span>
 </h1>
 
         <p className="text-on-surface-variant text-sm md:text-base font-normal leading-relaxed mb-10 max-w-sm">

@@ -31,7 +31,8 @@ export default function NgorongoroHeroSection() {
         <p className="font-mono text-xs text-outline mb-4">Northern Circuit · UNESCO World Heritage</p>
 
         <h1 className="font-headline text-white mb-5 text-shadow-hero text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
-Ngorongoro, the world's largest intact caldera
+The world's largest <br />
+          <span className="italic text-primary">intact caldera.</span>
 </h1>
 
         <p className="text-white/55 text-base font-normal mb-10 leading-relaxed max-w-lg ml-auto">

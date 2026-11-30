@@ -34,7 +34,7 @@ export default function SerengetiHeroSection() {
 
           {/* Headline — very large, takes full width */}
           <h1 className="font-headline text-white text-shadow-hero mb-6 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
-The Serengeti and the great migration
+The great <span className="italic text-primary">migration.</span>
 </h1>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6">

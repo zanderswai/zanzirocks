@@ -33,7 +33,8 @@ export default function GrandSafariBookingSection() {
       <div className="mb-12">
         <p className="font-mono text-xs text-outline mb-4">What's included</p>
         <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-Our most complete trip, all included
+Our most complete package.{" "}
+          <span className="italic text-primary">Nothing left out.</span>
 </h2>
       </div>
 

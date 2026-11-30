@@ -60,7 +60,8 @@ export default function MafiaItinerarySection() {
       <div className="text-center mb-14">
         <p className="font-mono text-xs text-outline mb-4">The day trip</p>
         <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl tracking-[-0.02em]">
-One day, start to finish
+One day.{" "}
+          <span className="italic text-primary">A lifetime's memory.</span>
 </h2>
         <p className="text-on-surface-variant text-sm font-normal max-w-md mx-auto leading-relaxed">
           Every detail handled. You just show up. Here's what your day looks

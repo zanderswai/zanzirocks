@@ -85,7 +85,8 @@ export default function NyerereWildlifeSection() {
         <div>
           <p className="font-mono text-xs text-outline mb-4">Wildlife directory</p>
           <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-What you're likely to see
+Who you'll share <br />
+            <span className="italic text-primary">the wild with.</span>
 </h2>
         </div>
 

@@ -45,7 +45,8 @@ export default function TarangireElephantsSection() {
       <div className="text-center mb-14">
         <p className="font-mono text-xs text-outline mb-4">The dry season convergence</p>
         <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl tracking-[-0.02em]">
-Every elephant comes back to one river
+Every elephant.{" "}
+          <span className="italic text-primary">One river.</span>
 </h2>
         <p className="text-on-surface-variant text-sm font-normal max-w-lg mx-auto leading-relaxed">
           When the rains leave, the Tarangire River becomes the only permanent

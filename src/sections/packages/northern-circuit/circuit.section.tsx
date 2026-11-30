@@ -57,7 +57,8 @@ export default function NorthernCircuitSection() {
       <div className="mb-14">
         <p className="font-mono text-xs text-outline mb-4">The Circuit</p>
         <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-Arusha → Tarangire → Serengeti → Ngorongoro
+Arusha → Tarangire → Serengeti{" "}
+          <span className="italic text-primary">→ Ngorongoro.</span>
 </h2>
         <p className="text-on-surface-variant text-sm font-normal mt-4 max-w-xl leading-relaxed">
           The northern circuit is a journey, not a list. Each park flows into the

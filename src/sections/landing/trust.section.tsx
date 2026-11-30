@@ -112,7 +112,8 @@ export default function TrustSection() {
             </p>
 
             <h2 className="font-headline text-3xl md:text-4xl text-on-surface leading-tight tracking-[-0.02em] mb-3">
-              Reviews from recent trips
+              What our guests{" "}
+<span className="italic text-primary">say</span>
             </h2>
 
             {/* Rating summary */}

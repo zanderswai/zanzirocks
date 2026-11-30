@@ -29,7 +29,8 @@ export default function WhaleSharkBookingSection() {
       <div className="mb-12">
         <p className="font-mono text-xs text-outline mb-4">What's included</p>
         <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-Everything you need for the day
+Everything you need.{" "}
+          <span className="italic text-primary">Nothing you don't.</span>
 </h2>
       </div>
 

@@ -42,7 +42,8 @@ export default function PostcardsSection() {
     <section className="py-20 md:py-28">
       <div className="mb-10 md:mb-12 max-w-2xl">
         <h2 className="font-headline leading-tight tracking-[-0.02em] text-4xl md:text-5xl">
-          Postcards from the road
+          Sightseeing{" "}
+<span className="italic text-primary">postcards</span>
         </h2>
       </div>
 

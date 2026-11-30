@@ -30,7 +30,8 @@ export default function SerengetiNgorongoroHighlightsSection() {
       <div className="text-center mb-14">
         <p className="font-mono text-xs text-outline mb-4">Two Icons. One Package.</p>
         <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl tracking-[-0.02em]">
-Why these two parks together
+Nothing else in Africa{" "}
+          <span className="italic text-primary">comes close.</span>
 </h2>
         <p className="text-on-surface-variant text-sm font-normal max-w-lg mx-auto leading-relaxed">
           The Serengeti and Ngorongoro aren't just two parks — they're two

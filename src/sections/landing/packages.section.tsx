@@ -323,8 +323,9 @@ export default function PackagesSection() {
       {/* Heading */}
       <div className="mb-10 md:mb-12 max-w-2xl">
         <h2 className="font-headline leading-tight tracking-[-0.02em] text-4xl md:text-5xl">
-          Eight trips, from a day to six
-        </h2>
+Pick your <br />
+          <span className="italic text-primary">wild</span>
+</h2>
         <p className="mt-4 text-base text-on-surface-variant">
           Northern and southern safaris, island days and one trip that does both. Filter by
           length, budget or kind of trip.

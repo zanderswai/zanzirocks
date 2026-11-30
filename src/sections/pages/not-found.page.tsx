@@ -22,7 +22,8 @@ export default function NotFoundPage() {
         <p className="font-mono text-xs text-outline mb-4">404 · page not found</p>
 
         <h1 className="font-headline text-white mb-4 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
-This page isn't here
+Lost <br />
+          <span className="italic text-primary">in the wild.</span>
 </h1>
 
         <p className="text-on-surface-variant text-sm md:text-base font-normal leading-relaxed mb-10 max-w-sm">

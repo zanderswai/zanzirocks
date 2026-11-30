@@ -37,7 +37,9 @@ export default function TarangireHeroSection() {
         <p className="font-mono text-xs text-outline mb-4">Northern Circuit · Tanzania's best-kept secret</p>
 
         <h1 className="font-headline text-white text-shadow-hero mb-6 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
-Tarangire, where the elephants gather
+Where the{" "}
+          <span className="italic text-primary">elephants</span>{" "}
+          rule.
 </h1>
 
         {/* Chip strip */}

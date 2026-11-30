@@ -137,7 +137,7 @@ export default function MafiaGallerySection() {
         <div>
           <p className="font-mono text-xs text-outline mb-4">In the water & on the shore</p>
           <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-From the water at Mafia
+Seen through <span className="italic text-primary">their masks.</span>
 </h2>
         </div>
         <p className="text-on-surface-variant text-sm font-normal max-w-xs leading-relaxed sm:text-right">

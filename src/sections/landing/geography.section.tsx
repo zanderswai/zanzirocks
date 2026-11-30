@@ -205,7 +205,8 @@ export default function GeographySection() {
       {/* Heading */}
       <div className="mb-10 md:mb-12 max-w-2xl">
         <h2 className="font-headline leading-tight tracking-[-0.02em] text-4xl md:text-5xl">
-          Where the trips go
+          Tanzania,{" "}
+<span className="italic text-primary">all in one place</span>
         </h2>
         <p className="mt-4 text-base text-on-surface-variant">
           Eight places, all reached from Stone Town by light aircraft, road or boat. Select a pin

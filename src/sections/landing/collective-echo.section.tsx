@@ -117,7 +117,8 @@ export default function CollectiveEchoSection() {
       <div className="mb-10 md:mb-12 max-w-2xl">
         <p className="font-mono text-xs text-outline mb-3">500+ trips run</p>
         <h2 className="font-headline leading-tight tracking-[-0.02em] text-4xl md:text-5xl">
-          In their words
+          You don't have to take{" "}
+<span className="italic text-primary">our word for it</span>
         </h2>
         <p className="mt-4 text-base text-on-surface-variant">
           Over 500 travellers have gone from beach to bush with us. Here is what a few of them

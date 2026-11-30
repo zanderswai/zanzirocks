@@ -58,7 +58,8 @@ export default function NyerereItinerarySection() {
       <div className="mb-14">
         <p className="font-mono text-xs text-outline mb-4">3-day itinerary</p>
         <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-Three days, day by day
+Three days.{" "}
+          <span className="italic text-primary">A lifetime of stories.</span>
 </h2>
       </div>
 

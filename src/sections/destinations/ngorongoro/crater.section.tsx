@@ -33,7 +33,8 @@ export default function NgorongoroCraterSection() {
         <div>
           <p className="font-mono text-xs text-outline mb-4">A world unto itself</p>
           <h2 className="font-headline text-4xl leading-tight mb-6">
-A collapsed volcano, now full of wildlife
+When the volcano collapsed, <br />
+            <span className="italic text-primary">a paradise was born.</span>
 </h2>
           <div className="flex flex-col gap-4 text-on-surface-variant text-sm leading-relaxed font-normal">
             <p>

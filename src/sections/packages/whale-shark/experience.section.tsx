@@ -21,7 +21,8 @@ export default function WhaleSharkExperienceSection() {
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-8">
           <p className="font-mono text-xs text-outline mb-4">The Encounter</p>
           <h2 className="font-headline text-white leading-tight max-w-2xl text-4xl md:text-5xl tracking-[-0.02em]">
-Nothing prepares you for the size
+Nothing prepares you{" "}
+            <span className="italic text-primary">for the scale of it.</span>
 </h2>
         </div>
       </div>

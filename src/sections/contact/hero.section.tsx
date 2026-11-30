@@ -7,7 +7,8 @@ export default function ContactHeroSection() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-end">
         <div>
           <h1 className="font-headline mb-5 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
-Plan your Tanzania trip
+Let's plan your{" "}
+            <span className="italic text-primary">Tanzania trip.</span>
 </h1>
           <p className="text-on-surface-variant font-normal text-base leading-relaxed max-w-md">
             Tell us when you want to travel, what interests you, and we'll put

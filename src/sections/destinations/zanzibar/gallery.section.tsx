@@ -271,7 +271,8 @@ export default function ZanzibarGallerySection() {
         <div>
           <p className="font-mono text-xs text-outline mb-4">Through their eyes</p>
           <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-Zanzibar, as guests saw it
+Real moments.{" "}
+            <span className="italic text-primary">Real people.</span>
 </h2>
         </div>
 

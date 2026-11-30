@@ -97,7 +97,8 @@ export default function GrandSafariItinerarySection() {
       <div className="mb-14">
         <p className="font-mono text-xs text-outline mb-4">6-day itinerary</p>
         <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-Six days, day by day
+Six days.{" "}
+          <span className="italic text-primary">Every icon.</span>
 </h2>
       </div>
 

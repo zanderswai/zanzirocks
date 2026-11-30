@@ -108,7 +108,8 @@ export default function SerengetiPackagesSection() {
         <div>
           <p className="font-mono text-xs text-outline mb-4">Packages featuring the Serengeti</p>
           <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-Trips that include the Serengeti
+The migration starts{" "}
+            <span className="italic text-primary">with a call.</span>
 </h2>
         </div>
         <Button

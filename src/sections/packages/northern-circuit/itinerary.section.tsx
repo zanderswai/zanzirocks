@@ -71,7 +71,8 @@ export default function NorthernCircuitItinerarySection() {
       <div className="mb-14">
         <p className="font-mono text-xs text-outline mb-4">4-day itinerary</p>
         <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-Day by day, park by park
+Day by day.{" "}
+          <span className="italic text-primary">Park by park.</span>
 </h2>
       </div>
 

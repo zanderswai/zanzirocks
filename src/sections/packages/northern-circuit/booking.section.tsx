@@ -30,7 +30,8 @@ export default function NorthernCircuitBookingSection() {
       <div className="mb-12">
         <p className="font-mono text-xs text-outline mb-4">What's included</p>
         <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-Private vehicle, all inclusive
+Private vehicle.{" "}
+          <span className="italic text-primary">All inclusive.</span>
 </h2>
       </div>
 

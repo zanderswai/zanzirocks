@@ -32,7 +32,8 @@ export default function MafiaWhaleSharkSection() {
         <div className="absolute inset-x-0 bottom-0 px-8 md:px-16 pb-10 max-w-3xl">
           <p className="font-mono text-xs text-outline mb-4">The Encounter</p>
           <h2 className="font-headline text-white leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-As long as a school bus, two metres below you
+The length of a school bus.{" "}
+            <span className="italic text-primary">Two metres below you.</span>
 </h2>
         </div>
       </div>

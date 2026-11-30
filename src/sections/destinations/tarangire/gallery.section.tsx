@@ -147,7 +147,8 @@ export default function TarangireGallerySection() {
         <div>
           <p className="font-mono text-xs text-outline mb-4">Gallery</p>
           <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-Tarangire, as guests saw it
+Africa's{" "}
+            <span className="italic text-primary">best-kept secret.</span>
 </h2>
         </div>
         <ToggleGroup

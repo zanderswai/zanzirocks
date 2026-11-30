@@ -44,7 +44,8 @@ export default function GrandSafariHeroSection() {
           </div>
 
           <h1 className="font-headline text-white text-shadow-hero mb-6 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
-Grand Safari & Zanzibar Town
+Grand Safari{" "}
+            <span className="italic text-primary">&amp; Zanzibar Town.</span>
 </h1>
 
           <div className="flex flex-wrap gap-2 mb-8">

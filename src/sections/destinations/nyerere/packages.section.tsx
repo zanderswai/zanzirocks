@@ -157,7 +157,8 @@ export default function NyererePackagesSection() {
         <div>
           <p className="font-mono text-xs text-outline mb-4">Choose your route in</p>
           <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-Three ways to reach Nyerere
+Three ways to reach <br />
+            <span className="italic text-primary">the wild.</span>
 </h2>
         </div>
         <Button

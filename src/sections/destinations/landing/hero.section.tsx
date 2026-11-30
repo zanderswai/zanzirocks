@@ -16,7 +16,8 @@ export default function DestinationsHeroSection() {
         <p className="font-mono text-xs text-outline mb-4">All destinations · Tanzania</p>
 
         <h1 className="font-headline leading-[1.05] tracking-[-0.02em] mb-6 text-[2.5rem] md:text-6xl lg:text-7xl">
-Six places across Tanzania
+Tanzania,{" "}
+          <span className="italic text-primary">in full.</span>
 </h1>
 
         <p className="text-on-surface-variant text-base font-normal max-w-xl leading-relaxed mb-10">

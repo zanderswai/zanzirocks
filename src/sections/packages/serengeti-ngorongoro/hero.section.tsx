@@ -35,7 +35,9 @@ export default function SerengetiNgorongoroHeroSection() {
         <div className="max-w-5xl">
           <p className="font-mono text-xs text-outline mb-4">Top rated · Northern Circuit · 3 days</p>
           <h1 className="font-headline text-white text-shadow-hero mb-6 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
-The Serengeti and Ngorongoro in three days
+Migration.{" "}
+            <span className="italic text-primary">Crater.</span>{" "}
+            Three days.
 </h1>
 
           <div className="flex flex-wrap gap-2 mb-8">

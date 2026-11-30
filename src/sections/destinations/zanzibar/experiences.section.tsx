@@ -98,7 +98,8 @@ export default function ZanzibarExperiencesSection() {
         <div>
           <p className="font-mono text-xs text-outline mb-4">What to experience</p>
           <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-Six reasons to stay longer
+Six reasons to{" "}
+            <span className="italic text-primary">linger.</span>
 </h2>
         </div>
         <p className="text-on-surface-variant text-sm font-normal max-w-xs leading-relaxed md:text-right">

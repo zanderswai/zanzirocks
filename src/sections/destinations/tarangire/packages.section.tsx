@@ -108,7 +108,8 @@ export default function TarangirePackagesSection() {
         <div>
           <p className="font-mono text-xs text-outline mb-4">Packages featuring Tarangire</p>
           <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-Trips that include Tarangire
+The elephants are{" "}
+            <span className="italic text-primary">waiting.</span>
 </h2>
         </div>
         <Button

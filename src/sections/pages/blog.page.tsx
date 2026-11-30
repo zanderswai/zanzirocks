@@ -42,7 +42,8 @@ export default function BlogPage() {
             <div>
               <p className="font-mono text-xs text-outline mb-4">The Journal</p>
               <h1 className="font-headline mb-6 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
-Stories from the road
+Stories from{" "}
+                <span className="italic text-primary">the wild.</span>
 </h1>
               <p className="text-on-surface-variant font-normal text-base leading-relaxed max-w-sm mb-8">
                 Field notes, migration calendars, route guides, and honest
@@ -117,7 +118,8 @@ Stories from the road
               What's coming
             </p>
             <h2 className="font-headline text-3xl md:text-4xl leading-tight">
-Writing about East Africa
+Intelligent writing about{" "}
+              <span className="italic text-primary">East Africa.</span>
 </h2>
           </div>
 

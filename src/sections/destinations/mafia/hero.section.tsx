@@ -38,7 +38,8 @@ export default function MafiaHeroSection() {
         <p className="font-mono text-xs text-outline mb-4">Coastal island · day trip from Zanzibar</p>
 
         <h1 className="font-headline text-white mb-5 text-shadow-hero text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
-Swim with whale sharks off Mafia Island
+Swim with <br />
+          <span className="italic text-primary">giants.</span>
 </h1>
 
         <p className="text-white/55 text-base md:text-lg font-normal max-w-xl mx-auto mb-10 leading-relaxed">

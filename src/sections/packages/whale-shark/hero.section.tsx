@@ -35,7 +35,8 @@ export default function WhaleSharkHeroSection() {
         <div className="max-w-5xl">
           <p className="font-mono text-xs text-outline mb-4">Day trip · from Zanzibar · Mafia Island Marine Park</p>
           <h1 className="font-headline text-white text-shadow-hero mb-6 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
-Swim with whale sharks off Mafia
+Swim with{" "}
+            <span className="italic text-primary">whale sharks.</span>
 </h1>
 
           <div className="flex flex-wrap gap-2 mb-8">

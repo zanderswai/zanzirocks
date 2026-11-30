@@ -56,7 +56,8 @@ export default function AboutTeamSection() {
       <div className="mb-14">
         <p className="font-mono text-xs text-outline mb-4">The Team</p>
         <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-A small team from Stone Town
+Built by people{" "}
+          <span className="italic text-primary">who never left.</span>
 </h2>
       </div>
 

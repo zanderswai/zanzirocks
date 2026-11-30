@@ -70,7 +70,7 @@ export default function NgorongoroGallerySection() {
         <div>
           <p className="font-mono text-xs text-outline mb-4">Inside the crater</p>
           <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-Through the roof hatch
+Shot through the <span className="italic text-primary">roof hatch.</span>
 </h2>
         </div>
         <p className="text-on-surface-variant text-sm font-normal max-w-xs leading-relaxed sm:text-right">Real guests, real Land Cruisers, real encounters — unedited.</p>

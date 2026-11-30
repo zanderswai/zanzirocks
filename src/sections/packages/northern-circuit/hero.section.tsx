@@ -35,7 +35,8 @@ export default function NorthernCircuitHeroSection() {
         <div className="max-w-5xl">
           <p className="font-mono text-xs text-outline mb-4">Adventure pick · 3 parks · private vehicle</p>
           <h1 className="font-headline text-white text-shadow-hero mb-6 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
-The northern circuit in four days
+The full{" "}
+            <span className="italic text-primary">Northern Circuit.</span>
 </h1>
 
           <div className="flex flex-wrap gap-2 mb-8">

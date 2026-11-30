@@ -59,7 +59,8 @@ export default function SerengetiNgorongoroItinerarySection() {
       <div className="mb-14">
         <p className="font-mono text-xs text-outline mb-4">3-day itinerary</p>
         <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-Three days, day by day
+How three days{" "}
+          <span className="italic text-primary">become unforgettable.</span>
 </h2>
       </div>
 

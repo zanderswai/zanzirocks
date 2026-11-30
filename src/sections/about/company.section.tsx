@@ -17,7 +17,8 @@ export default function AboutCompanySection() {
           <p className="font-mono text-xs text-outline mb-4">Est. Zanzibar · Tanzania</p>
 
           <h1 className="font-headline mb-8 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
-Tanzania, shown by people who live here
+Tanzania through the eyes{" "}
+            <span className="italic text-primary">of people who live here.</span>
 </h1>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-outline-variant/10 rounded-xl overflow-hidden mt-12">

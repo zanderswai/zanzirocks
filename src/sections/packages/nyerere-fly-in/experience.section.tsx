@@ -27,7 +27,8 @@ export default function NyerereExperienceSection() {
       <div className="text-center mb-14">
         <p className="font-mono text-xs text-outline mb-4">Three safari modes</p>
         <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl tracking-[-0.02em]">
-By air, by boat and on foot
+By air. By boat.{" "}
+          <span className="italic text-primary">On foot.</span>
 </h2>
         <p className="text-on-surface-variant text-sm font-normal max-w-lg mx-auto leading-relaxed">
           Nyerere is the only national park in Tanzania where you can experience

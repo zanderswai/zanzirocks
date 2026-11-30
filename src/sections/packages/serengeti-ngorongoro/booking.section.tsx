@@ -30,7 +30,8 @@ export default function SerengetiNgorongoroBookingSection() {
       <div className="mb-12">
         <p className="font-mono text-xs text-outline mb-4">What's included</p>
         <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-Fully guided, fully included
+Fully guided.{" "}
+          <span className="italic text-primary">Fully included.</span>
 </h2>
       </div>
 

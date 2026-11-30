@@ -36,7 +36,9 @@ export default function ZanzibarHeroSection() {
         <p className="font-mono text-xs text-outline mb-4">Island experience · departure hub</p>
 
         <h1 className="font-headline text-white mb-6 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
-Zanzibar, where every trip starts
+Your gateway <br />
+          to{" "}
+          <span className="italic text-primary">everything.</span>
 </h1>
 
         <p className="text-white/55 text-base md:text-lg font-normal max-w-xl mb-10 leading-relaxed">

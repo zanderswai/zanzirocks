@@ -30,7 +30,8 @@ export default function NyerereBookingSection() {
       <div className="mb-12">
         <p className="font-mono text-xs text-outline mb-4">What's included</p>
         <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
-Everything covered from the airstrip
+Everything covered.{" "}
+          <span className="italic text-primary">You just arrive.</span>
 </h2>
       </div>
 
