@@ -10,7 +10,8 @@ type Day = {
   highlight?: boolean;
 };
 
-const DAYS: Day[] = [
+// eslint-disable-next-line react-refresh/only-export-components
+export const DAYS: Day[] = [
   {
     day: "Day 1",
     title: "Fly in & into the wild",

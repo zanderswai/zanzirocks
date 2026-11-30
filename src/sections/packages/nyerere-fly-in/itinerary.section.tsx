@@ -10,7 +10,8 @@ type Step = {
   highlight?: boolean;
 };
 
-const DAYS: Step[] = [
+// eslint-disable-next-line react-refresh/only-export-components
+export const DAYS: Step[] = [
   {
     day: "Day 1",
     title: "Fly-in & first river safari",

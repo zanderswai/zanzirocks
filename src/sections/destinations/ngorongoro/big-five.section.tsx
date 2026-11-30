@@ -11,7 +11,8 @@ type Animal = {
   alt: string;
 };
 
-const BIG_FIVE: Animal[] = [
+// eslint-disable-next-line react-refresh/only-export-components
+export const BIG_FIVE: Animal[] = [
   {
     name: "Lion",
     latin: "Panthera leo",

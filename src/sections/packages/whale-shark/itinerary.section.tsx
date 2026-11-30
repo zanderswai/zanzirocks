@@ -8,7 +8,8 @@ type Step = {
   highlight?: boolean;
 };
 
-const STEPS: Step[] = [
+// eslint-disable-next-line react-refresh/only-export-components
+export const STEPS: Step[] = [
   { time: "05:30", title: "Hotel pickup", desc: "Your driver collects you from your Stone Town hotel or Nungwi beach accommodation." },
   { time: "07:00", title: "Speedboat departs", desc: "Depart Stone Town harbour. The crossing to Mafia takes approximately 90 minutes depending on sea conditions. Breakfast snacks and coffee on board." },
   { time: "08:30", title: "Arrive Mafia Island", desc: "Check in at the marine park office. Full safety and marine park rules briefing from your guide. Snorkel gear distributed and fitted." },

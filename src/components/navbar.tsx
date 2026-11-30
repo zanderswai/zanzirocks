@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { RiArrowRightLine, RiWhatsappLine } from "@remixicon/react";
+import { RiArrowRightLine, RiSearchLine, RiWhatsappLine } from "@remixicon/react";
+import SearchDialog from "@/components/search/search-dialog";
 import { cn } from "@/lib/utils";
 import { formatCoords, PLACE_COORDS } from "@/lib/coords";
 
@@ -98,6 +99,8 @@ const SECTIONS: Section[] = [
 ];
 
 const WHATSAPP = "https://wa.me/+255750908776";
+const SHORTCUT =
+  typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.userAgent) ? "⌘K" : "Ctrl K";
 
 // ─── Hooks ────────────────────────────────────────────────────────────────────
 
@@ -167,11 +170,13 @@ function MenuOverlay({
   id,
   state,
   onNavigate,
+  onSearch,
   firstLinkRef,
 }: {
   id: string;
   state: "open" | "closing";
   onNavigate: () => void;
+  onSearch: () => void;
   firstLinkRef: React.RefObject<HTMLAnchorElement | null>;
 }) {
   const [activeId, setActiveId] = useState("packages");
@@ -197,7 +202,19 @@ function MenuOverlay({
       {/* The route hairline the menu opens from */}
       <div aria-hidden className="menu-line fixed left-0 right-0 top-1/2 h-px bg-primary z-10" />
 
-      <div className="menu-inner min-h-full max-w-6xl mx-auto px-6 md:px-8 pt-28 md:pt-32 pb-10 flex flex-col">
+      <div className="menu-inner min-h-full max-w-6xl mx-auto px-6 md:px-8 pt-24 md:pt-28 pb-10 flex flex-col">
+        <button
+          type="button"
+          onClick={onSearch}
+          className="menu-item group mb-8 md:mb-10 flex items-center gap-3 h-12 px-4 rounded-xl border border-on-surface/10 bg-surface-container-low text-left text-on-surface-variant hover:text-on-surface hover:border-on-surface/25 transition-colors"
+          style={{ "--i": 0 } as React.CSSProperties}
+        >
+          <RiSearchLine className="size-[18px] text-outline" aria-hidden />
+          <span className="flex-1 text-[15px]">Search trips, places, wildlife</span>
+          <kbd className="hidden md:inline font-mono text-xs text-outline border border-on-surface/12 rounded-md px-1.5 py-0.5">
+            {SHORTCUT}
+          </kbd>
+        </button>
         <div className="grid grid-cols-1 md:grid-cols-[1.15fr_1fr] lg:grid-cols-[1.1fr_1fr_0.9fr] gap-10 lg:gap-12 flex-1">
           {/* Primary links */}
           <nav aria-label="Primary">
@@ -398,6 +415,25 @@ export default function Navbar() {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
   const { pathname } = useLocation();
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  const openSearch = useCallback(() => {
+    setState("closed");
+    setSearchOpen(true);
+  }, []);
+
+  // ⌘K / Ctrl+K anywhere, or "/" when not typing, opens search.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const typing = (e.target as HTMLElement)?.closest("input, textarea, select, [contenteditable]");
+      if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
+        e.preventDefault();
+        openSearch();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [openSearch]);
 
   const close = useCallback((returnFocus = true) => {
     setState((s) => (s === "open" ? "closing" : s));
@@ -460,6 +496,23 @@ export default function Navbar() {
 
           <div className="flex-1" />
 
+          <button
+            type="button"
+            onClick={openSearch}
+            aria-label="Search"
+            className={cn(
+              "inline-flex items-center gap-2 h-10 px-3 rounded-lg text-sm text-on-surface-variant hover:text-on-surface hover:bg-white/6 transition-[color,background-color,opacity] duration-300 mr-1",
+              state !== "closed" && "opacity-0 pointer-events-none",
+            )}
+            tabIndex={state !== "closed" ? -1 : 0}
+          >
+            <RiSearchLine className="size-[18px]" aria-hidden />
+            <span className="hidden lg:inline">Search</span>
+            <kbd className="hidden lg:inline font-mono text-xs text-outline border border-on-surface/12 rounded-md px-1.5 py-0.5">
+              {SHORTCUT}
+            </kbd>
+          </button>
+
           <Link
             to="/contact"
             className={cn(
@@ -479,9 +532,12 @@ export default function Navbar() {
           id={menuId}
           state={state}
           onNavigate={() => close(false)}
+          onSearch={openSearch}
           firstLinkRef={firstLinkRef}
         />
       )}
+
+      {searchOpen && <SearchDialog key={pathname} onClose={() => setSearchOpen(false)} />}
     </>
   );
 }

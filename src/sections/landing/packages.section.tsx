@@ -39,7 +39,8 @@ type ZanziPackage = {
   image: string;
 };
 
-const ALL_PACKAGES: ZanziPackage[] = [
+// eslint-disable-next-line react-refresh/only-export-components
+export const ALL_PACKAGES: ZanziPackage[] = [
   {
     id: "nyerere-fly-in-3d",
     route: "Zanzibar → Nyerere → Zanzibar",

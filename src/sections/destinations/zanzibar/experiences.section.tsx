@@ -17,7 +17,8 @@ type Experience = {
   tagColor: string;
 };
 
-const EXPERIENCES: Experience[] = [
+// eslint-disable-next-line react-refresh/only-export-components
+export const EXPERIENCES: Experience[] = [
   {
     icon: RiBuilding2Line,
     title: "Stone Town heritage walk",

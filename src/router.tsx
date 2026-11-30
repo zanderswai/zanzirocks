@@ -19,6 +19,7 @@ import SerengetiPage from "@/sections/pages/destinations/serengeti.page";
 import TarangirePage from "@/sections/pages/destinations/tarangire.page";
 import ContactPage from "@/sections/pages/contact/page";
 import BlogPage from "@/sections/pages/blog.page";
+import SearchPage from "@/sections/pages/search.page";
 
 const router = createBrowserRouter([
   {
@@ -43,6 +44,7 @@ const router = createBrowserRouter([
       { path: "destinations/tarangire", element: <TarangirePage /> },
       { path: "contact", element: <ContactPage /> },
       { path: "blog", element: <BlogPage /> },
+      { path: "search", element: <SearchPage /> },
     ],
   },
   {

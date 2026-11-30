@@ -5,7 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { RiArrowLeftLine, RiArrowRightLine, RiLeafLine, RiMapPinLine, RiCameraLine, RiCompassLine } from "@remixicon/react";
 
-const TOPICS = [
+// eslint-disable-next-line react-refresh/only-export-components
+export const TOPICS = [
   { icon: RiLeafLine, label: "Wildlife & Migration", desc: "The Serengeti's rhythms — month by month, species by species." },
   { icon: RiMapPinLine, label: "Route guides", desc: "How to sequence Tanzania's parks for maximum impact." },
   { icon: RiCameraLine, label: "Field notes", desc: "Unfiltered accounts from our guides and guests in the field." },

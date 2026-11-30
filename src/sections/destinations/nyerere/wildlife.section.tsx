@@ -10,7 +10,8 @@ type Species = {
   highlight?: boolean;
 };
 
-const SPECIES: Species[] = [
+// eslint-disable-next-line react-refresh/only-export-components
+export const SPECIES: Species[] = [
   { name: "African elephant",  note: "Largest land animal on earth",   status: "resident",  highlight: true },
   { name: "Lion",              note: "Apex predator of the savannah",   status: "resident",  highlight: true },
   { name: "Hippopotamus",      note: "Rufiji River resident",           status: "resident" },
