@@ -1,14 +1,16 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import HeroVideo from "@/components/hero-video";
 import { RiArrowRightLine, RiWhatsappLine } from "@remixicon/react";
 
 export default function HeroSection() {
   return (
     <section className="relative w-full min-h-[640px] h-svh overflow-hidden">
-      <img
-        alt="A catamaran anchored off a sandbank in the Zanzibar channel"
-        className="absolute inset-0 w-full h-full object-cover"
-        src="/images/wallpaper.jpg"
+      <HeroVideo
+        src="/video/hero"
+        poster="/images/wallpaper.jpg"
+        alt="A catamaran sailing past a sandbank in the Zanzibar channel"
+        className="absolute inset-0"
       />
       {/* Darken only the lower water where the copy sits */}
       <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
