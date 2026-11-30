@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { RiLinkedinBoxFill, RiInstagramLine, RiArrowRightUpLine } from "@remixicon/react";
 
@@ -26,7 +25,7 @@ const TEAM: TeamMember[] = [
     bio: "Born and raised in Tanzania, Alexander has spent his life learning this country's parks, rhythms, and people. He built ZanziRocks on a single principle: that a great safari should feel effortless from the first message to the final drive.",
     image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800&auto=format&fit=crop",
     imageAlt: "Alexander Swai — Co-Founder, ZanziRocks",
-    accentClass: "from-amber-900/60",
+    accentClass: "from-black/20",
     social: {
       platform: "linkedin",
       label: "LinkedIn",
@@ -41,7 +40,7 @@ const TEAM: TeamMember[] = [
     bio: "Divine shapes how ZanziRocks shows up in the world — from the first piece of content you see to the last detail of your stay. If something feels considered, that's by design.",
     image: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=800&auto=format&fit=crop",
     imageAlt: "Divine — Co-Founder, ZanziRocks",
-    accentClass: "from-sky-900/60",
+    accentClass: "from-black/20",
     social: {
       platform: "instagram",
       label: "Instagram",
@@ -55,16 +54,10 @@ export default function AboutTeamSection() {
   return (
     <section className="mb-32 md:mb-48">
       <div className="mb-14">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label text-xs mb-4"
-        >
-          The Team
-        </Badge>
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight">
-          Built by people{" "}
-          <span className="text-primary">who never left.</span>
-        </h2>
+        <p className="font-mono text-xs text-outline mb-4">The Team</p>
+        <h2 className="font-headline leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+A small team from Stone Town
+</h2>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

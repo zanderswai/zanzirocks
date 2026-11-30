@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 
 const FACTS = [
@@ -31,16 +30,10 @@ export default function MafiaWhaleSharkSection() {
 
         {/* Overlaid headline */}
         <div className="absolute inset-x-0 bottom-0 px-8 md:px-16 pb-10 max-w-3xl">
-          <Badge
-            variant="outline"
-            className="border-primary/40 text-primary font-label text-xs mb-4"
-          >
-            The Encounter
-          </Badge>
-          <h2 className="font-headline text-4xl md:text-6xl text-white leading-tight">
-            The Length of a School Bus.{" "}
-            <span className="text-primary">Two metres below you.</span>
-          </h2>
+          <p className="font-mono text-xs text-outline mb-4">The Encounter</p>
+          <h2 className="font-headline text-white leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+As long as a school bus, two metres below you
+</h2>
         </div>
       </div>
 

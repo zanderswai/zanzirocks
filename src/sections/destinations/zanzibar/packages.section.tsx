@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { RiArrowRightLine, RiTimeLine } from "@remixicon/react";
@@ -75,12 +74,7 @@ function PackageCard({ pkg }: { pkg: DeparturePackage }) {
       <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
       {/* Badge */}
-      <Badge
-        variant="secondary"
-        className="absolute top-4 left-4 font-label text-xs shadow-md"
-      >
-        {pkg.badge}
-      </Badge>
+      
 
       {/* Content */}
       <div className="absolute inset-x-0 bottom-0 p-5 flex flex-col gap-2">
@@ -120,16 +114,10 @@ export default function ZanzibarPackagesSection() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-12">
         <div>
-          <Badge
-            variant="outline"
-            className="border-primary/40 text-primary font-label text-xs mb-4"
-          >
-            Departing from here
-          </Badge>
-          <h2 className="font-headline text-4xl md:text-5xl leading-tight">
-            Adventures That{" "}
-            <span className="text-primary">Start here.</span>
-          </h2>
+          <p className="font-mono text-xs text-outline mb-4">Departing from here</p>
+          <h2 className="font-headline leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+Trips that start here
+</h2>
         </div>
         <Button
           asChild

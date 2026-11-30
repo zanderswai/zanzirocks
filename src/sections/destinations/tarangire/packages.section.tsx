@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { RiArrowRightLine, RiTimeLine, RiMapPinLine } from "@remixicon/react";
@@ -68,9 +67,7 @@ function PackageCard({ pkg }: { pkg: TgrPackage }) {
       <div className="absolute inset-0 bg-gradient-to-t from-black/96 via-black/50 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-      <Badge variant="secondary" className="absolute top-4 left-4 font-label text-xs">
-        {pkg.badge}
-      </Badge>
+      
       <div className="absolute inset-x-0 bottom-0 p-5 flex flex-col gap-2">
         <div className="flex items-center gap-3 flex-wrap">
           <div className="flex items-center gap-1.5">
@@ -96,7 +93,7 @@ function PackageCard({ pkg }: { pkg: TgrPackage }) {
         <div className="flex items-center justify-between border-t border-white/10 pt-3 mt-1">
           <span className="font-label text-primary font-medium text-sm">{pkg.price}</span>
           <span className="flex items-center gap-1.5 font-label text-xs text-white/35 group-hover:text-primary font-medium transition-colors duration-300">
-            Book Now <RiArrowRightLine className="size-3" />
+            Book now <RiArrowRightLine className="size-3" />
           </span>
         </div>
       </div>
@@ -109,16 +106,10 @@ export default function TarangirePackagesSection() {
     <section className="mb-32 md:mb-48">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-12">
         <div>
-          <Badge
-            variant="outline"
-            className="border-primary/40 text-primary font-label text-xs mb-4"
-          >
-            Packages featuring Tarangire
-          </Badge>
-          <h2 className="font-headline text-4xl md:text-5xl leading-tight">
-            The Elephants Are{" "}
-            <span className="text-primary">Waiting.</span>
-          </h2>
+          <p className="font-mono text-xs text-outline mb-4">Packages featuring Tarangire</p>
+          <h2 className="font-headline leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+Trips that include Tarangire
+</h2>
         </div>
         <Button
           asChild
@@ -126,7 +117,7 @@ export default function TarangirePackagesSection() {
           className="border-primary/40 text-primary hover:bg-primary/10 hover:text-primary text-xs font-medium shrink-0 gap-2"
         >
           <Link to="/packages">
-            All Packages <RiArrowRightLine />
+            All packages <RiArrowRightLine />
           </Link>
         </Button>
       </div>

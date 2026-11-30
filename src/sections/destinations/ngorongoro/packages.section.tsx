@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { RiArrowRightLine, RiTimeLine, RiMapPinLine } from "@remixicon/react";
@@ -19,7 +18,7 @@ function PackageCard({ pkg }: { pkg: NgoPackage }) {
       <div className="absolute inset-0 bg-gradient-to-t from-black/96 via-black/50 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-      <Badge variant="secondary" className="absolute top-4 left-4 font-label text-xs">{pkg.badge}</Badge>
+      
       <div className="absolute inset-x-0 bottom-0 p-5 flex flex-col gap-2">
         <div className="flex items-center gap-3 flex-wrap">
           <div className="flex items-center gap-1.5"><RiMapPinLine className="size-3 text-primary" /><span className="font-label text-xs text-white/45">Northern Circuit</span></div>
@@ -45,8 +44,10 @@ export default function NgorongoroPackagesSection() {
     <section className="mb-32 md:mb-48">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-12">
         <div>
-          <Badge variant="outline" className="border-primary/40 text-primary font-label text-xs mb-4">Packages featuring Ngorongoro</Badge>
-          <h2 className="font-headline text-4xl md:text-5xl leading-tight">The Crater is <span className="text-primary">Always the highlight.</span></h2>
+          <p className="font-mono text-xs text-outline mb-4">Packages featuring Ngorongoro</p>
+          <h2 className="font-headline leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+Trips that include the crater
+</h2>
         </div>
         <Button asChild variant="outline" className="border-primary/40 text-primary hover:bg-primary/10 hover:text-primary text-xs font-medium shrink-0 gap-2"><Link to="/packages">All packages <RiArrowRightLine /></Link></Button>
       </div>

@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 
 const FACTS = [
@@ -20,16 +19,10 @@ export default function WhaleSharkExperienceSection() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-8">
-          <Badge
-            variant="outline"
-            className="border-primary/40 text-primary font-label text-xs mb-4"
-          >
-            The Encounter
-          </Badge>
-          <h2 className="font-headline text-4xl md:text-6xl text-white leading-tight max-w-2xl">
-            Nothing prepares you{" "}
-            <span className="text-primary">for the scale of it.</span>
-          </h2>
+          <p className="font-mono text-xs text-outline mb-4">The Encounter</p>
+          <h2 className="font-headline text-white leading-tight max-w-2xl text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+Nothing prepares you for the size
+</h2>
         </div>
       </div>
 
@@ -67,8 +60,8 @@ export default function WhaleSharkExperienceSection() {
             </ul>
           </div>
 
-          <div className="rounded-xl bg-blue-500/5 border border-blue-500/15 p-6">
-            <p className="font-label text-xs text-blue-400/70 mb-2">Marine Park rules</p>
+          <div className="rounded-xl bg-surface-container-high border border-on-surface/12 p-6">
+            <p className="font-label text-xs text-on-surface-variant mb-2">Marine Park rules</p>
             <p className="text-on-surface-variant text-xs font-normal leading-relaxed">
               Mafia Island is a designated Marine Protected Area. No touching,
               chasing, or flash photography. These rules exist to protect the

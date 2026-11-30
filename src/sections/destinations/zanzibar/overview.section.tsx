@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 
 const STATS = [
@@ -33,18 +32,11 @@ export default function ZanzibarOverviewSection() {
 
         {/* ── Left: text ── */}
         <div className="lg:sticky lg:top-24">
-          <Badge
-            variant="outline"
-            className="border-primary/40 text-primary font-label text-xs mb-6"
-          >
-            The Island
-          </Badge>
+          <p className="font-mono text-xs text-outline mb-4">The Island</p>
 
-          <h2 className="font-headline text-4xl md:text-5xl leading-tight mb-8">
-            More Than a Beach.{" "}
-            <br className="hidden md:block" />
-            <span className="text-primary">A world apart.</span>
-          </h2>
+          <h2 className="font-headline leading-tight mb-8 text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+More than a beach
+</h2>
 
           <div className="flex flex-col gap-5 text-on-surface-variant text-sm leading-relaxed font-normal">
             <p>

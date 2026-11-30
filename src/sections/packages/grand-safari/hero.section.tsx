@@ -1,6 +1,5 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { RiArrowRightLine, RiStarFill } from "@remixicon/react";
+import { RiArrowRightLine } from "@remixicon/react";
 import { Link } from "react-router-dom";
 
 const CHIPS = [
@@ -22,7 +21,7 @@ export default function GrandSafariHeroSection() {
         <div className="absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-black/95 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-transparent" />
         {/* Subtle gold tint */}
-        <div className="absolute inset-0 bg-gradient-to-t from-amber-900/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
       </div>
 
       {/* Breadcrumb */}
@@ -38,23 +37,15 @@ export default function GrandSafariHeroSection() {
         <div className="max-w-5xl">
           {/* Premium rating */}
           <div className="flex items-center gap-2 mb-4">
-            <Badge
-              variant="outline"
-              className="border-primary/40 text-primary font-label text-xs"
-            >
-              Premium experience · Serengeti · Ngorongoro · Zanzibar
-            </Badge>
+            <p className="font-mono text-xs text-outline mb-4">Premium experience · Serengeti · Ngorongoro · Zanzibar</p>
             <div className="flex gap-0.5 ml-2">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <RiStarFill key={i} className="size-3 text-primary" />
-              ))}
+              <span className="font-mono text-xs tabular-nums">{5}.0/5</span>
             </div>
           </div>
 
-          <h1 className="font-headline text-5xl md:text-7xl lg:text-7xl text-white leading-none tracking-tight text-shadow-hero mb-6">
-            Grand Safari{" "}
-            <span className="text-primary">&amp; Zanzibar Town.</span>
-          </h1>
+          <h1 className="font-headline text-white text-shadow-hero mb-6 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
+Grand Safari & Zanzibar Town
+</h1>
 
           <div className="flex flex-wrap gap-2 mb-8">
             {CHIPS.map((chip, i) => (
@@ -78,16 +69,16 @@ export default function GrandSafariHeroSection() {
             <div className="flex flex-wrap gap-3 shrink-0 sm:ml-auto">
               <Button
                 asChild
-                className="bg-primary text-on-primary hover:bg-primary-container font-medium text-xs px-8 gap-2"
+                className="bg-primary text-on-primary hover:bg-primary-fixed font-medium text-sm px-5 gap-2 h-11 rounded-lg"
               >
                 <Link to="/contact">
-                  Book This Safari <RiArrowRightLine data-icon="inline-end" />
+                  Book this safari <RiArrowRightLine data-icon="inline-end" />
                 </Link>
               </Button>
               <Button
                 asChild
                 variant="outline"
-                className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white backdrop-blur-sm font-label text-xs px-8"
+                className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white backdrop-blur-sm font-label text-sm px-5 h-11 rounded-lg"
               >
                 <Link to="#itinerary">See itinerary</Link>
               </Button>

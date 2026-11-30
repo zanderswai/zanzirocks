@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { RiArrowRightLine, RiArrowDownLine } from "@remixicon/react";
 import { Link } from "react-router-dom";
@@ -35,17 +34,11 @@ export default function NyerereHeroSection() {
 
       {/* Centered content */}
       <div className="relative z-10 text-center px-6 max-w-4xl">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label text-xs mb-6"
-        >
-          Southern Circuit · safari destination
-        </Badge>
+        <p className="font-mono text-xs text-outline mb-4">Southern Circuit · safari destination</p>
 
-        <h1 className="font-headline text-6xl md:text-7xl lg:text-7xl text-white leading-none mb-6 tracking-tight text-shadow-hero">
-          Africa's Largest <br />
-          <span className="text-primary">National Park.</span>
-        </h1>
+        <h1 className="font-headline text-white mb-6 text-shadow-hero text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
+Nyerere, Africa's largest national park
+</h1>
 
         <p className="text-white/55 text-base md:text-lg font-normal max-w-2xl mx-auto mb-12 leading-relaxed">
           Wilder, less crowded, and 45 minutes from Zanzibar by air.
@@ -69,7 +62,7 @@ export default function NyerereHeroSection() {
         <div className="flex flex-wrap justify-center gap-3">
           <Button
             asChild
-            className="bg-primary text-on-primary hover:bg-primary-container font-medium text-xs px-8 gap-2"
+            className="bg-primary text-on-primary hover:bg-primary-fixed font-medium text-sm px-5 gap-2 h-11 rounded-lg"
           >
             <Link to="/packages/nyerere-fly-in-safari-3-days">
               Book Fly-In Safari
@@ -79,7 +72,7 @@ export default function NyerereHeroSection() {
           <Button
             asChild
             variant="outline"
-            className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white backdrop-blur-sm font-label text-xs px-8"
+            className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white backdrop-blur-sm font-label text-sm px-5 h-11 rounded-lg"
           >
             <Link to="/contact">Plan my trip</Link>
           </Button>

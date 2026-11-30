@@ -319,7 +319,7 @@ export default function PackagesSection() {
     <section className="py-20 md:py-28">
       {/* Heading */}
       <div className="mb-10 md:mb-12 max-w-2xl">
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+        <h2 className="font-headline leading-tight tracking-[-0.02em] text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
           Eight trips, from a day to six
         </h2>
         <p className="mt-4 text-base text-on-surface-variant">

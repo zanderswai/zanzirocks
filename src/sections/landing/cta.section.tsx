@@ -16,9 +16,9 @@ export default function CTASection() {
       </div>
 
       <div className="relative z-10 text-center max-w-3xl mx-auto px-4">
-        <h2 className="text-6xl md:text-7xl font-headline font-medium text-white mb-10 leading-tight">
+        <h2 className="font-headline font-medium text-white mb-10 leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
           Define your <br />
-          <span className="text-primary font-normal">own legacy.</span>
+          <span className="font-normal">own legacy.</span>
         </h2>
         <p className="text-on-surface-variant text-lg mb-16 max-w-xl mx-auto font-normal">
           The journey of a lifetime begins with a single conversation. Let our curators craft your next masterpiece.
@@ -27,7 +27,7 @@ export default function CTASection() {
         <div className="flex flex-col sm:flex-row gap-6 justify-center">
           <Button
             asChild
-            className="bg-primary text-on-primary hover:bg-primary-container px-12 py-5 h-auto font-medium text-sm shadow-lg transition-transform"
+            className="bg-primary text-on-primary hover:bg-primary-fixed px-5 py-5 h-auto font-medium text-sm shadow-lg transition-transform h-11 rounded-lg"
           >
             <Link to="/contact">Start your journey</Link>
           </Button>

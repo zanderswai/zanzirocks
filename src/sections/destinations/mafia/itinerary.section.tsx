@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
@@ -59,16 +58,10 @@ export default function MafiaItinerarySection() {
   return (
     <section className="mb-32 md:mb-48">
       <div className="text-center mb-14">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label text-xs mb-4"
-        >
-          The day trip
-        </Badge>
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight mb-4">
-          One Day.{" "}
-          <span className="text-primary">A lifetime's memory.</span>
-        </h2>
+        <p className="font-mono text-xs text-outline mb-4">The day trip</p>
+        <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+One day, start to finish
+</h2>
         <p className="text-on-surface-variant text-sm font-normal max-w-md mx-auto leading-relaxed">
           Every detail handled. You just show up. Here's what your day looks
           like.
@@ -118,7 +111,7 @@ export default function MafiaItinerarySection() {
                 >
                   {step.title}
                   {step.highlight && (
-                    <span className="ml-2 font-label text-xs bg-primary/15 text-primary px-2 py-0.5 rounded-full">
+                    <span className="ml-2 font-label text-xs bg-primary/15 px-2 py-0.5 rounded-full">
                       Key moment
                     </span>
                   )}

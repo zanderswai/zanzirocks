@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { RiArrowRightLine } from "@remixicon/react";
 import { Link } from "react-router-dom";
@@ -34,16 +33,10 @@ export default function NorthernCircuitHeroSection() {
 
       <div className="relative z-10 mt-auto px-8 md:px-16 pb-16">
         <div className="max-w-5xl">
-          <Badge
-            variant="outline"
-            className="border-primary/40 text-primary font-label text-xs mb-4"
-          >
-            Adventure pick · 3 parks · private vehicle
-          </Badge>
-          <h1 className="font-headline text-5xl md:text-7xl lg:text-7xl text-white leading-none tracking-tight text-shadow-hero mb-6">
-            The full{" "}
-            <span className="text-primary">Northern Circuit.</span>
-          </h1>
+          <p className="font-mono text-xs text-outline mb-4">Adventure pick · 3 parks · private vehicle</p>
+          <h1 className="font-headline text-white text-shadow-hero mb-6 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
+The northern circuit in four days
+</h1>
 
           <div className="flex flex-wrap gap-2 mb-8">
             {CHIPS.map((chip, i) => (
@@ -66,16 +59,16 @@ export default function NorthernCircuitHeroSection() {
             <div className="flex flex-wrap gap-3 shrink-0 sm:ml-auto">
               <Button
                 asChild
-                className="bg-primary text-on-primary hover:bg-primary-container font-medium text-xs px-8 gap-2"
+                className="bg-primary text-on-primary hover:bg-primary-fixed font-medium text-sm px-5 gap-2 h-11 rounded-lg"
               >
                 <Link to="/contact">
-                  Request Pricing <RiArrowRightLine data-icon="inline-end" />
+                  Request pricing <RiArrowRightLine data-icon="inline-end" />
                 </Link>
               </Button>
               <Button
                 asChild
                 variant="outline"
-                className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white backdrop-blur-sm font-label text-xs px-8"
+                className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white backdrop-blur-sm font-label text-sm px-5 h-11 rounded-lg"
               >
                 <Link to="#itinerary">See itinerary</Link>
               </Button>

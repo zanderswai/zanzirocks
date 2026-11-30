@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 type Season = "peak" | "shoulder" | "low";
@@ -41,16 +40,10 @@ export default function ZanzibarBestTimeSection() {
     <section className="mb-32 md:mb-48">
       {/* Header */}
       <div className="text-center mb-14">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label text-xs mb-4"
-        >
-          Plan your visit
-        </Badge>
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight mb-4">
-          When to Come to{" "}
-          <span className="text-primary">Zanzibar</span>
-        </h2>
+        <p className="font-mono text-xs text-outline mb-4">Plan your visit</p>
+        <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+When to come to Zanzibar
+</h2>
         <p className="text-on-surface-variant text-sm font-normal max-w-md mx-auto leading-relaxed">
           Two dry seasons, separated by rains. Both are worth it — the rains are
           what keep the island so vividly green.

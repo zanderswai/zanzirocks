@@ -1,13 +1,12 @@
 import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Separator } from "@/components/ui/separator";
-import { RiStarFill, RiCameraLine } from "@remixicon/react";
+import { RiCameraLine } from "@remixicon/react";
 import { cn } from "@/lib/utils";
 
 type Category = "all" | "ocean" | "reef" | "island" | "encounter";
-type Review = { name: string; initials: string; flag: string; quote: string; rating: number };
+type Review = { name: string; initials: string; quote: string; rating: number };
 type GalleryItem = { id: string; category: Exclude<Category, "all">; image: string; alt: string; aspect: "portrait" | "landscape"; review?: Review };
 
 const ITEMS: GalleryItem[] = [
@@ -15,13 +14,13 @@ const ITEMS: GalleryItem[] = [
     id: "m1", category: "encounter",
     image: "https://images.unsplash.com/photo-1621583628955-42fbc37bf424?q=80&w=1200&auto=format&fit=crop",
     alt: "Whale shark encounter open ocean Mafia Island", aspect: "portrait",
-    review: { name: "Anna L.", initials: "AL", flag: "🇩🇪", quote: "I've dived three oceans. Nothing came close to this moment.", rating: 5 },
+    review: { name: "Anna L.", initials: "AL",  quote: "I've dived three oceans. Nothing came close to this moment.", rating: 5 },
   },
   {
     id: "m2", category: "ocean",
     image: "https://images.unsplash.com/photo-1583212292454-1fe6229603b7?q=80&w=1200&auto=format&fit=crop",
     alt: "Snorkelling in clear Mafia Island waters", aspect: "landscape",
-    review: { name: "James K.", initials: "JK", flag: "🇺🇸", quote: "The visibility was extraordinary. You could see for forty metres.", rating: 5 },
+    review: { name: "James K.", initials: "JK",  quote: "The visibility was extraordinary. You could see for forty metres.", rating: 5 },
   },
   {
     id: "m3", category: "reef",
@@ -32,7 +31,7 @@ const ITEMS: GalleryItem[] = [
     id: "m4", category: "island",
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop",
     alt: "Mafia Island shore and clear shallows", aspect: "landscape",
-    review: { name: "Sarah M.", initials: "SM", flag: "🇬🇧", quote: "We had lunch on the shore and the ocean was completely deserted. Perfect.", rating: 5 },
+    review: { name: "Sarah M.", initials: "SM",  quote: "We had lunch on the shore and the ocean was completely deserted. Perfect.", rating: 5 },
   },
   {
     id: "m5", category: "encounter",
@@ -43,7 +42,7 @@ const ITEMS: GalleryItem[] = [
     id: "m6", category: "island",
     image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?q=80&w=1200&auto=format&fit=crop",
     alt: "Kilindoni town Mafia Island local market", aspect: "landscape",
-    review: { name: "Marcus T.", initials: "MT", flag: "🇨🇦", quote: "Kilindoni felt like the real Tanzania — completely unhurried, genuine.", rating: 5 },
+    review: { name: "Marcus T.", initials: "MT",  quote: "Kilindoni felt like the real Tanzania — completely unhurried, genuine.", rating: 5 },
   },
   {
     id: "m7", category: "ocean",
@@ -54,7 +53,7 @@ const ITEMS: GalleryItem[] = [
     id: "m8", category: "reef",
     image: "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?q=80&w=1200&auto=format&fit=crop",
     alt: "Turquoise shallow reef Mafia Island", aspect: "portrait",
-    review: { name: "Lena S.", initials: "LS", flag: "🇳🇱", quote: "The colours underwater were like nothing in the Mediterranean.", rating: 5 },
+    review: { name: "Lena S.", initials: "LS",  quote: "The colours underwater were like nothing in the Mediterranean.", rating: 5 },
   },
   {
     id: "m9", category: "island",
@@ -73,7 +72,7 @@ const FILTERS: { value: Category; label: string }[] = [
 
 const PROOF = [
   { value: "$550", label: "Adults per person" },
-  { value: "4.9★", label: "Average guest rating" },
+  { value: "4.9/5", label: "Average guest rating" },
   { value: "Oct–Feb", label: "Peak whale shark season" },
 ];
 
@@ -83,7 +82,7 @@ const ASPECT_CLASS: Record<"portrait" | "landscape", string> = { portrait: "aspe
 function Stars({ count }: { count: number }) {
   return (
     <div className="flex gap-0.5">
-      {Array.from({ length: count }).map((_, i) => <RiStarFill key={i} className="size-2.5 text-[#00b67a]" />)}
+      <span className="font-mono text-xs tabular-nums">{count}.0/5</span>
     </div>
   );
 }
@@ -114,11 +113,11 @@ function GalleryCard({ item }: { item: GalleryItem }) {
                 <AvatarFallback className="bg-primary-container/20 text-primary text-xs font-medium">{item.review.initials}</AvatarFallback>
               </Avatar>
               <div className="min-w-0">
-                <p className="font-label text-[13px] font-medium text-white truncate">{item.review.name} <span className="text-xs">{item.review.flag}</span></p>
+                <p className="font-label text-[13px] font-medium text-white truncate">{item.review.name} <span className="text-xs"></span></p>
                 <Stars count={item.review.rating} />
               </div>
             </div>
-            <Badge variant="outline" className="border-primary/30 text-primary/70 font-label text-xs shrink-0">Verified</Badge>
+            <p className="font-mono text-xs text-outline mb-4">Verified</p>
           </div>
         </div>
       )}
@@ -136,12 +135,10 @@ export default function MafiaGallerySection() {
     <section className="mb-32 md:mb-48">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-10">
         <div>
-          <Badge variant="outline" className="border-primary/40 text-primary font-label text-xs mb-4">
-            In the water & on the shore
-          </Badge>
-          <h2 className="font-headline text-4xl md:text-5xl leading-tight">
-            Seen Through <span className="text-primary">Their masks.</span>
-          </h2>
+          <p className="font-mono text-xs text-outline mb-4">In the water & on the shore</p>
+          <h2 className="font-headline leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+From the water at Mafia
+</h2>
         </div>
         <p className="text-on-surface-variant text-sm font-normal max-w-xs leading-relaxed sm:text-right">
           Real guests. Real encounters. Shot on the day of their trip.

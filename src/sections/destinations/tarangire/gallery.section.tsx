@@ -1,12 +1,11 @@
 import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@/components/ui/toggle-group";
-import { RiStarFill, RiVerifiedBadgeFill } from "@remixicon/react";
+import { RiVerifiedBadgeFill } from "@remixicon/react";
 import { cn } from "@/lib/utils";
 
 type FilterKey = "all" | "elephants" | "baobabs" | "river" | "birds";
@@ -128,9 +127,7 @@ const FILTERS: { key: FilterKey; label: string }[] = [
 function StarRating({ rating }: { rating: number }) {
   return (
     <div className="flex gap-0.5">
-      {Array.from({ length: rating }).map((_, i) => (
-        <RiStarFill key={i} className="size-3 text-primary" />
-      ))}
+      <span className="font-mono text-xs tabular-nums">{rating}.0/5</span>
     </div>
   );
 }
@@ -147,16 +144,10 @@ export default function TarangireGallerySection() {
     <section className="mb-32 md:mb-48">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-10">
         <div>
-          <Badge
-            variant="outline"
-            className="border-primary/40 text-primary font-label text-xs mb-4"
-          >
-            Gallery
-          </Badge>
-          <h2 className="font-headline text-4xl md:text-5xl leading-tight">
-            Africa's{" "}
-            <span className="text-primary">Best-kept secret.</span>
-          </h2>
+          <p className="font-mono text-xs text-outline mb-4">Gallery</p>
+          <h2 className="font-headline leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+Tarangire, as guests saw it
+</h2>
         </div>
         <ToggleGroup
           type="single"
@@ -168,7 +159,7 @@ export default function TarangireGallerySection() {
             <ToggleGroupItem
               key={f.key}
               value={f.key}
-              className="font-label text-xs border border-outline-variant/20 px-3 py-1 h-auto rounded-full data-[state=on]:bg-primary data-[state=on]:text-on-primary data-[state=on]:border-primary"
+              className="font-label text-sm border border-outline-variant/20 px-3 py-1 h-auto rounded-full data-[state=on]:bg-primary data-[state=on]:text-on-primary data-[state=on]:border-primary h-11"
             >
               {f.label}
             </ToggleGroupItem>
@@ -221,7 +212,7 @@ export default function TarangireGallerySection() {
       {/* Social proof */}
       <div className="mt-14 grid grid-cols-3 gap-px bg-outline-variant/10 rounded-xl overflow-hidden">
         {[
-          { value: "4.9★", label: "Average guest rating" },
+          { value: "4.9/5", label: "Average guest rating" },
           { value: "550+", label: "Bird species recorded" },
           { value: "No crowds", label: "Tanzania's hidden gem" },
         ].map((stat, i) => (

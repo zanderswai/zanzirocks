@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 
 const DIMENSIONS = [
@@ -31,16 +30,10 @@ export default function NgorongoroCraterSection() {
       {/* Editorial — two columns */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
         <div>
-          <Badge
-            variant="outline"
-            className="border-primary/40 text-primary font-label text-xs mb-5"
-          >
-            A world unto itself
-          </Badge>
+          <p className="font-mono text-xs text-outline mb-4">A world unto itself</p>
           <h2 className="font-headline text-4xl leading-tight mb-6">
-            When the Volcano Collapsed, <br />
-            <span className="text-primary">a paradise was born.</span>
-          </h2>
+A collapsed volcano, now full of wildlife
+</h2>
           <div className="flex flex-col gap-4 text-on-surface-variant text-sm leading-relaxed font-normal">
             <p>
               Two and a half million years ago, one of the largest volcanoes

@@ -1,10 +1,9 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 
 const STATS = [
   { value: "6", label: "Destinations" },
   { value: "100%", label: "Local guides" },
-  { value: "4.9★", label: "Guest rating" },
+  { value: "4.9/5", label: "Guest rating" },
   { value: "Zanzibar", label: "Home base" },
 ];
 
@@ -14,17 +13,11 @@ export default function AboutCompanySection() {
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-16 items-end">
         {/* Left: headline block */}
         <div>
-          <Badge
-            variant="outline"
-            className="border-primary/40 text-primary font-label text-xs mb-6"
-          >
-            Est. Zanzibar · Tanzania
-          </Badge>
+          <p className="font-mono text-xs text-outline mb-4">Est. Zanzibar · Tanzania</p>
 
-          <h1 className="font-headline text-5xl md:text-7xl lg:text-7xl leading-none tracking-tight mb-8">
-            Tanzania through the eyes{" "}
-            <span className="text-primary">of people who live here.</span>
-          </h1>
+          <h1 className="font-headline mb-8 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
+Tanzania, shown by people who live here
+</h1>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-outline-variant/10 rounded-xl overflow-hidden mt-12">
             {STATS.map((stat, i) => (

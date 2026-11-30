@@ -1,11 +1,9 @@
 import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Separator } from "@/components/ui/separator";
 import {
-  RiStarFill,
   RiInstagramLine,
   RiArrowRightLine,
   RiCameraLine,
@@ -19,7 +17,6 @@ type Category = "all" | "beach" | "stone-town" | "marine" | "culture";
 type Review = {
   name: string;
   initials: string;
-  flag: string;
   quote: string;
   rating: number;
 };
@@ -45,8 +42,7 @@ const ITEMS: GalleryItem[] = [
     aspect: "portrait",
     review: {
       name: "Sarah M.",
-      initials: "SM",
-      flag: "🇬🇧",
+      initials: "SM", 
       quote:
         "The beach alone was worth the flight. Everything after was a bonus.",
       rating: 5,
@@ -61,8 +57,7 @@ const ITEMS: GalleryItem[] = [
     aspect: "landscape",
     review: {
       name: "Marcus T.",
-      initials: "MT",
-      flag: "🇨🇦",
+      initials: "MT", 
       quote: "Stone Town felt like stepping into another era entirely.",
       rating: 5,
     },
@@ -84,8 +79,7 @@ const ITEMS: GalleryItem[] = [
     aspect: "landscape",
     review: {
       name: "Anna L.",
-      initials: "AL",
-      flag: "🇩🇪",
+      initials: "AL", 
       quote:
         "The spice tour completely changed how I think about flavour.",
       rating: 5,
@@ -108,8 +102,7 @@ const ITEMS: GalleryItem[] = [
     aspect: "landscape",
     review: {
       name: "James K.",
-      initials: "JK",
-      flag: "🇺🇸",
+      initials: "JK", 
       quote:
         "That dhow cruise at sunset. My most-shared photo. Ever.",
       rating: 5,
@@ -124,8 +117,7 @@ const ITEMS: GalleryItem[] = [
     aspect: "landscape",
     review: {
       name: "Lena S.",
-      initials: "LS",
-      flag: "🇳🇱",
+      initials: "LS", 
       quote:
         "I came for Zanzibar's beaches. Left having snorkelled with whale sharks.",
       rating: 5,
@@ -148,8 +140,7 @@ const ITEMS: GalleryItem[] = [
     aspect: "landscape",
     review: {
       name: "Jameson T.",
-      initials: "JT",
-      flag: "✦",
+      initials: "JT", 
       quote:
         "Every detail was considered, every moment curated — nothing felt staged.",
       rating: 5,
@@ -167,7 +158,7 @@ const FILTERS: { value: Category; label: string }[] = [
 
 const PROOF_STATS = [
   { value: "500+", label: "Adventures launched" },
-  { value: "4.9★", label: "Average guest rating" },
+  { value: "4.9/5", label: "Average guest rating" },
   { value: "42+",  label: "Countries represented" },
 ];
 
@@ -181,9 +172,7 @@ const ASPECT: Record<"portrait" | "landscape", string> = {
 function Stars({ count }: { count: number }) {
   return (
     <div className="flex gap-0.5">
-      {Array.from({ length: count }).map((_, i) => (
-        <RiStarFill key={i} className="size-2.5 text-[#00b67a]" />
-      ))}
+      <span className="font-mono text-xs tabular-nums">{count}.0/5</span>
     </div>
   );
 }
@@ -247,17 +236,12 @@ function GalleryCard({ item }: { item: GalleryItem }) {
               <div className="min-w-0">
                 <p className="font-label text-[13px] font-medium text-white truncate">
                   {item.review.name}{" "}
-                  <span className="text-xs">{item.review.flag}</span>
+                  <span className="text-xs"></span>
                 </p>
                 <Stars count={item.review.rating} />
               </div>
             </div>
-            <Badge
-              variant="outline"
-              className="border-primary/30 text-primary/70 font-label text-xs shrink-0"
-            >
-              Verified
-            </Badge>
+            <p className="font-mono text-xs text-outline mb-4">Verified</p>
           </div>
         </div>
       )}
@@ -284,16 +268,10 @@ export default function ZanzibarGallerySection() {
       {/* ── Header ── */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-10">
         <div>
-          <Badge
-            variant="outline"
-            className="border-primary/40 text-primary font-label text-xs mb-4"
-          >
-            Through their eyes
-          </Badge>
-          <h2 className="font-headline text-4xl md:text-5xl leading-tight">
-            Real Moments.{" "}
-            <span className="text-primary">Real people.</span>
-          </h2>
+          <p className="font-mono text-xs text-outline mb-4">Through their eyes</p>
+          <h2 className="font-headline leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+Zanzibar, as guests saw it
+</h2>
         </div>
 
         <Button

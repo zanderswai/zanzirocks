@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Link } from "react-router-dom";
@@ -29,16 +28,10 @@ export default function NyerereBookingSection() {
   return (
     <section className="mb-32 md:mb-48">
       <div className="mb-12">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label text-xs mb-4"
-        >
-          What's included
-        </Badge>
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight">
-          Everything covered.{" "}
-          <span className="text-primary">You just arrive.</span>
-        </h2>
+        <p className="font-mono text-xs text-outline mb-4">What's included</p>
+        <h2 className="font-headline leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+Everything covered from the airstrip
+</h2>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8 items-start">
@@ -99,10 +92,10 @@ export default function NyerereBookingSection() {
           <div className="flex flex-col gap-2.5">
             <Button
               asChild
-              className="w-full bg-primary text-on-primary hover:bg-primary-container font-medium text-xs gap-2"
+              className="w-full bg-primary text-on-primary hover:bg-primary-fixed font-medium text-sm gap-2 h-11 rounded-lg"
             >
               <Link to="/contact">
-                Book This Safari <RiArrowRightLine className="size-3" />
+                Book this safari <RiArrowRightLine className="size-3" />
               </Link>
             </Button>
             <Button

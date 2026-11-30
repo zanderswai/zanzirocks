@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 
 type IconEntry = {
@@ -29,16 +28,10 @@ export default function SerengetiNgorongoroHighlightsSection() {
   return (
     <section className="mb-32 md:mb-48">
       <div className="text-center mb-14">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label text-xs mb-4"
-        >
-          Two Icons. One Package.
-        </Badge>
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight mb-4">
-          Nothing else in Africa{" "}
-          <span className="text-primary">comes close.</span>
-        </h2>
+        <p className="font-mono text-xs text-outline mb-4">Two Icons. One Package.</p>
+        <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+Why these two parks together
+</h2>
         <p className="text-on-surface-variant text-sm font-normal max-w-lg mx-auto leading-relaxed">
           The Serengeti and Ngorongoro aren't just two parks — they're two
           completely different wildlife experiences that happen to sit two hours
@@ -56,11 +49,11 @@ export default function SerengetiNgorongoroHighlightsSection() {
             loading="lazy"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-amber-900/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
 
           <div className="absolute inset-x-0 bottom-0 p-7 flex flex-col gap-4">
             <div>
-              <p className="font-label text-xs text-amber-400/70 mb-1">
+              <p className="font-label text-xs text-on-surface-variant mb-1">
                 Days 1 – 2
               </p>
               <h3 className="font-headline text-3xl text-white">

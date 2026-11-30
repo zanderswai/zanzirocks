@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { RiArrowRightLine, RiTimeLine, RiMapPinLine, RiGroupLine, RiStarFill } from "@remixicon/react";
+import { RiArrowRightLine, RiTimeLine, RiMapPinLine, RiGroupLine } from "@remixicon/react";
 import { cn } from "@/lib/utils";
 
 type Package = {
@@ -35,7 +34,7 @@ const PACKAGES: Package[] = [
     highlights: ["Wildebeest calving season (Dec–Mar)", "Ngorongoro: lion, leopard, rhino in one descent", "Zanzibar Stone Town night cap"],
     image: "https://plus.unsplash.com/premium_photo-1661894639801-a671abf61b43?q=80&w=1200&auto=format&fit=crop",
     imageAlt: "Luxury tented camp at sunset on the Serengeti plains",
-    accentClass: "from-amber-900/50",
+    accentClass: "from-black/20",
     rating: 5,
   },
   {
@@ -50,7 +49,7 @@ const PACKAGES: Package[] = [
     highlights: ["Fly direct from Zanzibar to Serengeti", "Full-day Serengeti game drives", "600m descent into Ngorongoro Crater"],
     image: "https://images.unsplash.com/photo-1721840432289-d0041522103d?q=80&w=900&auto=format&fit=crop",
     imageAlt: "Wildebeest herd crossing the Serengeti plains at golden hour",
-    accentClass: "from-amber-900/40",
+    accentClass: "from-black/20",
     rating: 5,
   },
   {
@@ -65,7 +64,7 @@ const PACKAGES: Package[] = [
     highlights: ["Light aircraft from Zanzibar", "Rufiji River boat safaris", "Largest wild dog population in Africa"],
     image: "https://images.unsplash.com/photo-1695367255234-2cb7fbc6425b?q=80&w=900&auto=format&fit=crop",
     imageAlt: "Boat safari on the Rufiji River in Nyerere National Park",
-    accentClass: "from-emerald-900/40",
+    accentClass: "from-black/20",
     rating: 5,
   },
   {
@@ -95,7 +94,7 @@ const PACKAGES: Package[] = [
     highlights: ["Whale sharks up to 10m in length", "Pristine coral reef snorkelling", "Protected Mafia Island Marine Park"],
     image: "https://plus.unsplash.com/premium_photo-1670349272577-58ee4aad079b?q=80&w=900&auto=format&fit=crop",
     imageAlt: "Whale shark swimming in the crystal clear Indian Ocean off Mafia Island",
-    accentClass: "from-blue-900/50",
+    accentClass: "from-black/20",
     rating: 5,
   },
 ];
@@ -103,9 +102,7 @@ const PACKAGES: Package[] = [
 function StarRow({ count }: { count: number }) {
   return (
     <div className="flex gap-0.5">
-      {Array.from({ length: count }).map((_, i) => (
-        <RiStarFill key={i} className="size-2.5 text-primary" />
-      ))}
+      <span className="font-mono text-xs tabular-nums">{count}.0/5</span>
     </div>
   );
 }
@@ -132,10 +129,8 @@ function PackageCard({ pkg, featured = false }: { pkg: Package; featured?: boole
 
       {/* Top */}
       <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-        <Badge variant="secondary" className="font-label text-xs bg-black/40 backdrop-blur-sm border-white/10 text-white/70">
-          {pkg.badge}
-        </Badge>
-        <span className="font-label text-xs font-medium text-primary bg-black/40 backdrop-blur-sm border border-primary/30 rounded-full px-2.5 py-0.5">
+        <span />
+        <span className="font-mono text-xs text-white bg-black/50 rounded-md px-2 py-1 tabular-nums">
           {pkg.price}
         </span>
       </div>
@@ -202,7 +197,7 @@ function CustomSafariCard() {
             </p>
             <h3 className="font-headline text-3xl md:text-4xl leading-tight mb-3">
               Nothing fits?{" "}
-              <span className="text-primary">We'll build it.</span>
+              <span>We'll build it.</span>
             </h3>
             <p className="text-on-surface-variant text-sm font-normal leading-relaxed max-w-md">
               Every itinerary we've ever sold started with a conversation. Tell
@@ -213,10 +208,10 @@ function CustomSafariCard() {
           <div className="flex flex-wrap gap-3 mt-4">
             <Button
               asChild
-              className="bg-primary text-on-primary hover:bg-primary-container font-medium text-xs px-7 gap-2"
+              className="bg-primary text-on-primary hover:bg-primary-fixed font-medium text-sm px-7 gap-2 h-11 rounded-lg"
             >
               <Link to="/contact">
-                Start Planning <RiArrowRightLine className="size-3" />
+                Start planning <RiArrowRightLine className="size-3" />
               </Link>
             </Button>
             <div className="flex items-center gap-2">

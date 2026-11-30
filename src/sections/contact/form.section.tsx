@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import {
   Select,
@@ -54,8 +53,8 @@ export default function ContactFormSection() {
           </div>
           <div>
             <h2 className="font-headline text-3xl md:text-4xl mb-3">
-              Message received.
-            </h2>
+Message received
+</h2>
             <p className="text-on-surface-variant font-normal text-sm leading-relaxed max-w-sm">
               We'll review your trip details and get back to you shortly. Expect
               a reply within 24 hours — often much sooner via WhatsApp.
@@ -194,13 +193,13 @@ export default function ContactFormSection() {
             <Button
               type="submit"
               disabled={formState === "submitting"}
-              className="bg-primary text-on-primary hover:bg-primary/90 font-medium text-xs px-7 gap-2 shrink-0"
+              className="bg-primary text-on-primary hover:bg-primary/90 font-medium text-sm px-7 gap-2 shrink-0 h-11 rounded-lg"
             >
               {formState === "submitting" ? (
                 "Sending..."
               ) : (
                 <>
-                  Send Enquiry <RiSendPlaneLine className="size-3.5" />
+                  Send enquiry <RiSendPlaneLine className="size-3.5" />
                 </>
               )}
             </Button>
@@ -251,12 +250,7 @@ export default function ContactFormSection() {
           <Separator className="bg-outline-variant/10" />
 
           <div className="rounded-2xl border border-outline-variant/10 bg-surface-container p-7">
-            <Badge
-              variant="outline"
-              className="border-primary/30 text-primary font-label text-xs mb-4"
-            >
-              Best time to visit
-            </Badge>
+            <p className="font-mono text-xs text-outline mb-4">Best time to visit</p>
             <div className="flex flex-col gap-3">
               {[
                 { months: "Jul – Oct", note: "Dry season · Great Migration peak" },

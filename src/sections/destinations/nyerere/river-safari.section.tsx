@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import {
   RiSailboatLine,
@@ -68,16 +67,10 @@ export default function NyerereRiverSafariSection() {
         {/* ── Right: activities ── */}
         <div className="bg-surface-container-low flex flex-col justify-center px-8 md:px-12 py-12 gap-8">
           <div>
-            <Badge
-              variant="outline"
-              className="border-primary/40 text-primary font-label text-xs mb-4"
-            >
-              Signature experiences
-            </Badge>
-            <h2 className="font-headline text-4xl md:text-5xl leading-tight">
-              The River. The Bush. <br />
-              <span className="text-primary">The Wild.</span>
-            </h2>
+            <p className="font-mono text-xs text-outline mb-4">Signature experiences</p>
+            <h2 className="font-headline leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+By boat on the Rufiji
+</h2>
           </div>
 
           <div className="flex flex-col divide-y divide-outline-variant/10">
@@ -109,7 +102,7 @@ export default function NyerereRiverSafariSection() {
 
           <Button
             asChild
-            className="w-fit bg-primary text-on-primary hover:bg-primary-container font-medium text-xs px-8 gap-2"
+            className="w-fit bg-primary text-on-primary hover:bg-primary-fixed font-medium text-sm px-5 gap-2 h-11 rounded-lg"
           >
             <Link to="/packages/nyerere-fly-in-safari-3-days">
               See the full itinerary

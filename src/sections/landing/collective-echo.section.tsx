@@ -116,7 +116,7 @@ export default function CollectiveEchoSection() {
       {/* Heading */}
       <div className="mb-10 md:mb-12 max-w-2xl">
         <p className="font-mono text-xs text-outline mb-3">500+ trips run</p>
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+        <h2 className="font-headline leading-tight tracking-[-0.02em] text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
           In their words
         </h2>
         <p className="mt-4 text-base text-on-surface-variant">

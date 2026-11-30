@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 
 const MODES = [
@@ -26,16 +25,10 @@ export default function NyerereExperienceSection() {
   return (
     <section className="mb-32 md:mb-48">
       <div className="text-center mb-14">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label text-xs mb-4"
-        >
-          Three safari modes
-        </Badge>
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight mb-4">
-          By Air. By Boat.{" "}
-          <span className="text-primary">On Foot.</span>
-        </h2>
+        <p className="font-mono text-xs text-outline mb-4">Three safari modes</p>
+        <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+By air, by boat and on foot
+</h2>
         <p className="text-on-surface-variant text-sm font-normal max-w-lg mx-auto leading-relaxed">
           Nyerere is the only national park in Tanzania where you can experience
           safari from three completely different perspectives in a single trip.
@@ -66,7 +59,7 @@ export default function NyerereExperienceSection() {
         ))}
       </div>
 
-      <div className="mt-10 rounded-xl bg-emerald-500/5 border border-emerald-500/15 p-6">
+      <div className="mt-10 rounded-xl bg-surface-container-high border border-on-surface/12 p-6">
         <p className="font-label text-xs text-emerald-400/70 mb-2">Wild dogs</p>
         <p className="text-on-surface-variant text-sm font-normal leading-relaxed max-w-3xl">
           Nyerere holds the largest population of African wild dogs in the world. Your guide knows the packs by name.

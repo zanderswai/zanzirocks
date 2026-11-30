@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { RiArrowRightLine } from "@remixicon/react";
 import { Link } from "react-router-dom";
@@ -31,17 +30,12 @@ export default function SerengetiHeroSection() {
       <div className="relative z-10 mt-auto px-8 md:px-16 pb-16">
         <div className="max-w-5xl">
           {/* Overline */}
-          <Badge
-            variant="outline"
-            className="border-primary/40 text-primary font-label text-xs mb-4"
-          >
-            Northern Circuit · Tanzania's icon
-          </Badge>
+          <p className="font-mono text-xs text-outline mb-4">Northern Circuit · Tanzania's icon</p>
 
           {/* Headline — very large, takes full width */}
-          <h1 className="font-headline text-6xl md:text-7xl lg:text-7xl text-white leading-none tracking-tight text-shadow-hero mb-6">
-            The Great <span className="text-primary">Migration.</span>
-          </h1>
+          <h1 className="font-headline text-white text-shadow-hero mb-6 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
+The Serengeti and the great migration
+</h1>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6">
             <p className="text-white/55 text-base font-normal max-w-xl leading-relaxed">
@@ -52,7 +46,7 @@ export default function SerengetiHeroSection() {
             <div className="flex flex-wrap gap-3 shrink-0">
               <Button
                 asChild
-                className="bg-primary text-on-primary hover:bg-primary-container font-medium text-xs px-8 gap-2"
+                className="bg-primary text-on-primary hover:bg-primary-fixed font-medium text-sm px-5 gap-2 h-11 rounded-lg"
               >
                 <Link to="/packages/serengeti-ngorongoro-safari-3-days">
                   See packages
@@ -62,7 +56,7 @@ export default function SerengetiHeroSection() {
               <Button
                 asChild
                 variant="outline"
-                className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white backdrop-blur-sm font-label text-xs px-8"
+                className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white backdrop-blur-sm font-label text-sm px-5 h-11 rounded-lg"
               >
                 <Link to="/contact">Plan my trip</Link>
               </Button>

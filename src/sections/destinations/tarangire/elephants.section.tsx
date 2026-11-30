@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
@@ -44,16 +43,10 @@ export default function TarangireElephantsSection() {
   return (
     <section className="mb-32 md:mb-48">
       <div className="text-center mb-14">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label text-xs mb-4"
-        >
-          The dry season convergence
-        </Badge>
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight mb-4">
-          Every Elephant.{" "}
-          <span className="text-primary">One river.</span>
-        </h2>
+        <p className="font-mono text-xs text-outline mb-4">The dry season convergence</p>
+        <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+Every elephant comes back to one river
+</h2>
         <p className="text-on-surface-variant text-sm font-normal max-w-lg mx-auto leading-relaxed">
           When the rains leave, the Tarangire River becomes the only permanent
           water source for hundreds of kilometres. Everything that walks, crawls,
@@ -71,7 +64,7 @@ export default function TarangireElephantsSection() {
               <span className="font-label text-xs text-on-surface-variant/50">Dry season — peak viewing</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="size-2.5 rounded-full bg-sky-500/30 inline-block" />
+              <span className="size-2.5 rounded-full bg-surface-container-high inline-block" />
               <span className="font-label text-xs text-on-surface-variant/50">Wet season</span>
             </div>
           </div>
@@ -85,7 +78,7 @@ export default function TarangireElephantsSection() {
                   "w-full rounded-lg py-6 flex items-center justify-center transition-[color,background-color,border-color,opacity,transform] duration-200",
                   m.isDry
                     ? "bg-primary/70 ring-1 ring-primary/40"
-                    : "bg-sky-500/20",
+                    : "bg-surface-container-high",
                 )}
               >
                 <span className="font-label text-xs font-medium text-white">{m.short}</span>

@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
@@ -28,8 +27,8 @@ const SPECIES: Species[] = [
 
 const STATUS_STYLES: Record<Status, string> = {
   resident: "border-primary/25 text-primary/65",
-  rare:     "border-rose-500/30 text-rose-400/75",
-  seasonal: "border-sky-500/25 text-sky-400/65",
+  rare:     "border-on-surface/12 text-on-surface-variant",
+  seasonal: "border-on-surface/12 text-on-surface-variant",
 };
 
 const STATUS_LABEL: Record<Status, string> = {
@@ -68,15 +67,7 @@ function SpeciesCell({ species, index }: { species: Species; index: number }) {
       </p>
 
       {/* Status badge */}
-      <Badge
-        variant="outline"
-        className={cn(
-          "w-fit font-label text-xs mt-auto",
-          STATUS_STYLES[species.status],
-        )}
-      >
-        {STATUS_LABEL[species.status]}
-      </Badge>
+      <span className="font-mono text-xs text-on-surface-variant w-fit mt-auto">{STATUS_LABEL[species.status]}</span>
 
       {/* Highlight accent line */}
       {species.highlight && (
@@ -92,16 +83,10 @@ export default function NyerereWildlifeSection() {
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
         <div>
-          <Badge
-            variant="outline"
-            className="border-primary/40 text-primary font-label text-xs mb-4"
-          >
-            Wildlife directory
-          </Badge>
-          <h2 className="font-headline text-4xl md:text-5xl leading-tight">
-            Who You'll Share <br />
-            <span className="text-primary">the Wild With.</span>
-          </h2>
+          <p className="font-mono text-xs text-outline mb-4">Wildlife directory</p>
+          <h2 className="font-headline leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+What you're likely to see
+</h2>
         </div>
 
         {/* Legend */}
@@ -127,10 +112,10 @@ export default function NyerereWildlifeSection() {
       </div>
 
       {/* African Wild Dog callout */}
-      <div className="mt-6 rounded-xl border border-rose-500/15 bg-rose-500/5 px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-        <div className="size-1.5 rounded-full bg-rose-400/70 shrink-0 mt-1 sm:mt-0" />
+      <div className="mt-6 rounded-xl border border-on-surface/12 bg-surface-container-high px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <div className="size-1.5 rounded-full bg-surface-container-high shrink-0 mt-1 sm:mt-0" />
         <p className="text-on-surface-variant text-sm font-normal leading-relaxed">
-          <span className="text-rose-400 font-medium">African wild dog — </span>
+          <span className="text-on-surface-variant font-medium">African wild dog — </span>
           Nyerere holds one of Africa's last significant wild dog populations.
           Fewer than 700 remain in East Africa. A sighting here is among the
           rarest wildlife encounters on the continent.

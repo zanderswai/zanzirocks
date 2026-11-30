@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { RiArrowRightLine, RiArrowDownLine } from "@remixicon/react";
 import { Link } from "react-router-dom";
@@ -36,17 +35,11 @@ export default function MafiaHeroSection() {
 
       {/* Content — anchored to bottom, centre-aligned */}
       <div className="relative z-10 text-center pb-16 px-6 max-w-4xl w-full">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label text-xs mb-5"
-        >
-          Coastal island · day trip from Zanzibar
-        </Badge>
+        <p className="font-mono text-xs text-outline mb-4">Coastal island · day trip from Zanzibar</p>
 
-        <h1 className="font-headline text-6xl md:text-7xl lg:text-7xl text-white leading-none mb-5 tracking-tight text-shadow-hero">
-          Swim With <br />
-          <span className="text-primary">Giants.</span>
-        </h1>
+        <h1 className="font-headline text-white mb-5 text-shadow-hero text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
+Swim with whale sharks off Mafia Island
+</h1>
 
         <p className="text-white/55 text-base md:text-lg font-normal max-w-xl mx-auto mb-10 leading-relaxed">
           A 50-minute morning flight from Zanzibar. A boat ride into open ocean.
@@ -69,7 +62,7 @@ export default function MafiaHeroSection() {
 
         <Button
           asChild
-          className="bg-primary text-on-primary hover:bg-primary-container font-medium text-xs px-10 gap-2"
+          className="bg-primary text-on-primary hover:bg-primary-fixed font-medium text-sm px-5 gap-2 h-11 rounded-lg"
         >
           <Link to="/packages/mafia-island-whale-shark-adventure-day-trip">
             Book day trip

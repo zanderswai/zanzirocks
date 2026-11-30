@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Link } from "react-router-dom";
@@ -25,16 +24,10 @@ export default function MafiaPackageSection() {
   return (
     <section className="mb-32 md:mb-48">
       <div className="text-center mb-12">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label text-xs mb-4"
-        >
-          The Package
-        </Badge>
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight">
-          Everything Included.{" "}
-          <span className="text-primary">Nothing to arrange.</span>
-        </h2>
+        <p className="font-mono text-xs text-outline mb-4">The Package</p>
+        <h2 className="font-headline leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+What the day includes
+</h2>
       </div>
 
       <div className="rounded-xl overflow-hidden border border-outline-variant/10 grid grid-cols-1 lg:grid-cols-[3fr_2fr]">
@@ -101,7 +94,7 @@ export default function MafiaPackageSection() {
           <div className="flex flex-col gap-3">
             <Button
               asChild
-              className="w-full bg-primary text-on-primary hover:bg-primary-container font-medium text-xs gap-2"
+              className="w-full bg-primary text-on-primary hover:bg-primary-fixed font-medium text-sm gap-2 h-11 rounded-lg"
             >
               <Link to="/packages/mafia-island-whale-shark-adventure-day-trip">
                 Book this trip

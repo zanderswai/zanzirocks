@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { RiArrowRightLine } from "@remixicon/react";
 import { Link } from "react-router-dom";
@@ -29,17 +28,11 @@ export default function NgorongoroHeroSection() {
 
       {/* Content — bottom-right */}
       <div className="relative z-10 text-right px-8 md:px-16 pb-20 max-w-3xl">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label text-xs mb-5 ml-auto"
-        >
-          Northern Circuit · UNESCO World Heritage
-        </Badge>
+        <p className="font-mono text-xs text-outline mb-4">Northern Circuit · UNESCO World Heritage</p>
 
-        <h1 className="font-headline text-6xl md:text-7xl text-white leading-none mb-5 tracking-tight text-shadow-hero">
-          The World's Largest <br />
-          <span className="text-primary">Intact caldera.</span>
-        </h1>
+        <h1 className="font-headline text-white mb-5 text-shadow-hero text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
+Ngorongoro, the world's largest intact caldera
+</h1>
 
         <p className="text-white/55 text-base font-normal mb-10 leading-relaxed max-w-lg ml-auto">
           One hundred square miles. Six hundred metres deep. A permanent
@@ -50,7 +43,7 @@ export default function NgorongoroHeroSection() {
         <div className="flex flex-wrap justify-end gap-3">
           <Button
             asChild
-            className="bg-primary text-on-primary hover:bg-primary-container font-medium text-xs px-8 gap-2"
+            className="bg-primary text-on-primary hover:bg-primary-fixed font-medium text-sm px-5 gap-2 h-11 rounded-lg"
           >
             <Link to="/packages/serengeti-ngorongoro-safari-3-days">
               See packages
@@ -60,7 +53,7 @@ export default function NgorongoroHeroSection() {
           <Button
             asChild
             variant="outline"
-            className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white backdrop-blur-sm font-label text-xs px-8"
+            className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white backdrop-blur-sm font-label text-sm px-5 h-11 rounded-lg"
           >
             <Link to="/contact">Plan my trip</Link>
           </Button>

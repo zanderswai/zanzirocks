@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 
 type World = {
@@ -21,8 +20,8 @@ const WORLDS: World[] = [
     desc: "From the Ndutu plains during calving season — half a million wildebeest calves born in three weeks — to the enclosed world of Ngorongoro Crater, to Tarangire's ancient baobab groves and elephant herds. Each park is a complete universe.",
     image: "https://images.unsplash.com/photo-1546182990-dffeafbe841d?q=80&w=1000&auto=format&fit=crop",
     imageAlt: "Lion pride resting on a kopje in the Serengeti at golden hour",
-    accentClass: "from-amber-900/50",
-    accentText: "text-amber-400",
+    accentClass: "from-black/20",
+    accentText: "text-on-surface-variant",
     facts: ["Serengeti · Ngorongoro · Tarangire", "Calving season Dec–Mar", "Big Five on crater floor"],
   },
   {
@@ -32,8 +31,8 @@ const WORLDS: World[] = [
     desc: "On the final evening, your light aircraft returns to Zanzibar. Stone Town greets you with narrow alleys, carved doorways, the smell of cloves, and the warmth of a people who have traded with the world for a thousand years. One night is never enough.",
     image: "https://images.unsplash.com/photo-1644968519459-884c0c8b47d4?q=80&w=1000&auto=format&fit=crop",
     imageAlt: "Zanzibar Stone Town harbour at sunset with dhow boats",
-    accentClass: "from-sky-900/50",
-    accentText: "text-sky-400",
+    accentClass: "from-black/20",
+    accentText: "text-on-surface-variant",
     facts: ["Stone Town guided evening walk", "Forodhani Night Market", "Indian Ocean beach morning"],
   },
 ];
@@ -42,16 +41,10 @@ export default function GrandSafariWorldsSection() {
   return (
     <section className="mb-32 md:mb-48">
       <div className="text-center mb-14">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label text-xs mb-4"
-        >
-          Two Worlds. One Journey.
-        </Badge>
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight mb-4">
-          Wild Africa.{" "}
-          <span className="text-primary">Then the Ocean.</span>
-        </h2>
+        <p className="font-mono text-xs text-outline mb-4">Two Worlds. One Journey.</p>
+        <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+Three parks, then the coast
+</h2>
         <p className="text-on-surface-variant text-sm font-normal max-w-lg mx-auto leading-relaxed">
           No other package in our collection delivers this contrast — raw
           wilderness followed by the ancient coast of Zanzibar. The Grand Safari

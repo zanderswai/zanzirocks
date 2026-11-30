@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { RiArrowRightLine } from "@remixicon/react";
 import { cn } from "@/lib/utils";
@@ -32,7 +31,7 @@ const DESTINATIONS: Destination[] = [
     image: "https://images.unsplash.com/photo-1644968519459-884c0c8b47d4?q=80&w=1600&auto=format&fit=crop",
     imageAlt: "Zanzibar pristine beach with turquoise water",
     facts: ["UNESCO Stone Town — 1,000 years of history", "Coral reef snorkelling & diving", "30-min flight to mainland safari parks"],
-    gradientAccent: "from-sky-900/40",
+    gradientAccent: "from-black/20",
   },
   {
     id: "serengeti",
@@ -46,7 +45,7 @@ const DESTINATIONS: Destination[] = [
     image: "https://images.unsplash.com/photo-1721840432289-d0041522103d?q=80&w=1200&auto=format&fit=crop",
     imageAlt: "Wildebeest herd in the Serengeti at golden hour",
     facts: ["World's greatest wildlife spectacle", "Mara River crossings Jul–Sep", "Year-round big cat sightings"],
-    gradientAccent: "from-amber-900/40",
+    gradientAccent: "from-black/20",
   },
   {
     id: "nyerere",
@@ -60,7 +59,7 @@ const DESTINATIONS: Destination[] = [
     image: "https://images.unsplash.com/photo-1695367255234-2cb7fbc6425b?q=80&w=1000&auto=format&fit=crop",
     imageAlt: "Rufiji River boat safari through Nyerere National Park",
     facts: ["30,893 km² — twice the size of Denmark", "Rufiji River boat safaris", "Largest wild dog population in Africa"],
-    gradientAccent: "from-emerald-900/40",
+    gradientAccent: "from-black/20",
   },
   {
     id: "ngorongoro",
@@ -88,7 +87,7 @@ const DESTINATIONS: Destination[] = [
     image: "https://images.unsplash.com/photo-1565639828644-ff8e088ebfa8?q=80&w=1000&auto=format&fit=crop",
     imageAlt: "Elephant herd under ancient baobab trees in Tarangire",
     facts: ["Highest elephant density in East Africa", "1,000-year-old baobab forests", "550+ bird species"],
-    gradientAccent: "from-orange-900/40",
+    gradientAccent: "from-black/20",
   },
   {
     id: "mafia",
@@ -102,7 +101,7 @@ const DESTINATIONS: Destination[] = [
     image: "https://plus.unsplash.com/premium_photo-1670349272577-58ee4aad079b?q=80&w=1600&auto=format&fit=crop",
     imageAlt: "Whale shark swimming in crystal clear Indian Ocean water off Mafia Island",
     facts: ["Swim with 10m whale sharks", "Pristine coral reefs & snorkelling", "Chumbe Island day trip option"],
-    gradientAccent: "from-blue-900/50",
+    gradientAccent: "from-black/20",
   },
 ];
 
@@ -140,12 +139,9 @@ function DestinationCard({ dest, size }: { dest: Destination; size: CardSize }) 
 
       {/* Top badge */}
       <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-        <Badge
-          variant="secondary"
-          className="font-label text-xs bg-black/40 backdrop-blur-sm border-white/10 text-white/70"
-        >
+        <span className="inline-flex w-fit font-mono text-xs text-on-surface-variant">
           {dest.type}
-        </Badge>
+        </span>
         <span className="font-label text-xs text-primary/80 bg-black/30 backdrop-blur-sm border border-primary/20 rounded-full px-2 py-0.5">
           {dest.tag}
         </span>
@@ -211,12 +207,9 @@ function MafiaWideCard({ dest }: { dest: Destination }) {
         <div className="relative z-10 bg-surface-container flex flex-col justify-between p-7 lg:p-8">
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-2">
-              <Badge
-                variant="secondary"
-                className="font-label text-xs"
-              >
+              <span className="inline-flex w-fit font-mono text-xs text-on-surface-variant">
                 {dest.type}
-              </Badge>
+              </span>
               <span className="font-label text-xs text-primary/70 border border-primary/20 rounded-full px-2 py-0.5">
                 {dest.tag}
               </span>
@@ -236,7 +229,7 @@ function MafiaWideCard({ dest }: { dest: Destination }) {
 
           <div className="flex items-center gap-3">
             <Button
-              className="bg-primary text-on-primary hover:bg-primary-container font-medium text-xs px-5 h-8 gap-1.5 group-hover:gap-2.5 transition-[color,background-color,border-color,opacity,transform]"
+              className="bg-primary text-on-primary hover:bg-primary-fixed font-medium text-sm px-5 h-8 gap-1.5 group-hover:gap-2.5 transition-[color,background-color,border-color,opacity,transform] rounded-lg"
             >
               Explore <RiArrowRightLine className="size-3" />
             </Button>
@@ -294,23 +287,22 @@ export default function DestinationsGridSection() {
         <div>
           <p className="font-label text-xs text-on-surface-variant/40 mb-2">Not sure where to start?</p>
           <h3 className="font-headline text-3xl md:text-4xl leading-tight">
-            Let us build your{" "}
-            <span className="text-primary">perfect itinerary.</span>
+            Not sure where to start? Tell us your dates
           </h3>
         </div>
         <div className="flex flex-wrap gap-3 shrink-0">
           <Button
             asChild
-            className="bg-primary text-on-primary hover:bg-primary-container font-medium text-xs px-8 gap-2"
+            className="bg-primary text-on-primary hover:bg-primary-fixed font-medium text-sm px-5 gap-2 h-11 rounded-lg"
           >
             <Link to="/contact">
-              Plan My Trip <RiArrowRightLine />
+              Plan my trip <RiArrowRightLine />
             </Link>
           </Button>
           <Button
             asChild
             variant="outline"
-            className="border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-xs px-8"
+            className="h-11 px-5 rounded-lg border-on-surface/15 bg-transparent text-on-surface hover:bg-surface-container text-sm font-medium"
           >
             <Link to="/packages">Browse packages</Link>
           </Button>

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
@@ -41,16 +40,10 @@ export default function BlogPage() {
         <section className="py-20 md:py-28 lg:py-36 border-b border-outline-variant/10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <Badge
-                variant="outline"
-                className="border-primary/40 text-primary font-label text-xs mb-6"
-              >
-                The Journal
-              </Badge>
-              <h1 className="font-headline text-5xl md:text-6xl lg:text-7xl leading-none mb-6">
-                Stories from{" "}
-                <span className="text-primary">the wild.</span>
-              </h1>
+              <p className="font-mono text-xs text-outline mb-4">The Journal</p>
+              <h1 className="font-headline mb-6 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
+Stories from the road
+</h1>
               <p className="text-on-surface-variant font-normal text-base leading-relaxed max-w-sm mb-8">
                 Field notes, migration calendars, route guides, and honest
                 travel advice — written by people who spend their lives in these
@@ -76,9 +69,9 @@ export default function BlogPage() {
                   />
                   <Button
                     type="submit"
-                    className="bg-primary text-on-primary hover:bg-primary/90 font-medium text-xs px-5 shrink-0 gap-1.5"
+                    className="bg-primary text-on-primary hover:bg-primary/90 font-medium text-sm px-5 shrink-0 gap-1.5 h-11 rounded-lg"
                   >
-                    Notify Me <RiArrowRightLine className="size-3" />
+                    Notify me <RiArrowRightLine className="size-3" />
                   </Button>
                 </form>
               )}
@@ -124,9 +117,8 @@ export default function BlogPage() {
               What's coming
             </p>
             <h2 className="font-headline text-3xl md:text-4xl leading-tight">
-              Intelligent writing about{" "}
-              <span className="text-primary">East Africa.</span>
-            </h2>
+Writing about East Africa
+</h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
@@ -170,9 +162,9 @@ export default function BlogPage() {
                   Explore destinations
                 </Link>
               </Button>
-              <Button asChild className="bg-primary text-on-primary hover:bg-primary/90 font-medium text-xs px-6 gap-2">
+              <Button asChild className="bg-primary text-on-primary hover:bg-primary/90 font-medium text-sm px-6 gap-2 h-11 rounded-lg">
                 <Link to="/contact">
-                  Plan My Trip <RiArrowRightLine className="size-3" />
+                  Plan my trip <RiArrowRightLine className="size-3" />
                 </Link>
               </Button>
             </div>

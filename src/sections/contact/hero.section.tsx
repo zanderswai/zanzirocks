@@ -1,21 +1,14 @@
-import { Badge } from "@/components/ui/badge";
 import { RiWhatsappLine } from "@remixicon/react";
 
 export default function ContactHeroSection() {
   return (
-    <section className="pt-24 pb-16 md:pt-32 md:pb-20">
-      <Badge
-        variant="outline"
-        className="border-primary/40 text-primary font-label text-xs mb-6"
-      >
-        Contact
-      </Badge>
+    <section className="pt-36 pb-12 md:pt-40 md:pb-16">
+      <p className="font-mono text-xs text-outline mb-4">Contact</p>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-end">
         <div>
-          <h1 className="font-headline text-5xl md:text-6xl lg:text-7xl leading-none mb-5">
-            Let's plan your{" "}
-            <span className="text-primary">Tanzania trip.</span>
-          </h1>
+          <h1 className="font-headline mb-5 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
+Plan your Tanzania trip
+</h1>
           <p className="text-on-surface-variant font-normal text-base leading-relaxed max-w-md">
             Tell us when you want to travel, what interests you, and we'll put
             together something exceptional. No templates, no packages that don't

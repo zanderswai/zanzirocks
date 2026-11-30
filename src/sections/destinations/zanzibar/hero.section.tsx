@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { RiArrowRightLine, RiArrowDownLine, RiMapPinLine, RiCalendarLine, RiFlightTakeoffLine } from "@remixicon/react";
 import { Link } from "react-router-dom";
@@ -34,18 +33,11 @@ export default function ZanzibarHeroSection() {
 
       {/* Main content */}
       <div className="relative z-10 px-8 md:px-16 pb-20 max-w-5xl">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label text-xs mb-6"
-        >
-          Island experience · departure hub
-        </Badge>
+        <p className="font-mono text-xs text-outline mb-4">Island experience · departure hub</p>
 
-        <h1 className="font-headline text-6xl md:text-7xl lg:text-7xl text-white leading-none mb-6 tracking-tight">
-          Your Gateway <br />
-          to{" "}
-          <span className="text-primary">Everything.</span>
-        </h1>
+        <h1 className="font-headline text-white mb-6 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
+Zanzibar, where every trip starts
+</h1>
 
         <p className="text-white/55 text-base md:text-lg font-normal max-w-xl mb-10 leading-relaxed">
           The spice-scented jewel of the Indian Ocean — and the launchpad for every
@@ -70,7 +62,7 @@ export default function ZanzibarHeroSection() {
         <div className="flex flex-wrap gap-3">
           <Button
             asChild
-            className="bg-primary text-on-primary hover:bg-primary-container font-medium text-xs px-8 gap-2"
+            className="bg-primary text-on-primary hover:bg-primary-fixed font-medium text-sm px-5 gap-2 h-11 rounded-lg"
           >
             <Link to="/packages">
               Explore packages
@@ -80,7 +72,7 @@ export default function ZanzibarHeroSection() {
           <Button
             asChild
             variant="outline"
-            className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white backdrop-blur-sm font-label text-xs px-8"
+            className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white backdrop-blur-sm font-label text-sm px-5 h-11 rounded-lg"
           >
             <Link to="/contact">Plan my trip</Link>
           </Button>

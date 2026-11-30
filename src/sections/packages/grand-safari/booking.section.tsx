@@ -1,8 +1,7 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Link } from "react-router-dom";
-import { RiCheckLine, RiCloseLine, RiArrowRightLine, RiWhatsappLine, RiStarFill } from "@remixicon/react";
+import { RiCheckLine, RiCloseLine, RiArrowRightLine, RiWhatsappLine } from "@remixicon/react";
 
 const INCLUDES = [
   "Return light aircraft (Zanzibar ↔ Serengeti, Tarangire ↔ Zanzibar)",
@@ -32,16 +31,10 @@ export default function GrandSafariBookingSection() {
   return (
     <section className="mb-32 md:mb-48">
       <div className="mb-12">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label text-xs mb-4"
-        >
-          What's included
-        </Badge>
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight">
-          Our most complete package.{" "}
-          <span className="text-primary">Nothing left out.</span>
-        </h2>
+        <p className="font-mono text-xs text-outline mb-4">What's included</p>
+        <h2 className="font-headline leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+Our most complete trip, all included
+</h2>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8 items-start">
@@ -74,9 +67,7 @@ export default function GrandSafariBookingSection() {
         <div className="rounded-2xl border border-primary/20 bg-surface-container p-6 flex flex-col gap-5 lg:sticky lg:top-24">
           {/* Stars */}
           <div className="flex gap-1">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <RiStarFill key={i} className="size-3.5 text-primary" />
-            ))}
+            <span className="font-mono text-xs tabular-nums">{5}.0/5</span>
           </div>
 
           <div>
@@ -111,10 +102,10 @@ export default function GrandSafariBookingSection() {
           <div className="flex flex-col gap-2.5">
             <Button
               asChild
-              className="w-full bg-primary text-on-primary hover:bg-primary-container font-medium text-xs gap-2"
+              className="w-full bg-primary text-on-primary hover:bg-primary-fixed font-medium text-sm gap-2 h-11 rounded-lg"
             >
               <Link to="/contact">
-                Book This Package <RiArrowRightLine className="size-3" />
+                Book this package <RiArrowRightLine className="size-3" />
               </Link>
             </Button>
             <Button

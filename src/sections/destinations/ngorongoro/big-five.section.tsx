@@ -1,6 +1,4 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { cn } from "@/lib/utils";
 
 type Rarity = "iconic" | "rare" | "common";
 
@@ -56,14 +54,9 @@ const BIG_FIVE: Animal[] = [
   },
 ];
 
-const RARITY_STYLE: Record<Rarity, string> = {
-  iconic: "border-primary/30 text-primary/70",
-  rare:   "border-rose-500/30 text-rose-400/70",
-  common: "border-sky-500/25 text-sky-400/65",
-};
 const RARITY_LABEL: Record<Rarity, string> = {
   iconic: "Iconic",
-  rare:   "Rare Sighting",
+  rare:   "Rare sighting",
   common: "Common",
 };
 
@@ -71,16 +64,10 @@ export default function NgorongoroBigFiveSection() {
   return (
     <section className="mb-32 md:mb-48">
       <div className="text-center mb-14">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label text-xs mb-4"
-        >
-          The permanent residents
-        </Badge>
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight mb-4">
-          The Big Five.{" "}
-          <span className="text-primary">All Year. Every Year.</span>
-        </h2>
+        <p className="font-mono text-xs text-outline mb-4">The permanent residents</p>
+        <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+The Big Five, all year round
+</h2>
         <p className="text-on-surface-variant text-sm font-normal max-w-md mx-auto leading-relaxed">
           No migration windows. No "wrong season." The crater's walls keep the
           wildlife in — and the crowds out.
@@ -103,16 +90,7 @@ export default function NgorongoroBigFiveSection() {
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-              <Badge
-                variant="outline"
-                className={cn(
-                  "absolute top-3 left-3 font-label text-xs",
-                  RARITY_STYLE[animal.rarity],
-                  "bg-black/30 backdrop-blur-sm",
-                )}
-              >
-                {RARITY_LABEL[animal.rarity]}
-              </Badge>
+              <span className="font-mono text-xs text-on-surface-variant absolute top-3 left-3 bg-black/50 text-white/80 rounded-md px-2 py-1">{RARITY_LABEL[animal.rarity]}</span>
             </div>
 
             {/* Text */}

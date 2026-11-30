@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { RiArrowRightLine, RiTimeLine, RiFlightTakeoffLine, RiCarLine } from "@remixicon/react";
@@ -81,8 +80,8 @@ const MODE_ICON: Record<DepartureMode, React.ComponentType<{ className?: string 
 
 const MODE_STYLE: Record<DepartureMode, string> = {
   "fly-in": "border-primary/30 text-primary/70",
-  "road":   "border-sky-500/30 text-sky-400/70",
-  "combo":  "border-emerald-500/30 text-emerald-400/70",
+  "road":   "border-on-surface/12 text-on-surface-variant",
+  "combo":  "border-on-surface/12 text-emerald-400/70",
 };
 
 // Horizontal card — different from Zanzibar's vertical cards
@@ -107,12 +106,7 @@ function PackageRow({ pkg, index }: { pkg: NyererePackage; index: number }) {
           loading="lazy"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-transparent to-surface-container/80 hidden sm:block" />
-        <Badge
-          variant="secondary"
-          className="absolute top-3 left-3 font-label text-xs"
-        >
-          {pkg.badge}
-        </Badge>
+        
       </div>
 
       {/* Content */}
@@ -161,16 +155,10 @@ export default function NyererePackagesSection() {
     <section className="mb-32 md:mb-48">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-12">
         <div>
-          <Badge
-            variant="outline"
-            className="border-primary/40 text-primary font-label text-xs mb-4"
-          >
-            Choose your route in
-          </Badge>
-          <h2 className="font-headline text-4xl md:text-5xl leading-tight">
-            Three Ways to Reach <br />
-            <span className="text-primary">the Wild.</span>
-          </h2>
+          <p className="font-mono text-xs text-outline mb-4">Choose your route in</p>
+          <h2 className="font-headline leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+Three ways to reach Nyerere
+</h2>
         </div>
         <Button
           asChild

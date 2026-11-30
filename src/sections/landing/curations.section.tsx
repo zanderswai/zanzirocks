@@ -35,7 +35,7 @@ export default function CurationsSection() {
   return (
     <section className="py-20 md:py-28">
       <div className="mb-10 md:mb-12 max-w-2xl">
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+        <h2 className="font-headline leading-tight tracking-[-0.02em] text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
           Planned and run by one team in Stone Town
         </h2>
       </div>

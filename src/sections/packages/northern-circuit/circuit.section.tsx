@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Link } from "react-router-dom";
 import { RiArrowRightLine } from "@remixicon/react";
@@ -22,7 +21,7 @@ const STOPS: Stop[] = [
     name: "Tarangire",
     slug: "destinations/tarangire",
     tag: "Hidden gem",
-    tagClass: "text-orange-400 border-orange-400/30",
+    tagClass: "text-on-surface-variant border-on-surface/12",
     image: "https://images.unsplash.com/photo-1565639828644-ff8e088ebfa8?q=80&w=800&auto=format&fit=crop",
     alt: "Elephant herd under baobab trees in Tarangire",
     headline: "800 elephants. Ancient baobabs. Zero crowds.",
@@ -33,7 +32,7 @@ const STOPS: Stop[] = [
     name: "Serengeti",
     slug: "destinations/serengeti",
     tag: "Bucket list",
-    tagClass: "text-amber-400 border-amber-400/30",
+    tagClass: "text-on-surface-variant border-on-surface/12",
     image: "https://images.unsplash.com/photo-1721840432289-d0041522103d?q=80&w=800&auto=format&fit=crop",
     alt: "Wildebeest herd crossing the Serengeti at golden hour",
     headline: "1.5 million wildebeest. One endless plain.",
@@ -56,16 +55,10 @@ export default function NorthernCircuitSection() {
   return (
     <section className="mb-32 md:mb-48">
       <div className="mb-14">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label text-xs mb-4"
-        >
-          The Circuit
-        </Badge>
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight">
-          Arusha → Tarangire → Serengeti{" "}
-          <span className="text-primary">→ Ngorongoro.</span>
-        </h2>
+        <p className="font-mono text-xs text-outline mb-4">The Circuit</p>
+        <h2 className="font-headline leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+Arusha → Tarangire → Serengeti → Ngorongoro
+</h2>
         <p className="text-on-surface-variant text-sm font-normal mt-4 max-w-xl leading-relaxed">
           The northern circuit is a journey, not a list. Each park flows into the
           next — the landscape changes, the animals change, and by the end you

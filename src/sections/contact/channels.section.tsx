@@ -9,7 +9,7 @@ const CHANNELS = [
     desc: "Fastest way to reach us. Voice notes welcome.",
     href: "https://wa.me/+255750908776",
     accent: "text-emerald-400",
-    accentBg: "bg-emerald-400/5 border-emerald-400/20 hover:bg-emerald-400/10 hover:border-emerald-400/40",
+    accentBg: "bg-surface-container-high border-on-surface/12 hover:bg-surface-container-high hover:border-on-surface/12",
   },
   {
     icon: RiInstagramLine,
@@ -17,8 +17,8 @@ const CHANNELS = [
     handle: "@okungcwele",
     desc: "Behind-the-scenes, travel stories, and wildlife moments.",
     href: "https://www.instagram.com/okungcwele",
-    accent: "text-pink-400",
-    accentBg: "bg-pink-400/5 border-pink-400/20 hover:bg-pink-400/10 hover:border-pink-400/40",
+    accent: "text-on-surface-variant",
+    accentBg: "bg-surface-container-high border-on-surface/12 hover:bg-surface-container-high hover:border-on-surface/12",
   },
   {
     icon: RiLinkedinBoxFill,
@@ -26,8 +26,8 @@ const CHANNELS = [
     handle: "Alexander Swai",
     desc: "Connect with our founder for partnerships and B2B enquiries.",
     href: "https://www.linkedin.com/in/alexander-cuthbert-swai/",
-    accent: "text-sky-400",
-    accentBg: "bg-sky-400/5 border-sky-400/20 hover:bg-sky-400/10 hover:border-sky-400/40",
+    accent: "text-on-surface-variant",
+    accentBg: "bg-surface-container-high border-on-surface/12 hover:bg-surface-container-high hover:border-on-surface/12",
   },
 ];
 
@@ -41,9 +41,8 @@ export default function ContactChannelsSection() {
           Other ways to reach us
         </p>
         <h2 className="font-headline text-3xl md:text-4xl leading-tight">
-          Prefer to{" "}
-          <span className="text-primary">skip the form?</span>
-        </h2>
+Or reach us directly
+</h2>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

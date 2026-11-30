@@ -77,13 +77,13 @@ export default function AboutSocialSection() {
             </p>
             <h3 className="font-headline text-3xl md:text-4xl leading-tight mb-3">
               Tanzania looks better{" "}
-              <span className="text-primary">
+              <span>
                 when you're following along.
               </span>
             </h3>
             <p className="text-on-surface-variant text-sm font-normal max-w-md leading-relaxed">
               Behind-the-scenes from the parks, honest travel advice, and the
-              occasional wildebeest doing something extraordinary.
+              occasional wildebeest doing something odd.
             </p>
           </div>
 
@@ -130,10 +130,10 @@ export default function AboutSocialSection() {
           </p>
           <Button
             asChild
-            className="bg-primary text-on-primary hover:bg-primary-container font-medium text-xs px-7 gap-2"
+            className="bg-primary text-on-primary hover:bg-primary-fixed font-medium text-sm px-7 gap-2 h-11 rounded-lg"
           >
             <Link to="/contact">
-              Start Planning <RiArrowRightLine className="size-3" />
+              Start planning <RiArrowRightLine className="size-3" />
             </Link>
           </Button>
         </div>

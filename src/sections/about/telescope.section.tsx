@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 
 const PRINCIPLES = [
@@ -23,14 +22,9 @@ export default function AboutTelescopeSection() {
         {/* Left: editorial text */}
         <div className="flex flex-col gap-8">
           <div>
-            <Badge
-              variant="outline"
-              className="border-primary/40 text-primary font-label text-xs mb-6"
-            >
-              Our purpose
-            </Badge>
-            <h2 className="font-headline text-5xl md:text-6xl leading-none tracking-tight mb-6">
-              Telescope.
+            <p className="font-mono text-xs text-outline mb-4">Our purpose</p>
+            <h2 className="font-headline mb-6 text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+              Telescope
             </h2>
             <p className="text-on-surface-variant/50 font-label text-xs mb-6">
               Why we do this

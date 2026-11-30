@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
@@ -21,40 +20,40 @@ const CATS: Cat[] = [
     name: "Lion",
     latin: "Panthera leo",
     tag: "Most sightings",
-    tagClass: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+    tagClass: "bg-surface-container-high text-on-surface-variant border-on-surface/12",
     stat: "3,000+",
     statLabel: "In the ecosystem",
     desc: "The Serengeti holds one of Africa's densest lion populations. Prides of 20+ are common. During the migration, lions follow the herds — you will find them feasting on wildebeest on the open plains, often visible from a kilometre away.",
     bestFor: "Year-round. Kopjes (granite outcrops) are favourite resting spots.",
     image: "https://images.unsplash.com/photo-1546182990-dffeafbe841d?q=80&w=1600&auto=format&fit=crop",
     imageAlt: "Male lion resting on rock in Serengeti",
-    accent: "from-amber-900/60",
+    accent: "from-black/20",
   },
   {
     name: "Leopard",
     latin: "Panthera pardus",
     tag: "Elusive",
-    tagClass: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+    tagClass: "bg-surface-container-high text-on-surface-variant border-on-surface/12",
     stat: "1,000+",
     statLabel: "Estimated population",
-    desc: "Serengeti's leopards are famously difficult to find — and all the more extraordinary when you do. They drape kills over acacia branches to keep them from lions and hyenas. The Seronera River Valley is legendary for sightings.",
+    desc: "Serengeti's leopards are famously difficult to find — and worth the wait when you do. They drape kills over acacia branches to keep them from lions and hyenas. The Seronera River Valley is legendary for sightings.",
     bestFor: "Seronera Valley at dawn. Patient, slow-moving game drives.",
     image: "https://images.unsplash.com/photo-1602491453631-e2a5ad90a131?q=80&w=1600&auto=format&fit=crop",
     imageAlt: "Leopard draped over acacia tree branch",
-    accent: "from-rose-900/60",
+    accent: "from-black/20",
   },
   {
     name: "Cheetah",
     latin: "Acinonyx jubatus",
     tag: "Open plains icon",
-    tagClass: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+    tagClass: "bg-surface-container-high text-on-surface-variant border-on-surface/12",
     stat: "1,000+",
     statLabel: "In the Serengeti",
     desc: "The fastest land animal needs open space — and the Serengeti's short-grass plains deliver. Cheetahs hunt by sight, sprinting at 120 km/h. Mothers with cubs on the Ndutu plains during calving season create some of the most dramatic predator-prey moments in Africa.",
     bestFor: "Ndutu plains Jan–Mar. Seronera in the dry season.",
     image: "https://images.unsplash.com/photo-1567608198472-6796ad9466a2?q=80&w=1600&auto=format&fit=crop",
     imageAlt: "Cheetah scanning the Serengeti plains",
-    accent: "from-sky-900/60",
+    accent: "from-black/20",
   },
 ];
 
@@ -113,19 +112,13 @@ export default function SerengetiPredatorsSection() {
   return (
     <section className="mb-32 md:mb-48">
       <div className="text-center mb-14">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label text-xs mb-4"
-        >
-          Apex predators
-        </Badge>
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight mb-4">
-          The Big Cats of{" "}
-          <span className="text-primary">the Serengeti.</span>
-        </h2>
+        <p className="font-mono text-xs text-outline mb-4">Apex predators</p>
+        <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+The big cats of the Serengeti
+</h2>
         <p className="text-on-surface-variant text-sm font-normal max-w-lg mx-auto leading-relaxed">
           Nowhere on earth offers more consistent big cat sightings. Lions,
-          leopards, and cheetahs share this ecosystem in extraordinary density —
+          leopards, and cheetahs share this ecosystem in unusual density —
           often visible in a single morning drive.
         </p>
       </div>

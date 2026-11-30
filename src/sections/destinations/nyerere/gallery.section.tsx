@@ -1,9 +1,8 @@
 import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Separator } from "@/components/ui/separator";
-import { RiStarFill, RiCameraLine } from "@remixicon/react";
+import { RiCameraLine } from "@remixicon/react";
 import { cn } from "@/lib/utils";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -13,7 +12,6 @@ type Category = "all" | "savanna" | "river" | "big-cats" | "camp";
 type Review = {
   name: string;
   initials: string;
-  flag: string;
   quote: string;
   rating: number;
 };
@@ -38,8 +36,7 @@ const ITEMS: GalleryItem[] = [
     aspect: "portrait",
     review: {
       name: "James K.",
-      initials: "JK",
-      flag: "🇺🇸",
+      initials: "JK", 
       quote: "The herd crossed thirty metres in front of us. Nobody breathed.",
       rating: 5,
     },
@@ -52,8 +49,7 @@ const ITEMS: GalleryItem[] = [
     aspect: "landscape",
     review: {
       name: "Sarah M.",
-      initials: "SM",
-      flag: "🇬🇧",
+      initials: "SM", 
       quote: "Nothing prepared me for the Rufiji at dawn. Absolutely nothing.",
       rating: 5,
     },
@@ -73,8 +69,7 @@ const ITEMS: GalleryItem[] = [
     aspect: "landscape",
     review: {
       name: "Anna L.",
-      initials: "AL",
-      flag: "🇩🇪",
+      initials: "AL", 
       quote: "More wildlife in one drive than I'd seen across three other parks.",
       rating: 5,
     },
@@ -94,8 +89,7 @@ const ITEMS: GalleryItem[] = [
     aspect: "landscape",
     review: {
       name: "Marcus T.",
-      initials: "MT",
-      flag: "🇨🇦",
+      initials: "MT", 
       quote: "A leopard draped in the acacia. Our guide had spotted it at 200m.",
       rating: 5,
     },
@@ -108,8 +102,7 @@ const ITEMS: GalleryItem[] = [
     aspect: "landscape",
     review: {
       name: "Lena S.",
-      initials: "LS",
-      flag: "🇳🇱",
+      initials: "LS", 
       quote: "Dinner under the stars with hyenas calling in the dark. Magical.",
       rating: 5,
     },
@@ -140,7 +133,7 @@ const FILTERS: { value: Category; label: string }[] = [
 
 const PROOF_STATS = [
   { value: "30,893km²", label: "Of untouched wilderness" },
-  { value: "4.9★",      label: "Average guest rating" },
+  { value: "4.9/5",      label: "Average guest rating" },
   { value: "Zero",      label: "Crowds. Ever." },
 ];
 
@@ -156,9 +149,7 @@ const COL_OFFSETS = ["", "mt-10", "mt-5"] as const;
 function Stars({ count }: { count: number }) {
   return (
     <div className="flex gap-0.5">
-      {Array.from({ length: count }).map((_, i) => (
-        <RiStarFill key={i} className="size-2.5 text-[#00b67a]" />
-      ))}
+      <span className="font-mono text-xs tabular-nums">{count}.0/5</span>
     </div>
   );
 }
@@ -211,17 +202,12 @@ function GalleryCard({ item }: { item: GalleryItem }) {
               <div className="min-w-0">
                 <p className="font-label text-[13px] font-medium text-white truncate">
                   {item.review.name}{" "}
-                  <span className="text-xs">{item.review.flag}</span>
+                  <span className="text-xs"></span>
                 </p>
                 <Stars count={item.review.rating} />
               </div>
             </div>
-            <Badge
-              variant="outline"
-              className="border-primary/30 text-primary/70 font-label text-xs shrink-0"
-            >
-              Verified
-            </Badge>
+            <p className="font-mono text-xs text-outline mb-4">Verified</p>
           </div>
         </div>
       )}
@@ -245,16 +231,10 @@ export default function NyerereGallerySection() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-10">
         <div>
-          <Badge
-            variant="outline"
-            className="border-primary/40 text-primary font-label text-xs mb-4"
-          >
-            In the Field
-          </Badge>
-          <h2 className="font-headline text-4xl md:text-5xl leading-tight">
-            No Staging. No Filters. <br />
-            <span className="text-primary">Just Nyerere.</span>
-          </h2>
+          <p className="font-mono text-xs text-outline mb-4">In the Field</p>
+          <h2 className="font-headline leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+Nyerere, as guests saw it
+</h2>
         </div>
 
         <p className="text-on-surface-variant text-sm font-normal max-w-xs leading-relaxed sm:text-right">

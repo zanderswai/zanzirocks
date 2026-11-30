@@ -17,7 +17,7 @@ export default function HeroSection() {
         <p className="font-mono text-xs text-on-surface/70 mb-4">
           6°10′S 39°12′E · Stone Town, Zanzibar
         </p>
-        <h1 className="font-headline font-normal text-white text-[2.5rem] leading-[1.05] md:text-7xl md:leading-[1.02] tracking-[-0.02em] md:tracking-[-0.03em] max-w-3xl">
+        <h1 className="font-headline font-normal text-white leading-[1.05] md:leading-[1.02] tracking-[-0.02em] md:tracking-[-0.03em] max-w-3xl text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
           Safaris and island days across Tanzania
         </h1>
         <p className="mt-6 max-w-xl text-base md:text-lg text-on-surface/80 leading-relaxed">

@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
@@ -95,16 +94,10 @@ export default function GrandSafariItinerarySection() {
   return (
     <section className="mb-32 md:mb-48" id="itinerary">
       <div className="mb-14">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label text-xs mb-4"
-        >
-          6-Day Itinerary
-        </Badge>
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight">
-          Six Days.{" "}
-          <span className="text-primary">Every icon.</span>
-        </h2>
+        <p className="font-mono text-xs text-outline mb-4">6-day itinerary</p>
+        <h2 className="font-headline leading-tight text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+Six days, day by day
+</h2>
       </div>
 
       <div className="flex flex-col gap-6">
