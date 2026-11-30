@@ -1,3 +1,4 @@
+import Breadcrumbs from "@/components/breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { RiArrowRightLine } from "@remixicon/react";
 import { Link } from "react-router-dom";
@@ -22,14 +23,7 @@ export default function SerengetiNgorongoroHeroSection() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-transparent" />
       </div>
 
-      {/* Breadcrumb */}
-      <div className="relative z-10 flex items-center gap-2 font-label text-xs text-white/35 px-8 md:px-16 pt-8">
-        <Link to="/" className="hover:text-white/60 transition-colors">Home</Link>
-        <span className="text-white/20">/</span>
-        <Link to="/packages" className="hover:text-white/60 transition-colors">Packages</Link>
-        <span className="text-white/20">/</span>
-        <span className="text-primary/70">Serengeti & Ngorongoro</span>
-      </div>
+      <Breadcrumbs trail={[{ label: "Home", to: "/" }, { label: "Packages", to: "/packages" }]} current="Serengeti & Ngorongoro" />
 
       <div className="relative z-10 mt-auto px-8 md:px-16 pb-16">
         <div className="max-w-5xl">

@@ -85,7 +85,7 @@ const destinations: MapDest[] = [
     heroTag: "Gateway to the northern parks",
     type: "gateway",
     coords: [-3.37, 36.68],
-    href: "/destinations/arusha",
+    href: "/packages/northern-circuit-4-days-tarangire-serengeti-ngorongoro",
   },
 ] as const;
 

@@ -21,6 +21,7 @@ const columns = [
       { label: "Ngorongoro", href: "/destinations/ngorongoro" },
       { label: "Tarangire", href: "/destinations/tarangire" },
       { label: "Nyerere", href: "/destinations/nyerere" },
+      { label: "Lake Manyara", href: "/destinations/lake-manyara" },
       { label: "Mafia Island", href: "/destinations/mafia" },
     ],
   },

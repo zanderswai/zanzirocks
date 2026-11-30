@@ -53,6 +53,24 @@ const SECTIONS: Section[] = [
         image: u("photo-1695367255234-2cb7fbc6425b"),
       },
       {
+        label: "Tarangire, Ngorongoro & Manyara",
+        href: "/packages/tarangire-ngorongoro-lake-manyara-3-days",
+        meta: "3 days · on request",
+        image: u("photo-1565639828644-ff8e088ebfa8"),
+      },
+      {
+        label: "Southern Safari to Selous",
+        href: "/packages/southern-safari-zanzibar-selous-3-days",
+        meta: "3 days · from $1,200",
+        image: u("photo-1516026672322-bc52d61a55d5"),
+      },
+      {
+        label: "Nyerere from Dar es Salaam",
+        href: "/packages/nyerere-selous-safari-from-dar-3-days",
+        meta: "3 days · from $620",
+        image: u("photo-1588445599591-efe468e9c3ce"),
+      },
+      {
         label: "Mafia whale sharks",
         href: "/packages/mafia-island-whale-shark-adventure-day-trip",
         meta: "Day trip · from $550",
@@ -64,7 +82,7 @@ const SECTIONS: Section[] = [
     id: "destinations",
     label: "Destinations",
     href: "/destinations",
-    blurb: "Four parks and two islands, all reached from Stone Town",
+    blurb: "Five parks and two islands, all reached from Stone Town",
     image: u("photo-1644968519459-884c0c8b47d4"),
     items: [
       { label: "Zanzibar", href: "/destinations/zanzibar", meta: formatCoords(PLACE_COORDS.zanzibar), image: u("photo-1644968519459-884c0c8b47d4") },
@@ -72,6 +90,7 @@ const SECTIONS: Section[] = [
       { label: "Ngorongoro", href: "/destinations/ngorongoro", meta: formatCoords(PLACE_COORDS.ngorongoro), image: u("photo-1516426122078-c23e76319801") },
       { label: "Tarangire", href: "/destinations/tarangire", meta: formatCoords(PLACE_COORDS.tarangire), image: u("photo-1565639828644-ff8e088ebfa8") },
       { label: "Nyerere", href: "/destinations/nyerere", meta: formatCoords(PLACE_COORDS.nyerere), image: u("photo-1695367255234-2cb7fbc6425b") },
+      { label: "Lake Manyara", href: "/destinations/lake-manyara", meta: formatCoords(PLACE_COORDS["lake-manyara"]), image: u("photo-1517016006573-2eefaa2f5b63") },
       { label: "Mafia Island", href: "/destinations/mafia", meta: formatCoords(PLACE_COORDS.mafia), image: u("premium_photo-1670349272577-58ee4aad079b") },
     ],
   },

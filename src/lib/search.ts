@@ -47,12 +47,15 @@ const PACKAGE_PAGES: Record<string, string> = {
   "northern-circuit-4-days-tarangire-serengeti-ngorongoro":
     "/packages/northern-circuit-4-days-tarangire-serengeti-ngorongoro",
   "grand-safari-zanzibar-6-days": "/packages/grand-safari-zanzibar-6-days",
+  "nyerere-selous-safari-from-dar-3-days": "/packages/nyerere-selous-safari-from-dar-3-days",
+  "southern-safari-zanzibar-selous-3-days": "/packages/southern-safari-zanzibar-selous-3-days",
+  "tarangire-ngorongoro-lake-manyara-3-days": "/packages/tarangire-ngorongoro-lake-manyara-3-days",
 };
 
 const tripHref = (slug: string) => PACKAGE_PAGES[slug] ?? "/packages";
 
 const PLACE_PAGES = new Set(
-  ["zanzibar", "nyerere", "serengeti", "ngorongoro", "tarangire", "mafia"].map((p) => `/destinations/${p}`),
+  ["zanzibar", "nyerere", "serengeti", "ngorongoro", "tarangire", "lake-manyara", "mafia"].map((p) => `/destinations/${p}`),
 );
 const placeHref = (href: string) => (PLACE_PAGES.has(href) ? href : "/destinations");
 

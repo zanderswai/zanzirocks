@@ -1,3 +1,4 @@
+import Breadcrumbs from "@/components/breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { RiArrowRightLine, RiFlightTakeoffLine } from "@remixicon/react";
 import { Link } from "react-router-dom";
@@ -22,14 +23,7 @@ export default function NyerereHeroSection() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
       </div>
 
-      {/* Breadcrumb */}
-      <div className="relative z-10 flex items-center gap-2 font-label text-xs text-white/35 px-8 md:px-16 pt-8">
-        <Link to="/" className="hover:text-white/60 transition-colors">Home</Link>
-        <span className="text-white/20">/</span>
-        <Link to="/packages" className="hover:text-white/60 transition-colors">Packages</Link>
-        <span className="text-white/20">/</span>
-        <span className="text-primary/70">Nyerere Fly-In</span>
-      </div>
+      <Breadcrumbs trail={[{ label: "Home", to: "/" }, { label: "Packages", to: "/packages" }]} current="Nyerere fly-in" />
 
       <div className="relative z-10 mt-auto px-8 md:px-16 pb-16 max-w-5xl">
         <span className="inline-flex w-fit font-mono text-xs text-on-surface-variant mb-4">
