@@ -1,3 +1,4 @@
+import CountUp from "@/components/count-up";
 import { Separator } from "@/components/ui/separator";
 
 const DIMENSIONS = [
@@ -18,7 +19,7 @@ export default function NgorongoroCraterSection() {
             className="bg-surface-container px-6 py-10 flex flex-col gap-2 hover:bg-surface-container-high transition-colors duration-200"
           >
             <div className="flex items-baseline gap-1.5">
-              <span className="font-headline text-5xl md:text-6xl text-primary leading-none">{value}</span>
+              <span className="font-headline text-5xl md:text-6xl text-primary leading-none"><CountUp value={value} /></span>
               {unit && <span className="font-label text-sm text-primary/60 font-medium">{unit}</span>}
             </div>
             <p className="font-label text-[13px] font-medium text-white tracking-wide leading-tight">{label}</p>

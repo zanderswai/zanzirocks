@@ -244,6 +244,7 @@ export default function GeographySection() {
                 weight: 1.5,
                 opacity: 0.8,
                 dashArray: "4 6",
+                className: "map-route",
               }}
             />
           ))}

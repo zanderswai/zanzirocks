@@ -262,9 +262,12 @@ function PackageCard({ pkg }: { pkg: ZanziPackage }) {
       </div>
 
       <div className="flex flex-col flex-1 p-5 md:p-6">
-        <p className="flex items-center gap-2 font-mono text-xs text-outline">
+        <p className="relative flex items-center gap-2 font-mono text-xs text-outline pb-1.5">
           <span aria-hidden className="size-1.5 rounded-full bg-primary shrink-0" />
-          <span className="truncate">{pkg.route}</span>
+          <span className="truncate group-hover:text-on-surface-variant transition-colors duration-300">
+            {pkg.route}
+          </span>
+          <span aria-hidden className="route-underline absolute left-0 right-0 bottom-0 h-px bg-primary/60" />
         </p>
         <h3 className="mt-3 font-headline text-2xl leading-tight text-on-surface">{pkg.title}</h3>
         <p className="mt-1 text-sm text-on-surface-variant">

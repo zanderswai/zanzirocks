@@ -1,3 +1,4 @@
+import CountUp from "@/components/count-up";
 import { Separator } from "@/components/ui/separator";
 
 const STATS = [
@@ -22,7 +23,7 @@ Tanzania, shown by people who live here
           <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-outline-variant/10 rounded-xl overflow-hidden mt-12">
             {STATS.map((stat, i) => (
               <div key={i} className="bg-surface-container px-6 py-5 flex flex-col gap-1">
-                <span className="font-headline text-2xl text-primary">{stat.value}</span>
+                <span className="font-headline text-2xl text-primary"><CountUp value={stat.value} /></span>
                 <span className="font-label text-xs text-on-surface-variant/50">{stat.label}</span>
               </div>
             ))}

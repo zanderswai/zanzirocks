@@ -344,3 +344,146 @@
   color: #b5ac9c;
   white-space: nowrap;
 }
+/* ─── Motion system ─────────────────────────────────────────────────────────
+   One curve everywhere. Every effect below is skipped for reduced motion,
+   and nothing is hidden unless JS has marked it (see use-reveal.ts), so the
+   page can never load blank. */
+
+/* Hero: a gold route hairline draws across, then opens into the footage */
+@keyframes hero-open {
+  0%, 30% { clip-path: inset(50% 0 50% 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+@keyframes hero-line {
+  0% { transform: scaleX(0); opacity: 1; }
+  30% { transform: scaleX(1); opacity: 1; }
+  60%, 100% { transform: scaleX(1); opacity: 0; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.hero-open {
+  animation: hero-open 1.6s var(--ease-out) both;
+}
+.hero-line {
+  transform-origin: center;
+  animation: hero-line 1.6s var(--ease-out) both;
+}
+.rise {
+  animation: rise 0.9s var(--ease-out) both;
+  animation-delay: var(--d, 0s);
+}
+
+/* Scroll reveals: added by useReveal only to elements below the fold */
+.rv {
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(6px);
+  transition:
+    opacity 0.8s var(--ease-out),
+    transform 0.8s var(--ease-out),
+    filter 0.8s var(--ease-out);
+  transition-delay: var(--d, 0s);
+}
+.rv.in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Itinerary route rail: a gold line that draws as you read down the days */
+.route-rail {
+  position: relative;
+  padding-left: 32px;
+}
+.route-rail::before,
+.route-rail::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 12px;
+  bottom: 12px;
+  width: 1px;
+}
+.route-rail::before {
+  background: rgb(237 232 223 / 10%);
+}
+.route-rail::after {
+  background: var(--color-primary);
+  transform-origin: top;
+  transform: scaleY(var(--p, 0));
+}
+.route-rail > * {
+  position: relative;
+}
+.route-rail > *::before {
+  content: "";
+  position: absolute;
+  left: -29px;
+  top: 32px;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--color-background);
+  border: 1px solid rgb(237 232 223 / 25%);
+  transition: background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+  z-index: 1;
+}
+.route-rail > [data-passed]::before {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* Package cards: the route underline draws on hover */
+.route-underline {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out);
+}
+.group:hover .route-underline,
+.group:focus-visible .route-underline {
+  transform: scaleX(1);
+}
+
+/* Map routes travel in the direction of the trip */
+@keyframes route-march {
+  to { stroke-dashoffset: -20; }
+}
+.map-route {
+  animation: route-march 1.4s linear infinite;
+}
+
+/* Navbar slides away on scroll down and back on scroll up */
+.nav-shell {
+  transition: transform 0.4s var(--ease-out), opacity 0.4s var(--ease-out);
+}
+.nav-shell[data-hidden="true"] {
+  transform: translateY(-120%);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-open,
+  .hero-line,
+  .rise,
+  .map-route {
+    animation: none;
+  }
+  .hero-line {
+    opacity: 0;
+  }
+  .rv {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+  .route-rail::after {
+    transform: scaleY(1);
+  }
+  .route-underline,
+  .nav-shell {
+    transition: none;
+  }
+}

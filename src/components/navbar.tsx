@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -242,11 +243,32 @@ function DestinationsMenu() {
 const CONTENT_CLS =
   "!bg-surface-container-low !border !border-on-surface/8 !shadow-lg !rounded-xl !ring-0 overflow-hidden p-0";
 
+/** Hide the bar while scrolling down past the hero; bring it back on any scroll up. */
+function useHideOnScroll() {
+  const [hidden, setHidden] = useState(false);
+  const last = useRef(0);
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - last.current;
+      if (Math.abs(delta) > 6) {
+        setHidden(delta > 0 && y > window.innerHeight * 0.6);
+        last.current = y;
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return hidden;
+}
+
 export default function Navbar() {
+  const hidden = useHideOnScroll();
   return (
     <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-5xl">
       <nav
-        className="flex items-center h-14 pl-4 pr-2 gap-1 rounded-2xl bg-surface/85 backdrop-blur-md border border-on-surface/8"
+        data-hidden={hidden}
+        className="nav-shell flex items-center h-14 pl-4 pr-2 gap-1 rounded-2xl bg-surface/85 backdrop-blur-md border border-on-surface/8"
         aria-label="Main navigation"
       >
         {/* Logo */}

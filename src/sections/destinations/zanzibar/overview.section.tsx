@@ -1,3 +1,4 @@
+import CountUp from "@/components/count-up";
 import { Separator } from "@/components/ui/separator";
 
 const STATS = [
@@ -67,7 +68,7 @@ More than a beach
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
             {STATS.map(({ value, label }) => (
               <div key={label} className="flex flex-col gap-1">
-                <p className="font-headline text-2xl text-primary">{value}</p>
+                <p className="font-headline text-2xl text-primary"><CountUp value={value} /></p>
                 <p className="font-label text-xs text-on-surface-variant/70 leading-tight">
                   {label}
                 </p>

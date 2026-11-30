@@ -1,3 +1,4 @@
+import CountUp from "@/components/count-up";
 import { useState } from "react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -294,7 +295,7 @@ Nyerere, as guests saw it
             key={label}
             className="bg-surface-container px-8 py-7 flex flex-col gap-1.5 items-center text-center"
           >
-            <span className="font-headline text-3xl text-primary">{value}</span>
+            <span className="font-headline text-3xl text-primary"><CountUp value={value} /></span>
             <span className="font-label text-xs text-on-surface-variant/60">
               {label}
             </span>

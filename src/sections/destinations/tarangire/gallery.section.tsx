@@ -1,3 +1,4 @@
+import CountUp from "@/components/count-up";
 import { useState } from "react";
 import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -217,7 +218,7 @@ Tarangire, as guests saw it
           { value: "No crowds", label: "Tanzania's hidden gem" },
         ].map((stat, i) => (
           <div key={i} className="bg-surface-container px-6 py-5 flex flex-col gap-1">
-            <span className="font-headline text-2xl text-primary">{stat.value}</span>
+            <span className="font-headline text-2xl text-primary"><CountUp value={stat.value} /></span>
             <span className="font-label text-xs text-on-surface-variant/50">{stat.label}</span>
           </div>
         ))}

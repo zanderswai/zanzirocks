@@ -1,3 +1,4 @@
+import type React from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import HeroVideo from "@/components/hero-video";
@@ -6,12 +7,19 @@ import { RiArrowRightLine, RiWhatsappLine } from "@remixicon/react";
 export default function HeroSection() {
   return (
     <section className="relative w-full min-h-[640px] h-svh overflow-hidden">
+      <div className="hero-open absolute inset-0">
       <HeroVideo
         src="/video/hero"
         poster="/video/hero-poster.jpg"
         alt="A catamaran sailing past a sandbank in the Zanzibar channel"
         className="absolute inset-0 overflow-hidden"
-        mediaClassName="md:w-[130%] md:max-w-none"
+        mediaClassName="object-[38%_50%] md:object-center md:w-[130%] md:max-w-none"
+      />
+      </div>
+      {/* The route hairline that opens into the shot */}
+      <div
+        aria-hidden
+        className="hero-line pointer-events-none absolute left-0 right-0 top-1/2 h-px bg-primary"
       />
       {/* Darken where the copy sits: the bottom on phones, the left side on wider screens,
           so the boat on the right stays bright */}
@@ -19,18 +27,18 @@ export default function HeroSection() {
       <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-background/85 via-background/35 to-transparent" />
 
       <div className="relative z-10 h-full max-w-6xl mx-auto px-6 md:px-8 flex flex-col justify-end pb-16 md:pb-24">
-        <p className="font-mono text-xs text-on-surface/70 mb-4">
+        <p className="rise font-mono text-xs text-on-surface/70 mb-4" style={{ "--d": "0.9s" } as React.CSSProperties}>
           6°10′S 39°12′E · Stone Town, Zanzibar
         </p>
-        <h1 className="font-headline font-normal text-white leading-[1.05] md:leading-[1.02] tracking-[-0.02em] md:tracking-[-0.03em] max-w-3xl text-[2.5rem] md:text-6xl lg:text-7xl">
+        <h1 style={{ "--d": "1.0s" } as React.CSSProperties} className="rise font-headline font-normal text-white leading-[1.05] md:leading-[1.02] tracking-[-0.02em] md:tracking-[-0.03em] max-w-3xl text-[2.5rem] md:text-6xl lg:text-7xl">
           Safaris and island days across Tanzania
         </h1>
-        <p className="mt-6 max-w-[32rem] text-base md:text-lg text-on-surface/80 leading-relaxed">
+        <p style={{ "--d": "1.12s" } as React.CSSProperties} className="rise mt-6 max-w-[32rem] text-base md:text-lg text-on-surface/80 leading-relaxed">
           Fixed-price trips run from Stone Town: the Serengeti, Ngorongoro, Tarangire and
           Nyerere, then the beaches and reefs of Zanzibar and Mafia. Day trips from $550, six-day
           journeys from $2,555.
         </p>
-        <div className="mt-8 flex flex-col sm:flex-row gap-3">
+        <div style={{ "--d": "1.24s" } as React.CSSProperties} className="rise mt-8 flex flex-col sm:flex-row gap-3">
           <Button
             asChild
             className="h-11 px-5 rounded-lg bg-primary text-on-primary hover:bg-primary-fixed text-sm font-medium transition-colors"

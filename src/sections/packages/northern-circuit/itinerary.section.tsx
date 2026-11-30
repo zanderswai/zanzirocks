@@ -1,5 +1,6 @@
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
+import RouteRail from "@/components/route-rail";
 
 type Day = {
   day: string;
@@ -74,7 +75,7 @@ Day by day, park by park
 </h2>
       </div>
 
-      <div className="flex flex-col gap-6">
+      <RouteRail className="flex flex-col gap-6">
         {DAYS.map((day, i) => (
           <div
             key={i}
@@ -109,7 +110,7 @@ Day by day, park by park
             </ul>
           </div>
         ))}
-      </div>
+      </RouteRail>
 
       <Separator className="mt-16 bg-outline-variant/10" />
     </section>
