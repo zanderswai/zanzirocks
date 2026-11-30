@@ -4,7 +4,7 @@
 # Writes public/video/hero-1080.{webm,mp4}, hero-720.{webm,mp4} and hero-poster.jpg.
 # The loop is made seamless with a 1s crossfade from the clip's end into its start.
 set -euo pipefail
-SRC="$1"; START="${2:-0}"; LEN="${3:-8}"; FADE=1
+SRC="$1"; START="${2:-0}"; LEN="${3:-8}"; FADE="${FADE:-1}"
 OUT="$(dirname "$0")/../public/video"; mkdir -p "$OUT"
 TMP="$(mktemp -d)"
 

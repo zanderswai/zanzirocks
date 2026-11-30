@@ -6,6 +6,8 @@ type Props = {
   poster: string;
   alt: string;
   className?: string;
+  /** Extra classes for the poster and the video, e.g. to reframe the shot per breakpoint */
+  mediaClassName?: string;
 };
 
 /**
@@ -14,7 +16,7 @@ type Props = {
  * for anyone who prefers reduced motion. The video fades in over it once it can play,
  * and pauses while it is scrolled out of view.
  */
-export default function HeroVideo({ src, poster, alt, className }: Props) {
+export default function HeroVideo({ src, poster, alt, className, mediaClassName = "" }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const [ready, setReady] = useState(false);
   const [enabled] = useState(() => {
@@ -41,11 +43,15 @@ export default function HeroVideo({ src, poster, alt, className }: Props) {
 
   return (
     <div className={className} aria-hidden={enabled ? undefined : true}>
-      <img alt={alt} src={poster} className="absolute inset-0 w-full h-full object-cover" />
+      <img
+        alt={alt}
+        src={poster}
+        className={`absolute inset-0 w-full h-full object-cover ${mediaClassName}`}
+      />
       {enabled && (
         <video
           ref={ref}
-          className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          className={`absolute inset-0 w-full h-full object-cover ${mediaClassName} transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]`}
           style={{ opacity: ready ? 1 : 0 }}
           poster={poster}
           autoPlay

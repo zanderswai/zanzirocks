@@ -8,12 +8,15 @@ export default function HeroSection() {
     <section className="relative w-full min-h-[640px] h-svh overflow-hidden">
       <HeroVideo
         src="/video/hero"
-        poster="/images/wallpaper.jpg"
+        poster="/video/hero-poster.jpg"
         alt="A catamaran sailing past a sandbank in the Zanzibar channel"
-        className="absolute inset-0"
+        className="absolute inset-0 overflow-hidden"
+        mediaClassName="md:w-[130%] md:max-w-none"
       />
-      {/* Darken only the lower water where the copy sits */}
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+      {/* Darken where the copy sits: the bottom on phones, the left side on wider screens,
+          so the boat on the right stays bright */}
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent md:via-background/10" />
+      <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-background/85 via-background/35 to-transparent" />
 
       <div className="relative z-10 h-full max-w-6xl mx-auto px-6 md:px-8 flex flex-col justify-end pb-16 md:pb-24">
         <p className="font-mono text-xs text-on-surface/70 mb-4">
@@ -22,7 +25,7 @@ export default function HeroSection() {
         <h1 className="font-headline font-normal text-white leading-[1.05] md:leading-[1.02] tracking-[-0.02em] md:tracking-[-0.03em] max-w-3xl text-[2.5rem] md:text-6xl lg:text-7xl">
           Safaris and island days across Tanzania
         </h1>
-        <p className="mt-6 max-w-xl text-base md:text-lg text-on-surface/80 leading-relaxed">
+        <p className="mt-6 max-w-[32rem] text-base md:text-lg text-on-surface/80 leading-relaxed">
           Fixed-price trips run from Stone Town: the Serengeti, Ngorongoro, Tarangire and
           Nyerere, then the beaches and reefs of Zanzibar and Mafia. Day trips from $550, six-day
           journeys from $2,555.
