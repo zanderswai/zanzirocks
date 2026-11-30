@@ -1,15 +1,13 @@
 import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
-import { RiStarFill, RiExternalLinkLine } from "@remixicon/react";
+import { RiExternalLinkLine } from "@remixicon/react";
 import { cn } from "@/lib/utils";
 
 type Review = {
   id: string;
   name: string;
   country: string;
-  flag: string;
   initials: string;
   package: string;
   rating: number;
@@ -24,7 +22,6 @@ const reviews: Review[] = [
     id: "sarah",
     name: "Sarah M.",
     country: "United Kingdom",
-    flag: "🇬🇧",
     initials: "SM",
     package: "Serengeti & Ngorongoro Safari",
     rating: 5,
@@ -39,7 +36,6 @@ const reviews: Review[] = [
     id: "james",
     name: "James K.",
     country: "United States",
-    flag: "🇺🇸",
     initials: "JK",
     package: "Nyerere Fly-In Safari",
     rating: 5,
@@ -54,7 +50,6 @@ const reviews: Review[] = [
     id: "anna",
     name: "Anna L.",
     country: "Germany",
-    flag: "🇩🇪",
     initials: "AL",
     package: "Mafia Island Whale Shark Day Trip",
     rating: 5,
@@ -69,7 +64,6 @@ const reviews: Review[] = [
     id: "jameson",
     name: "Jameson T.",
     country: "Forbes Travel",
-    flag: "✦",
     initials: "JT",
     package: "Grand Safari & Zanzibar Town",
     rating: 5,
@@ -84,7 +78,6 @@ const reviews: Review[] = [
     id: "marcus",
     name: "Marcus T.",
     country: "Canada",
-    flag: "🇨🇦",
     initials: "MT",
     package: "4-Day Northern Circuit Safari",
     rating: 5,
@@ -97,18 +90,6 @@ const reviews: Review[] = [
   },
 ];
 
-// ─── Star row ─────────────────────────────────────────────────────────────────
-
-function Stars({ count, size = "size-3" }: { count: number; size?: string }) {
-  return (
-    <div className="flex gap-0.5" aria-label={`${count} out of 5 stars`}>
-      {Array.from({ length: count }).map((_, i) => (
-        <RiStarFill key={i} className={cn(size, "text-[#00b67a]")} aria-hidden="true" />
-      ))}
-    </div>
-  );
-}
-
 // ─── Section ──────────────────────────────────────────────────────────────────
 
 export default function TrustSection() {
@@ -117,39 +98,33 @@ export default function TrustSection() {
 
   return (
     <section
-      className="mb-32 md:mb-48 rounded-xl overflow-hidden border border-outline-variant/10 bg-surface-container-low"
+      className="my-20 md:my-28 rounded-2xl overflow-hidden border border-on-surface/8 bg-surface-container-low"
       aria-label="Guest reviews"
     >
       <div className="grid grid-cols-1 md:grid-cols-[2fr_3fr] min-h-[480px]">
 
         {/* ── Left: list ── */}
-        <div className="flex flex-col border-b md:border-b-0 md:border-r border-outline-variant/10">
+        <div className="flex flex-col border-b md:border-b-0 md:border-r border-on-surface/8">
           {/* Header */}
-          <div className="px-8 pt-8 pb-6 border-b border-outline-variant/10">
-            <Badge
-              variant="secondary"
-              className="gap-2 mb-5 font-label uppercase tracking-[0.35em] text-[10px] font-bold"
-            >
-              <RiStarFill className="text-[#00b67a] size-3" aria-hidden="true" />
-              Trustpilot Excellent
-            </Badge>
+          <div className="px-6 md:px-8 pt-8 pb-6 border-b border-on-surface/8">
+            <p className="font-mono text-xs text-outline mb-3">
+              <span className="text-[#00b67a]">Trustpilot</span> · rated excellent
+            </p>
 
-            <h2 className="font-headline text-3xl md:text-4xl text-white leading-tight mb-3">
-              What Our Guests Say
+            <h2 className="font-headline text-3xl md:text-4xl text-on-surface leading-tight tracking-[-0.02em] mb-3">
+              What our guests{" "}
+<span className="italic text-primary">say</span>
             </h2>
 
             {/* Rating summary */}
-            <div className="flex items-center gap-3">
-              <Stars count={5} size="size-3.5" />
-              <span className="font-label text-[11px] text-on-surface-variant font-bold uppercase tracking-widest">
-                4.9 · 500+ Adventures
-              </span>
-            </div>
+            <p className="font-mono text-sm text-on-surface-variant tabular-nums">
+              4.9 average · 500+ trips
+            </p>
           </div>
 
           {/* Scrollable review list */}
           <div
-            className="flex flex-col overflow-y-auto max-h-[320px] md:max-h-none md:flex-1 divide-y divide-outline-variant/10"
+            className="flex flex-col overflow-y-auto max-h-[320px] md:max-h-none md:flex-1 divide-y divide-on-surface/8"
             role="listbox"
             aria-label="Select a review to read"
           >
@@ -162,38 +137,20 @@ export default function TrustSection() {
                   aria-selected={isActive}
                   onClick={() => setActiveId(review.id)}
                   className={cn(
-                    "group w-full text-left px-8 py-5 flex flex-col gap-2 transition-colors duration-200 cursor-pointer",
+                    "group w-full text-left px-6 md:px-8 py-4 flex flex-col gap-1 transition-colors duration-200 cursor-pointer",
                     isActive
-                      ? "bg-primary/8 border-l-2 border-l-primary"
+                      ? "bg-surface-container border-l-2 border-l-primary"
                       : "hover:bg-surface-container border-l-2 border-l-transparent",
                   )}
                 >
-                  {/* Name + stars */}
+                  {/* Name + rating */}
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="text-[11px] font-bold text-on-surface font-label truncate">
-                        {review.name}
-                      </span>
-                      <span className="text-sm leading-none" aria-hidden="true">{review.flag}</span>
-                    </div>
-                    <Stars count={review.rating} />
+                    <span className="text-sm text-on-surface truncate">{review.name}</span>
+                    <span className="font-mono text-xs text-outline tabular-nums">{review.rating}.0</span>
                   </div>
-
-                  {/* Package */}
-                  <Badge
-                    variant="outline"
-                    className={cn(
-                      "w-fit font-label uppercase tracking-[0.12em] text-[9px] transition-colors",
-                      isActive
-                        ? "border-primary/30 text-primary/80"
-                        : "border-outline-variant/20 text-on-surface-variant/60",
-                    )}
-                  >
-                    {review.package}
-                  </Badge>
-
+                  <span className="font-mono text-xs text-outline truncate">{review.package}</span>
                   {/* Preview text */}
-                  <p className="text-[11px] text-on-surface-variant font-light leading-relaxed truncate">
+                  <p className="mt-1 text-sm text-on-surface-variant leading-relaxed truncate">
                     &ldquo;{review.preview}&rdquo;
                   </p>
                 </button>
@@ -202,12 +159,12 @@ export default function TrustSection() {
           </div>
 
           {/* Trustpilot link */}
-          <div className="px-8 py-4 border-t border-outline-variant/10 mt-auto">
+          <div className="px-6 md:px-8 py-4 border-t border-on-surface/8 mt-auto">
             <a
               href="https://www.trustpilot.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-label text-[10px] uppercase tracking-widest text-[#00b67a] hover:text-[#00b67a]/80 font-bold transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm text-on-surface-variant hover:text-on-surface transition-colors"
             >
               View all on Trustpilot
               <RiExternalLinkLine className="size-3" aria-hidden="true" />
@@ -223,7 +180,7 @@ export default function TrustSection() {
             alt=""
             src={active.image}
             aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500"
+            className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
           />
 
           {/* Gradient stack */}
@@ -232,18 +189,11 @@ export default function TrustSection() {
 
           {/* Content */}
           <div className="relative h-full flex flex-col justify-end p-8 md:p-10 gap-5">
-            {/* Decorative quote mark */}
-            <span
-              className="font-headline text-[6rem] leading-none text-primary/20 select-none absolute top-6 left-8"
-              aria-hidden="true"
-            >
-              &ldquo;
-            </span>
 
             {/* Quote */}
             <blockquote
               key={active.id}
-              className="font-headline text-2xl md:text-3xl text-white leading-snug italic max-w-lg animate-in fade-in duration-500"
+              className="font-headline text-2xl md:text-3xl text-white leading-snug max-w-lg animate-in fade-in duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
             >
               {active.quote}
             </blockquote>
@@ -254,26 +204,21 @@ export default function TrustSection() {
             <div className="flex items-center justify-between gap-4 flex-wrap">
               <div className="flex items-center gap-3">
                 <Avatar className="size-9 border border-white/20">
-                  <AvatarFallback className="bg-primary-container/30 text-primary text-[11px] font-bold">
+                  <AvatarFallback className="bg-white/10 text-white text-xs">
                     {active.initials}
                   </AvatarFallback>
                 </Avatar>
                 <div className="flex flex-col gap-0.5">
-                  <span className="font-label text-[12px] font-bold text-white">
+                  <span className="text-sm text-white">
                     {active.name}
                   </span>
-                  <span className="font-label text-[10px] text-white/50 uppercase tracking-widest">
-                    {active.flag} {active.country} · {active.date}
+                  <span className="font-label text-xs text-white/50">
+                    {active.country} · {active.date}
                   </span>
                 </div>
               </div>
 
-              <Badge
-                variant="outline"
-                className="border-primary/30 text-primary/70 font-label uppercase tracking-[0.12em] text-[9px] shrink-0"
-              >
-                {active.package}
-              </Badge>
+              <span className="font-mono text-xs text-white/60">{active.package}</span>
             </div>
           </div>
         </div>

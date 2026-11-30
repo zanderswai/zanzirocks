@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 
 const PRINCIPLES = [
@@ -23,35 +22,30 @@ export default function AboutTelescopeSection() {
         {/* Left: editorial text */}
         <div className="flex flex-col gap-8">
           <div>
-            <Badge
-              variant="outline"
-              className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-6"
-            >
-              Our Purpose
-            </Badge>
-            <h2 className="font-headline text-5xl md:text-6xl leading-none tracking-tight mb-6">
-              Telescope.
+            <p className="font-mono text-xs text-outline mb-4">Our purpose</p>
+            <h2 className="font-headline mb-6 text-4xl md:text-5xl leading-tight tracking-[-0.02em]">
+              Telescope
             </h2>
-            <p className="text-on-surface-variant/50 font-label text-[10px] uppercase tracking-widest mb-6">
+            <p className="text-on-surface-variant/50 font-label text-xs mb-6">
               Why we do this
             </p>
           </div>
 
           <blockquote className="border-l-2 border-primary/40 pl-6">
-            <p className="font-headline text-2xl md:text-3xl text-on-surface leading-snug italic">
+            <p className="font-headline text-2xl md:text-3xl text-on-surface leading-snug">
               "Tanzania is extraordinary.
               Finding your way through it
               shouldn't have to be."
             </p>
           </blockquote>
 
-          <p className="text-on-surface-variant text-sm font-light leading-relaxed">
+          <p className="text-on-surface-variant text-sm font-normal leading-relaxed">
             The best wildlife experiences on earth are right here — but they're
             buried under complexity. Multiple operators, conflicting advice, and
             itineraries built around what's easy to sell rather than what's
             worth seeing.
           </p>
-          <p className="text-on-surface-variant text-sm font-light leading-relaxed">
+          <p className="text-on-surface-variant text-sm font-normal leading-relaxed">
             Telescope is how we think about our work. We take the sprawling,
             magnificent chaos of Tanzania and bring it into focus — simplified,
             unified, and exactly right for you.
@@ -70,7 +64,7 @@ export default function AboutTelescopeSection() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
             <div className="absolute bottom-5 left-5">
-              <p className="font-headline text-white text-xl italic">
+              <p className="font-headline text-white text-xl">
                 The whole picture, in focus.
               </p>
             </div>
@@ -81,10 +75,10 @@ export default function AboutTelescopeSection() {
             {PRINCIPLES.map((p, i) => (
               <div key={i} className="bg-surface-container px-6 py-5 flex flex-col gap-1.5">
                 <div className="flex items-center gap-3">
-                  <span className="font-label text-[8px] uppercase tracking-widest text-primary/60">0{i + 1}</span>
-                  <span className="font-label text-[10px] uppercase tracking-widest text-on-surface font-bold">{p.label}</span>
+                  <span className="font-label text-xs text-primary/60">0{i + 1}</span>
+                  <span className="font-label text-xs text-on-surface font-medium">{p.label}</span>
                 </div>
-                <p className="text-on-surface-variant text-xs font-light leading-relaxed">{p.desc}</p>
+                <p className="text-on-surface-variant text-xs font-normal leading-relaxed">{p.desc}</p>
               </div>
             ))}
           </div>

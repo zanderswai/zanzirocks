@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 
 const FACTS = [
@@ -9,11 +8,11 @@ const FACTS = [
 ];
 
 const MARINE_LIFE = [
-  { name: "Whale Shark",      note: "Rhincodon typus — Oct to Feb" },
-  { name: "Manta Ray",        note: "Wingspan up to 7m" },
-  { name: "Hawksbill Turtle", note: "Critically endangered" },
-  { name: "Reef Fish",        note: "300+ tropical species" },
-  { name: "Coral Gardens",    note: "Marine Protected Area" },
+  { name: "Whale shark",      note: "Rhincodon typus — Oct to Feb" },
+  { name: "Manta ray",        note: "Wingspan up to 7m" },
+  { name: "Hawksbill turtle", note: "Critically endangered" },
+  { name: "Reef fish",        note: "300+ tropical species" },
+  { name: "Coral gardens",    note: "Marine Protected Area" },
 ];
 
 export default function MafiaWhaleSharkSection() {
@@ -31,22 +30,17 @@ export default function MafiaWhaleSharkSection() {
 
         {/* Overlaid headline */}
         <div className="absolute inset-x-0 bottom-0 px-8 md:px-16 pb-10 max-w-3xl">
-          <Badge
-            variant="outline"
-            className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
-          >
-            The Encounter
-          </Badge>
-          <h2 className="font-headline text-4xl md:text-6xl text-white leading-tight">
-            The Length of a School Bus.{" "}
-            <span className="italic text-primary">Two Metres Below You.</span>
-          </h2>
+          <p className="font-mono text-xs text-outline mb-4">The Encounter</p>
+          <h2 className="font-headline text-white leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
+The length of a school bus.{" "}
+            <span className="italic text-primary">Two metres below you.</span>
+</h2>
         </div>
       </div>
 
       {/* Two-column: editorial left, facts right */}
       <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-12 lg:gap-20 mb-16">
-        <div className="flex flex-col gap-5 text-on-surface-variant text-sm leading-relaxed font-light">
+        <div className="flex flex-col gap-5 text-on-surface-variant text-sm leading-relaxed font-normal">
           <p>
             The whale shark is the world's largest fish — not a whale, despite
             the name. It is a shark that feeds on plankton, filtering thousands
@@ -80,7 +74,7 @@ export default function MafiaWhaleSharkSection() {
                 {value}
               </span>
               <Separator orientation="vertical" className="h-8 bg-outline-variant/20" />
-              <span className="font-label text-[11px] uppercase tracking-widest text-on-surface-variant leading-tight">
+              <span className="font-label text-[13px] text-on-surface-variant leading-tight">
                 {label}
               </span>
             </div>
@@ -90,7 +84,7 @@ export default function MafiaWhaleSharkSection() {
 
       {/* Marine life strip */}
       <div className="flex flex-col gap-3">
-        <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant/50 mb-2">
+        <p className="font-label text-xs text-on-surface-variant/50 mb-2">
           Also in the water
         </p>
         <div className="flex flex-wrap gap-3">
@@ -99,8 +93,8 @@ export default function MafiaWhaleSharkSection() {
               key={name}
               className="flex flex-col gap-1 px-5 py-3 rounded-xl border border-outline-variant/10 bg-surface-container hover:border-primary/20 transition-colors duration-200"
             >
-              <span className="font-label text-[11px] font-bold text-white">{name}</span>
-              <span className="font-label text-[9px] text-on-surface-variant/50">{note}</span>
+              <span className="font-label text-[13px] font-medium text-white">{name}</span>
+              <span className="font-label text-xs text-on-surface-variant/50">{note}</span>
             </div>
           ))}
         </div>

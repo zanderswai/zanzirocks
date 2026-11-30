@@ -1,4 +1,4 @@
-import { Badge } from "@/components/ui/badge";
+import CountUp from "@/components/count-up";
 import { Separator } from "@/components/ui/separator";
 
 const DIMENSIONS = [
@@ -19,11 +19,11 @@ export default function NgorongoroCraterSection() {
             className="bg-surface-container px-6 py-10 flex flex-col gap-2 hover:bg-surface-container-high transition-colors duration-200"
           >
             <div className="flex items-baseline gap-1.5">
-              <span className="font-headline text-5xl md:text-6xl text-primary leading-none">{value}</span>
-              {unit && <span className="font-label text-sm text-primary/60 font-bold">{unit}</span>}
+              <span className="font-headline text-5xl md:text-6xl text-primary leading-none"><CountUp value={value} /></span>
+              {unit && <span className="font-label text-sm text-primary/60 font-medium">{unit}</span>}
             </div>
-            <p className="font-label text-[11px] font-bold text-white uppercase tracking-wide leading-tight">{label}</p>
-            <p className="font-label text-[10px] text-on-surface-variant/50">{note}</p>
+            <p className="font-label text-[13px] font-medium text-white tracking-wide leading-tight">{label}</p>
+            <p className="font-label text-xs text-on-surface-variant/50">{note}</p>
           </div>
         ))}
       </div>
@@ -31,17 +31,12 @@ export default function NgorongoroCraterSection() {
       {/* Editorial — two columns */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
         <div>
-          <Badge
-            variant="outline"
-            className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-5"
-          >
-            A World Unto Itself
-          </Badge>
+          <p className="font-mono text-xs text-outline mb-4">A world unto itself</p>
           <h2 className="font-headline text-4xl leading-tight mb-6">
-            When the Volcano Collapsed, <br />
-            <span className="italic text-primary">a Paradise Was Born.</span>
-          </h2>
-          <div className="flex flex-col gap-4 text-on-surface-variant text-sm leading-relaxed font-light">
+When the volcano collapsed, <br />
+            <span className="italic text-primary">a paradise was born.</span>
+</h2>
+          <div className="flex flex-col gap-4 text-on-surface-variant text-sm leading-relaxed font-normal">
             <p>
               Two and a half million years ago, one of the largest volcanoes
               on earth erupted — and then collapsed inward on itself. What
@@ -66,17 +61,17 @@ export default function NgorongoroCraterSection() {
             <img
               alt="Ngorongoro Crater floor — flamingos on crater lake"
               src="https://images.unsplash.com/photo-1565639828644-ff8e088ebfa8?q=80&w=1200&auto=format&fit=crop"
-              className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+              className="w-full h-full object-cover transition-transform duration-300"
               loading="lazy"
             />
           </div>
           <div className="p-6 rounded-xl border border-outline-variant/10 bg-surface-container">
-            <p className="font-headline text-xl italic text-white/80 leading-snug mb-3">
+            <p className="font-headline text-xl text-white/80 leading-snug mb-3">
               &ldquo;The highest density of predators anywhere in Africa.
               In one morning's drive, we saw six lion prides.&rdquo;
             </p>
             <Separator className="bg-outline-variant/10 mb-3" />
-            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant/50">
+            <p className="font-label text-xs text-on-surface-variant/50">
               Marcus T. 🇨🇦 · 4-Day Northern Circuit Safari
             </p>
           </div>

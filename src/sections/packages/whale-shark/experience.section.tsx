@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 
 const FACTS = [
@@ -20,16 +19,11 @@ export default function WhaleSharkExperienceSection() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-8">
-          <Badge
-            variant="outline"
-            className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
-          >
-            The Encounter
-          </Badge>
-          <h2 className="font-headline text-4xl md:text-6xl text-white leading-tight max-w-2xl">
-            Nothing prepares you{" "}
+          <p className="font-mono text-xs text-outline mb-4">The Encounter</p>
+          <h2 className="font-headline text-white leading-tight max-w-2xl text-4xl md:text-5xl tracking-[-0.02em]">
+Nothing prepares you{" "}
             <span className="italic text-primary">for the scale of it.</span>
-          </h2>
+</h2>
         </div>
       </div>
 
@@ -40,9 +34,9 @@ export default function WhaleSharkExperienceSection() {
             <div key={i}>
               <div className="flex items-baseline gap-3 mb-2">
                 <span className="font-headline text-4xl text-primary">{fact.value}</span>
-                <span className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/50">{fact.label}</span>
+                <span className="font-label text-xs text-on-surface-variant/50">{fact.label}</span>
               </div>
-              <p className="text-on-surface-variant text-sm font-light leading-relaxed">{fact.desc}</p>
+              <p className="text-on-surface-variant text-sm font-normal leading-relaxed">{fact.desc}</p>
               {i < FACTS.length - 1 && <Separator className="mt-8 bg-outline-variant/10" />}
             </div>
           ))}
@@ -50,7 +44,7 @@ export default function WhaleSharkExperienceSection() {
 
         <div className="flex flex-col gap-5">
           <div className="rounded-xl bg-surface-container border border-outline-variant/10 p-6">
-            <p className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/40 mb-3">What to expect</p>
+            <p className="font-label text-xs text-on-surface-variant/40 mb-3">What to expect</p>
             <ul className="flex flex-col gap-3">
               {[
                 "Whale sharks are spotted by our boat crew before you enter the water",
@@ -59,17 +53,17 @@ export default function WhaleSharkExperienceSection() {
                 "Multiple encounters are common during the season",
                 "Your guide stays in the water with you at all times",
               ].map((item, i) => (
-                <li key={i} className="flex items-start gap-2.5 text-sm text-on-surface-variant font-light leading-snug">
-                  <span className="mt-[5px] size-1.5 rounded-full bg-primary shrink-0" />
+                <li key={i} className="flex items-start gap-2.5 text-sm text-on-surface-variant font-normal leading-snug">
+                  <span className="mt-1 size-1.5 rounded-full bg-primary shrink-0" />
                   {item}
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-xl bg-blue-500/5 border border-blue-500/15 p-6">
-            <p className="font-label text-[9px] uppercase tracking-widest text-blue-400/70 mb-2">Marine Park Rules</p>
-            <p className="text-on-surface-variant text-xs font-light leading-relaxed">
+          <div className="rounded-xl bg-surface-container-high border border-on-surface/12 p-6">
+            <p className="font-label text-xs text-on-surface-variant mb-2">Marine Park rules</p>
+            <p className="text-on-surface-variant text-xs font-normal leading-relaxed">
               Mafia Island is a designated Marine Protected Area. No touching,
               chasing, or flash photography. These rules exist to protect the
               animals — and to ensure the experience continues for future guests.

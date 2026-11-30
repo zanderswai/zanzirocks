@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
@@ -44,17 +43,12 @@ export default function TarangireElephantsSection() {
   return (
     <section className="mb-32 md:mb-48">
       <div className="text-center mb-14">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
-        >
-          The Dry Season Convergence
-        </Badge>
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight mb-4">
-          Every Elephant.{" "}
-          <span className="italic text-primary">One River.</span>
-        </h2>
-        <p className="text-on-surface-variant text-sm font-light max-w-lg mx-auto leading-relaxed">
+        <p className="font-mono text-xs text-outline mb-4">The dry season convergence</p>
+        <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl tracking-[-0.02em]">
+Every elephant.{" "}
+          <span className="italic text-primary">One river.</span>
+</h2>
+        <p className="text-on-surface-variant text-sm font-normal max-w-lg mx-auto leading-relaxed">
           When the rains leave, the Tarangire River becomes the only permanent
           water source for hundreds of kilometres. Everything that walks, crawls,
           or flies converges on it — and the elephants arrive in their hundreds.
@@ -64,15 +58,15 @@ export default function TarangireElephantsSection() {
       {/* Season bar */}
       <div className="rounded-xl border border-outline-variant/10 bg-surface-container p-8 mb-10">
         <div className="flex items-center justify-between mb-3">
-          <p className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/40">Annual pattern</p>
+          <p className="font-label text-xs text-on-surface-variant/40">Annual pattern</p>
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
               <span className="size-2.5 rounded-full bg-primary/70 inline-block" />
-              <span className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/50">Dry season — peak viewing</span>
+              <span className="font-label text-xs text-on-surface-variant/50">Dry season — peak viewing</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="size-2.5 rounded-full bg-sky-500/30 inline-block" />
-              <span className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/50">Wet season</span>
+              <span className="size-2.5 rounded-full bg-surface-container-high inline-block" />
+              <span className="font-label text-xs text-on-surface-variant/50">Wet season</span>
             </div>
           </div>
         </div>
@@ -82,21 +76,21 @@ export default function TarangireElephantsSection() {
             <div key={i} className="flex flex-col items-center gap-2">
               <div
                 className={cn(
-                  "w-full rounded-lg py-6 flex items-center justify-center transition-all duration-200",
+                  "w-full rounded-lg py-6 flex items-center justify-center transition-[color,background-color,border-color,opacity,transform] duration-200",
                   m.isDry
                     ? "bg-primary/70 ring-1 ring-primary/40"
-                    : "bg-sky-500/20",
+                    : "bg-surface-container-high",
                 )}
               >
-                <span className="font-label text-[10px] font-bold text-white">{m.short}</span>
+                <span className="font-label text-xs font-medium text-white">{m.short}</span>
               </div>
             </div>
           ))}
         </div>
 
         <div className="mt-5 rounded-lg bg-primary/5 border border-primary/15 p-4">
-          <p className="font-label text-[9px] uppercase tracking-widest text-primary/70 mb-1">June – October: The Window</p>
-          <p className="text-on-surface-variant text-xs font-light leading-relaxed">
+          <p className="font-label text-xs text-primary/70 mb-1">June – October: the window</p>
+          <p className="text-on-surface-variant text-xs font-normal leading-relaxed">
             Elephant numbers swell from a few dozen to over 800. Lions, leopards, wildebeest, and zebra follow the same
             water source — creating the most concentrated wildlife spectacle in the northern circuit outside the Serengeti migration.
           </p>
@@ -111,9 +105,9 @@ export default function TarangireElephantsSection() {
             <div key={i}>
               <div className="flex items-baseline gap-3 mb-2">
                 <span className="font-headline text-5xl text-primary">{fact.number}</span>
-                <span className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant/50">{fact.unit}</span>
+                <span className="font-label text-xs text-on-surface-variant/50">{fact.unit}</span>
               </div>
-              <p className="text-on-surface-variant text-sm font-light leading-relaxed">{fact.desc}</p>
+              <p className="text-on-surface-variant text-sm font-normal leading-relaxed">{fact.desc}</p>
               {i < FACTS.length - 1 && <Separator className="mt-6 bg-outline-variant/10" />}
             </div>
           ))}
@@ -129,7 +123,7 @@ export default function TarangireElephantsSection() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
           <div className="absolute bottom-5 left-5 right-5">
-            <p className="font-label text-[9px] uppercase tracking-widest text-white/40 mb-1">Tarangire River</p>
+            <p className="font-label text-xs text-white/40 mb-1">Tarangire River</p>
             <p className="font-headline text-xl text-white leading-snug">The same families have gathered here for generations.</p>
           </div>
         </div>

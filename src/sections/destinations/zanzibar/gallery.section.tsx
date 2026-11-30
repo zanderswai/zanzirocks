@@ -1,11 +1,10 @@
+import CountUp from "@/components/count-up";
 import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Separator } from "@/components/ui/separator";
 import {
-  RiStarFill,
   RiInstagramLine,
   RiArrowRightLine,
   RiCameraLine,
@@ -19,7 +18,6 @@ type Category = "all" | "beach" | "stone-town" | "marine" | "culture";
 type Review = {
   name: string;
   initials: string;
-  flag: string;
   quote: string;
   rating: number;
 };
@@ -45,8 +43,7 @@ const ITEMS: GalleryItem[] = [
     aspect: "portrait",
     review: {
       name: "Sarah M.",
-      initials: "SM",
-      flag: "🇬🇧",
+      initials: "SM", 
       quote:
         "The beach alone was worth the flight. Everything after was a bonus.",
       rating: 5,
@@ -61,8 +58,7 @@ const ITEMS: GalleryItem[] = [
     aspect: "landscape",
     review: {
       name: "Marcus T.",
-      initials: "MT",
-      flag: "🇨🇦",
+      initials: "MT", 
       quote: "Stone Town felt like stepping into another era entirely.",
       rating: 5,
     },
@@ -84,8 +80,7 @@ const ITEMS: GalleryItem[] = [
     aspect: "landscape",
     review: {
       name: "Anna L.",
-      initials: "AL",
-      flag: "🇩🇪",
+      initials: "AL", 
       quote:
         "The spice tour completely changed how I think about flavour.",
       rating: 5,
@@ -108,8 +103,7 @@ const ITEMS: GalleryItem[] = [
     aspect: "landscape",
     review: {
       name: "James K.",
-      initials: "JK",
-      flag: "🇺🇸",
+      initials: "JK", 
       quote:
         "That dhow cruise at sunset. My most-shared photo. Ever.",
       rating: 5,
@@ -124,8 +118,7 @@ const ITEMS: GalleryItem[] = [
     aspect: "landscape",
     review: {
       name: "Lena S.",
-      initials: "LS",
-      flag: "🇳🇱",
+      initials: "LS", 
       quote:
         "I came for Zanzibar's beaches. Left having snorkelled with whale sharks.",
       rating: 5,
@@ -148,8 +141,7 @@ const ITEMS: GalleryItem[] = [
     aspect: "landscape",
     review: {
       name: "Jameson T.",
-      initials: "JT",
-      flag: "✦",
+      initials: "JT", 
       quote:
         "Every detail was considered, every moment curated — nothing felt staged.",
       rating: 5,
@@ -167,7 +159,7 @@ const FILTERS: { value: Category; label: string }[] = [
 
 const PROOF_STATS = [
   { value: "500+", label: "Adventures launched" },
-  { value: "4.9★", label: "Average guest rating" },
+  { value: "4.9/5", label: "Average guest rating" },
   { value: "42+",  label: "Countries represented" },
 ];
 
@@ -181,9 +173,7 @@ const ASPECT: Record<"portrait" | "landscape", string> = {
 function Stars({ count }: { count: number }) {
   return (
     <div className="flex gap-0.5">
-      {Array.from({ length: count }).map((_, i) => (
-        <RiStarFill key={i} className="size-2.5 text-[#00b67a]" />
-      ))}
+      <span className="font-mono text-xs tabular-nums">{count}.0/5</span>
     </div>
   );
 }
@@ -202,7 +192,7 @@ function GalleryCard({ item }: { item: GalleryItem }) {
       <img
         alt={item.alt}
         src={item.image}
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 ease-out"
         loading="lazy"
       />
 
@@ -214,7 +204,7 @@ function GalleryCard({ item }: { item: GalleryItem }) {
 
       {/* Category pill — always visible */}
       <div className="absolute top-3 left-3">
-        <span className="font-label text-[9px] uppercase tracking-widest text-white/60 bg-black/30 backdrop-blur-sm px-2 py-1 rounded-full border border-white/10">
+        <span className="font-label text-xs text-white/60 bg-black/30 backdrop-blur-sm px-2 py-1 rounded-full border border-white/10">
           {item.category.replace("-", " ")}
         </span>
       </div>
@@ -228,9 +218,9 @@ function GalleryCard({ item }: { item: GalleryItem }) {
 
       {/* Review overlay — slides up on hover */}
       {item.review && (
-        <div className="absolute inset-x-0 bottom-0 p-4 translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-400 ease-out">
+        <div className="absolute inset-x-0 bottom-0 p-4 translate-y-3 opacity-0 group-hover:opacity-100 transition-[color,background-color,border-color,opacity,transform] duration-400 ease-out">
           {/* Quote */}
-          <p className="font-headline text-white text-base leading-snug italic mb-3">
+          <p className="font-headline text-white text-base leading-snug mb-3">
             &ldquo;{item.review.quote}&rdquo;
           </p>
 
@@ -240,24 +230,19 @@ function GalleryCard({ item }: { item: GalleryItem }) {
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
               <Avatar className="size-7 border border-white/20 shrink-0">
-                <AvatarFallback className="bg-primary-container/20 text-primary text-[10px] font-bold">
+                <AvatarFallback className="bg-primary-container/20 text-primary text-xs font-medium">
                   {item.review.initials}
                 </AvatarFallback>
               </Avatar>
               <div className="min-w-0">
-                <p className="font-label text-[11px] font-bold text-white truncate">
+                <p className="font-label text-[13px] font-medium text-white truncate">
                   {item.review.name}{" "}
-                  <span className="text-xs">{item.review.flag}</span>
+                  <span className="text-xs"></span>
                 </p>
                 <Stars count={item.review.rating} />
               </div>
             </div>
-            <Badge
-              variant="outline"
-              className="border-primary/30 text-primary/70 font-label text-[9px] uppercase tracking-widest shrink-0"
-            >
-              Verified
-            </Badge>
+            <p className="font-mono text-xs text-outline mb-4">Verified</p>
           </div>
         </div>
       )}
@@ -284,21 +269,16 @@ export default function ZanzibarGallerySection() {
       {/* ── Header ── */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-10">
         <div>
-          <Badge
-            variant="outline"
-            className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
-          >
-            Through Their Eyes
-          </Badge>
-          <h2 className="font-headline text-4xl md:text-5xl leading-tight">
-            Real Moments.{" "}
-            <span className="italic text-primary">Real People.</span>
-          </h2>
+          <p className="font-mono text-xs text-outline mb-4">Through their eyes</p>
+          <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
+Real moments.{" "}
+            <span className="italic text-primary">Real people.</span>
+</h2>
         </div>
 
         <Button
           variant="outline"
-          className="border-outline-variant/30 text-on-surface-variant hover:border-primary/40 hover:text-primary gap-2 font-label uppercase tracking-widest text-[10px] shrink-0"
+          className="border-outline-variant/30 text-on-surface-variant hover:border-primary/40 hover:text-primary gap-2 font-label text-xs shrink-0"
           asChild
         >
           <a
@@ -328,7 +308,7 @@ export default function ZanzibarGallerySection() {
             key={value}
             value={value}
             className={cn(
-              "font-label uppercase tracking-widest text-[10px] font-bold",
+              "font-label text-xs font-medium",
               "border-outline-variant/20 text-on-surface-variant",
               "data-[state=on]:border-primary data-[state=on]:text-primary data-[state=on]:bg-primary/10",
             )}
@@ -354,7 +334,7 @@ export default function ZanzibarGallerySection() {
         </div>
       ) : (
         <div className="flex items-center justify-center h-40 rounded-xl border border-outline-variant/10 bg-surface-container">
-          <p className="font-label text-[11px] uppercase tracking-widest text-on-surface-variant/50">
+          <p className="font-label text-[13px] text-on-surface-variant/50">
             No photos in this category yet.
           </p>
         </div>
@@ -367,8 +347,8 @@ export default function ZanzibarGallerySection() {
             key={label}
             className="bg-surface-container px-8 py-7 flex flex-col gap-1.5 items-center text-center"
           >
-            <span className="font-headline text-3xl text-primary">{value}</span>
-            <span className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant/60">
+            <span className="font-headline text-3xl text-primary"><CountUp value={value} /></span>
+            <span className="font-label text-xs text-on-surface-variant/60">
               {label}
             </span>
           </div>

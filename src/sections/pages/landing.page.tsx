@@ -14,16 +14,12 @@ export default function LandingPage(): any {
     <main>
       <HeroSection />
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+      <div className="max-w-6xl mx-auto px-6 md:px-8">
         <PackagesSection />
         <PillarsSection />
         <CurationsSection />
         <CollectiveEchoSection />
-      </div>
-      <div className="max-w-[1920px] mx-auto px-4 sm:px-8 lg:px-12">
         <GeographySection />
-      </div>
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
         <PostcardsSection />
         <TrustSection />
       </div>

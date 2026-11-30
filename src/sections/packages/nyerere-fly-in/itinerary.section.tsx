@@ -1,6 +1,6 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
+import RouteRail from "@/components/route-rail";
 
 type Step = {
   day: string;
@@ -10,10 +10,11 @@ type Step = {
   highlight?: boolean;
 };
 
-const DAYS: Step[] = [
+// eslint-disable-next-line react-refresh/only-export-components
+export const DAYS: Step[] = [
   {
     day: "Day 1",
-    title: "Fly-In & First River Safari",
+    title: "Fly-in & first river safari",
     location: "Zanzibar → Nyerere",
     items: [
       "Morning light aircraft departs Zanzibar (~07:30)",
@@ -26,7 +27,7 @@ const DAYS: Step[] = [
   },
   {
     day: "Day 2",
-    title: "Full Wilderness Day",
+    title: "Full wilderness day",
     location: "Nyerere National Park",
     highlight: true,
     items: [
@@ -40,7 +41,7 @@ const DAYS: Step[] = [
   },
   {
     day: "Day 3",
-    title: "Final Morning & Fly-Out",
+    title: "Final morning & fly-out",
     location: "Nyerere → Zanzibar",
     items: [
       "Sunrise game drive (last chance — make it count)",
@@ -56,19 +57,14 @@ export default function NyerereItinerarySection() {
   return (
     <section className="mb-32 md:mb-48" id="itinerary">
       <div className="mb-14">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
-        >
-          3-Day Itinerary
-        </Badge>
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight">
-          Three Days.{" "}
-          <span className="italic text-primary">A Lifetime of Stories.</span>
-        </h2>
+        <p className="font-mono text-xs text-outline mb-4">3-day itinerary</p>
+        <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
+Three days.{" "}
+          <span className="italic text-primary">A lifetime of stories.</span>
+</h2>
       </div>
 
-      <div className="flex flex-col gap-6">
+      <RouteRail className="flex flex-col gap-6">
         {DAYS.map((day, i) => (
           <div
             key={i}
@@ -83,7 +79,7 @@ export default function NyerereItinerarySection() {
             <div className="flex flex-col gap-1">
               <span
                 className={cn(
-                  "font-label text-[9px] uppercase tracking-widest",
+                  "font-label text-xs",
                   day.highlight
                     ? "text-primary/70"
                     : "text-on-surface-variant/40",
@@ -94,7 +90,7 @@ export default function NyerereItinerarySection() {
               <p className="font-headline text-2xl text-on-surface leading-tight">
                 {day.title}
               </p>
-              <p className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/40 mt-1">
+              <p className="font-label text-xs text-on-surface-variant/40 mt-1">
                 {day.location}
               </p>
             </div>
@@ -104,11 +100,11 @@ export default function NyerereItinerarySection() {
               {day.items.map((item, i) => (
                 <li
                   key={i}
-                  className="flex items-start gap-3 text-sm text-on-surface-variant font-light"
+                  className="flex items-start gap-3 text-sm text-on-surface-variant font-normal"
                 >
                   <span
                     className={cn(
-                      "mt-[6px] size-1.5 rounded-full shrink-0",
+                      "mt-2 size-1.5 rounded-full shrink-0",
                       day.highlight ? "bg-primary" : "bg-outline-variant/60",
                     )}
                   />
@@ -118,7 +114,7 @@ export default function NyerereItinerarySection() {
             </ul>
           </div>
         ))}
-      </div>
+      </RouteRail>
 
       <Separator className="mt-16 bg-outline-variant/10" />
     </section>

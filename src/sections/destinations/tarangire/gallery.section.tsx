@@ -1,12 +1,12 @@
+import CountUp from "@/components/count-up";
 import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@/components/ui/toggle-group";
-import { RiStarFill, RiVerifiedBadgeFill } from "@remixicon/react";
+import { RiVerifiedBadgeFill } from "@remixicon/react";
 import { cn } from "@/lib/utils";
 
 type FilterKey = "all" | "elephants" | "baobabs" | "river" | "birds";
@@ -128,9 +128,7 @@ const FILTERS: { key: FilterKey; label: string }[] = [
 function StarRating({ rating }: { rating: number }) {
   return (
     <div className="flex gap-0.5">
-      {Array.from({ length: rating }).map((_, i) => (
-        <RiStarFill key={i} className="size-3 text-primary" />
-      ))}
+      <span className="font-mono text-xs tabular-nums">{rating}.0/5</span>
     </div>
   );
 }
@@ -147,16 +145,11 @@ export default function TarangireGallerySection() {
     <section className="mb-32 md:mb-48">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-10">
         <div>
-          <Badge
-            variant="outline"
-            className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
-          >
-            Gallery
-          </Badge>
-          <h2 className="font-headline text-4xl md:text-5xl leading-tight">
-            Africa's{" "}
-            <span className="italic text-primary">Best-Kept Secret.</span>
-          </h2>
+          <p className="font-mono text-xs text-outline mb-4">Gallery</p>
+          <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
+Africa's{" "}
+            <span className="italic text-primary">best-kept secret.</span>
+</h2>
         </div>
         <ToggleGroup
           type="single"
@@ -168,7 +161,7 @@ export default function TarangireGallerySection() {
             <ToggleGroupItem
               key={f.key}
               value={f.key}
-              className="font-label text-[9px] uppercase tracking-widest border border-outline-variant/20 px-3 py-1 h-auto rounded-full data-[state=on]:bg-primary data-[state=on]:text-on-primary data-[state=on]:border-primary"
+              className="font-label text-sm border border-outline-variant/20 px-3 py-1 h-auto rounded-full data-[state=on]:bg-primary data-[state=on]:text-on-primary data-[state=on]:border-primary h-11"
             >
               {f.label}
             </ToggleGroupItem>
@@ -185,29 +178,29 @@ export default function TarangireGallerySection() {
                 <img
                   src={item.src}
                   alt={item.alt}
-                  className="w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="w-full object-cover transition-transform duration-300 ease-out"
                   loading="lazy"
                 />
                 {item.review && (
                   <div className="absolute inset-0 bg-black/70 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex flex-col justify-end p-5 gap-3">
                     <div className="flex items-center gap-2">
                       <Avatar className="size-7 border border-primary/30">
-                        <AvatarFallback className="text-[9px] font-label bg-primary/10 text-primary">
+                        <AvatarFallback className="text-xs font-label bg-primary/10 text-primary">
                           {item.review.initials}
                         </AvatarFallback>
                       </Avatar>
                       <div>
-                        <p className="font-label text-[10px] text-white font-bold">{item.review.name}</p>
-                        <p className="font-label text-[8px] uppercase tracking-widest text-white/40">{item.review.country}</p>
+                        <p className="font-label text-xs text-white font-medium">{item.review.name}</p>
+                        <p className="font-label text-xs text-white/40">{item.review.country}</p>
                       </div>
                       <div className="ml-auto flex items-center gap-1">
                         <RiVerifiedBadgeFill className="size-3 text-primary" />
-                        <span className="font-label text-[8px] text-primary/70 uppercase tracking-wide">Verified</span>
+                        <span className="font-label text-xs text-primary/70 tracking-wide">Verified</span>
                       </div>
                     </div>
                     <Separator className="bg-white/10" />
                     <StarRating rating={item.review.rating} />
-                    <p className="text-white/80 text-xs font-light leading-relaxed italic">
+                    <p className="text-white/80 text-xs font-normal leading-relaxed">
                       &ldquo;{item.review.text}&rdquo;
                     </p>
                   </div>
@@ -221,13 +214,13 @@ export default function TarangireGallerySection() {
       {/* Social proof */}
       <div className="mt-14 grid grid-cols-3 gap-px bg-outline-variant/10 rounded-xl overflow-hidden">
         {[
-          { value: "4.9★", label: "Average guest rating" },
+          { value: "4.9/5", label: "Average guest rating" },
           { value: "550+", label: "Bird species recorded" },
           { value: "No crowds", label: "Tanzania's hidden gem" },
         ].map((stat, i) => (
           <div key={i} className="bg-surface-container px-6 py-5 flex flex-col gap-1">
-            <span className="font-headline text-2xl text-primary">{stat.value}</span>
-            <span className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/50">{stat.label}</span>
+            <span className="font-headline text-2xl text-primary"><CountUp value={stat.value} /></span>
+            <span className="font-label text-xs text-on-surface-variant/50">{stat.label}</span>
           </div>
         ))}
       </div>

@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Link } from "react-router-dom";
 import { RiArrowRightLine } from "@remixicon/react";
@@ -21,8 +20,8 @@ const STOPS: Stop[] = [
     day: "Day 1–2",
     name: "Tarangire",
     slug: "destinations/tarangire",
-    tag: "Hidden Gem",
-    tagClass: "text-orange-400 border-orange-400/30",
+    tag: "Hidden gem",
+    tagClass: "text-on-surface-variant border-on-surface/12",
     image: "https://images.unsplash.com/photo-1565639828644-ff8e088ebfa8?q=80&w=800&auto=format&fit=crop",
     alt: "Elephant herd under baobab trees in Tarangire",
     headline: "800 elephants. Ancient baobabs. Zero crowds.",
@@ -32,8 +31,8 @@ const STOPS: Stop[] = [
     day: "Day 2–3",
     name: "Serengeti",
     slug: "destinations/serengeti",
-    tag: "Bucket List",
-    tagClass: "text-amber-400 border-amber-400/30",
+    tag: "Bucket list",
+    tagClass: "text-on-surface-variant border-on-surface/12",
     image: "https://images.unsplash.com/photo-1721840432289-d0041522103d?q=80&w=800&auto=format&fit=crop",
     alt: "Wildebeest herd crossing the Serengeti at golden hour",
     headline: "1.5 million wildebeest. One endless plain.",
@@ -43,7 +42,7 @@ const STOPS: Stop[] = [
     day: "Day 4",
     name: "Ngorongoro",
     slug: "destinations/ngorongoro",
-    tag: "World Famous",
+    tag: "World famous",
     tagClass: "text-primary border-primary/30",
     image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=800&auto=format&fit=crop",
     alt: "Ngorongoro Crater panorama",
@@ -56,17 +55,12 @@ export default function NorthernCircuitSection() {
   return (
     <section className="mb-32 md:mb-48">
       <div className="mb-14">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
-        >
-          The Circuit
-        </Badge>
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight">
-          Arusha → Tarangire → Serengeti{" "}
+        <p className="font-mono text-xs text-outline mb-4">The Circuit</p>
+        <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
+Arusha → Tarangire → Serengeti{" "}
           <span className="italic text-primary">→ Ngorongoro.</span>
-        </h2>
-        <p className="text-on-surface-variant text-sm font-light mt-4 max-w-xl leading-relaxed">
+</h2>
+        <p className="text-on-surface-variant text-sm font-normal mt-4 max-w-xl leading-relaxed">
           The northern circuit is a journey, not a list. Each park flows into the
           next — the landscape changes, the animals change, and by the end you
           understand Tanzania in a way that a single-park visit never allows.
@@ -82,7 +76,7 @@ export default function NorthernCircuitSection() {
                 "w-3 h-3 rounded-full border-2 border-primary",
                 i === 2 ? "bg-primary" : "bg-transparent",
               )} />
-              <span className="font-label text-[8px] uppercase tracking-widest text-primary/70">{stop.day}</span>
+              <span className="font-label text-xs text-primary/70">{stop.day}</span>
               <span className="font-headline text-sm text-on-surface">{stop.name}</span>
             </div>
             {i < STOPS.length - 1 && (
@@ -92,7 +86,7 @@ export default function NorthernCircuitSection() {
         ))}
         <div className="flex items-center gap-1 ml-4 mt-[-24px]">
           <RiArrowRightLine className="size-4 text-primary/40" />
-          <span className="font-label text-[8px] uppercase tracking-widest text-on-surface-variant/40">Return Arusha</span>
+          <span className="font-label text-xs text-on-surface-variant/40">Return Arusha</span>
         </div>
       </div>
 
@@ -107,32 +101,32 @@ export default function NorthernCircuitSection() {
             <img
               src={stop.image}
               alt={stop.alt}
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-300"
               loading="lazy"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
 
             <div className="absolute inset-x-0 bottom-0 p-6 flex flex-col gap-3">
               <div className="flex items-center gap-2">
-                <span className="font-label text-[8px] uppercase tracking-widest text-on-surface-variant/40">{stop.day}</span>
-                <span className={cn("font-label text-[8px] uppercase tracking-widest border rounded-full px-2 py-0.5", stop.tagClass)}>
+                <span className="font-label text-xs text-on-surface-variant/40">{stop.day}</span>
+                <span className={cn("font-label text-xs border rounded-full px-2 py-0.5", stop.tagClass)}>
                   {stop.tag}
                 </span>
               </div>
               <h3 className="font-headline text-2xl text-white leading-tight">{stop.name}</h3>
-              <p className="text-white/55 text-xs font-light leading-snug">{stop.headline}</p>
-              <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-500">
+              <p className="text-white/55 text-xs font-normal leading-snug">{stop.headline}</p>
+              <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-[color,background-color,border-color,opacity,transform] duration-300">
                 <ul className="overflow-hidden flex flex-col gap-1.5 pt-2">
                   {stop.keyFacts.map((fact, i) => (
-                    <li key={i} className="flex items-start gap-2 text-[11px] text-white/55 font-light">
-                      <span className="mt-[3px] size-1.5 rounded-full bg-primary shrink-0" />
+                    <li key={i} className="flex items-start gap-2 text-[13px] text-white/55 font-normal">
+                      <span className="mt-1 size-1.5 rounded-full bg-primary shrink-0" />
                       {fact}
                     </li>
                   ))}
                 </ul>
               </div>
               <div className="flex items-center justify-between border-t border-white/10 pt-2 mt-1">
-                <span className="font-label text-[8px] uppercase tracking-widest text-white/25">Explore</span>
+                <span className="font-label text-xs text-white/25">Explore</span>
                 <RiArrowRightLine className="size-3 text-white/25 group-hover:text-primary transition-colors" />
               </div>
             </div>

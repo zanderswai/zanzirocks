@@ -1,40 +1,62 @@
+import type React from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { RiSearchLine } from "@remixicon/react";
+import HeroVideo from "@/components/hero-video";
+import { RiArrowRightLine, RiWhatsappLine } from "@remixicon/react";
 
 export default function HeroSection() {
   return (
-    <section className="relative w-full h-screen flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0">
-        <img
-          alt="Savannah Sunrise"
-          className="w-full h-full object-cover"
-          src="/images/wallpaper.jpg"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-surface/0 via-surface/10 to-background" />
+    <section className="relative w-full min-h-[640px] h-svh overflow-hidden">
+      <div className="hero-open absolute inset-0">
+      <HeroVideo
+        src="/video/hero"
+        poster="/video/hero-poster.jpg"
+        alt="A catamaran sailing past a sandbank in the Zanzibar channel"
+        className="absolute inset-0 overflow-hidden"
+        mediaClassName="object-[38%_50%] md:object-center md:w-[130%] md:max-w-none"
+      />
       </div>
+      {/* The route hairline that opens into the shot */}
+      <div
+        aria-hidden
+        className="hero-line pointer-events-none absolute left-0 right-0 top-1/2 h-px bg-primary"
+      />
+      {/* Darken where the copy sits: the bottom on phones, the left side on wider screens,
+          so the boat on the right stays bright */}
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent md:via-background/10" />
+      <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-background/85 via-background/35 to-transparent" />
 
-      <div className="relative z-10 text-center px-4 max-w-4xl">
-        <span className="font-label text-primary uppercase tracking-[0.4em] mb-6 block text-[0.75rem]">
-          A Legacy of Adventure
-        </span>
-        <h1 className="text-6xl md:text-9xl font-headline font-bold text-white mb-12 tracking-tight leading-none text-shadow-hero">
-          Unearth the <br />
-          <span className="italic text-stroke-primary font-normal">
-            Extraordinary
-          </span>
+      <div className="relative z-10 h-full max-w-6xl mx-auto px-6 md:px-8 flex flex-col justify-end pb-16 md:pb-24">
+        <p className="rise font-mono text-xs text-on-surface/70 mb-4" style={{ "--d": "0.9s" } as React.CSSProperties}>
+          6°10′S 39°12′E · Stone Town, Zanzibar
+        </p>
+        <h1 style={{ "--d": "1.0s" } as React.CSSProperties} className="rise font-headline font-normal text-white leading-[1.05] md:leading-[1.02] tracking-[-0.02em] md:tracking-[-0.03em] max-w-3xl text-[2.5rem] md:text-6xl lg:text-7xl">
+          Safaris and island days across Tanzania
         </h1>
-
-        <div className="max-w-2xl mx-auto bg-surface-container/60 backdrop-blur-xl p-2 rounded-xl flex flex-col md:flex-row items-center gap-2 border border-outline-variant/30 shadow-2xl">
-          <div className="flex-1 w-full px-4 flex items-center gap-3 md:border-r border-outline-variant/30">
-            <RiSearchLine className="text-primary shrink-0" />
-            <Input
-              className="bg-transparent border-none shadow-none focus-visible:ring-0 text-on-surface placeholder:text-outline font-body text-sm h-auto py-2"
-              placeholder="Explore destinations..."
-            />
-          </div>
-          <Button className="w-full md:w-auto bg-primary text-on-primary hover:bg-primary-container tracking-widest text-xs font-bold uppercase px-10">
-            Discover
+        <p style={{ "--d": "1.12s" } as React.CSSProperties} className="rise mt-6 max-w-[32rem] text-base md:text-lg text-on-surface/80 leading-relaxed">
+          Fixed-price trips run from Stone Town: the Serengeti, Ngorongoro, Tarangire and
+          Nyerere, then the beaches and reefs of Zanzibar and Mafia. Day trips from $550, six-day
+          journeys from $2,555.
+        </p>
+        <div style={{ "--d": "1.24s" } as React.CSSProperties} className="rise mt-8 flex flex-col sm:flex-row gap-3">
+          <Button
+            asChild
+            className="h-11 px-5 rounded-lg bg-primary text-on-primary hover:bg-primary-fixed text-sm font-medium transition-colors"
+          >
+            <Link to="/packages">
+              Browse packages
+              <RiArrowRightLine className="size-4" />
+            </Link>
+          </Button>
+          <Button
+            asChild
+            variant="ghost"
+            className="h-11 px-5 rounded-lg text-on-surface hover:bg-white/10 border border-white/15 text-sm font-medium transition-colors"
+          >
+            <a href="https://wa.me/+255750908776" target="_blank" rel="noreferrer">
+              <RiWhatsappLine className="size-4" />
+              Plan on WhatsApp
+            </a>
           </Button>
         </div>
       </div>

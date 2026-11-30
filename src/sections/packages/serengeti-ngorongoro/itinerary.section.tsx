@@ -1,6 +1,6 @@
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
+import RouteRail from "@/components/route-rail";
 
 type Day = {
   day: string;
@@ -10,10 +10,11 @@ type Day = {
   highlight?: boolean;
 };
 
-const DAYS: Day[] = [
+// eslint-disable-next-line react-refresh/only-export-components
+export const DAYS: Day[] = [
   {
     day: "Day 1",
-    title: "Fly In & Into the Wild",
+    title: "Fly in & into the wild",
     location: "Zanzibar → Serengeti (Seronera)",
     items: [
       "Morning flight from Zanzibar (~07:30)",
@@ -26,7 +27,7 @@ const DAYS: Day[] = [
   },
   {
     day: "Day 2",
-    title: "Full Day on the Plains",
+    title: "Full day on the plains",
     location: "Serengeti National Park",
     highlight: true,
     items: [
@@ -39,7 +40,7 @@ const DAYS: Day[] = [
   },
   {
     day: "Day 3",
-    title: "The Crater Descent",
+    title: "The crater descent",
     location: "Serengeti → Ngorongoro Crater",
     highlight: true,
     items: [
@@ -57,19 +58,14 @@ export default function SerengetiNgorongoroItinerarySection() {
   return (
     <section className="mb-32 md:mb-48" id="itinerary">
       <div className="mb-14">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
-        >
-          3-Day Itinerary
-        </Badge>
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight">
-          How Three Days{" "}
-          <span className="italic text-primary">Become Unforgettable.</span>
-        </h2>
+        <p className="font-mono text-xs text-outline mb-4">3-day itinerary</p>
+        <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
+How three days{" "}
+          <span className="italic text-primary">become unforgettable.</span>
+</h2>
       </div>
 
-      <div className="flex flex-col gap-6">
+      <RouteRail className="flex flex-col gap-6">
         {DAYS.map((day, i) => (
           <div
             key={i}
@@ -82,20 +78,20 @@ export default function SerengetiNgorongoroItinerarySection() {
           >
             <div className="flex flex-col gap-1">
               <span className={cn(
-                "font-label text-[9px] uppercase tracking-widest",
+                "font-label text-xs",
                 day.highlight ? "text-primary/70" : "text-on-surface-variant/40",
               )}>
                 {day.day}
               </span>
               <p className="font-headline text-2xl text-on-surface leading-tight">{day.title}</p>
-              <p className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/40 mt-1">{day.location}</p>
+              <p className="font-label text-xs text-on-surface-variant/40 mt-1">{day.location}</p>
             </div>
 
             <ul className="flex flex-col gap-2.5">
               {day.items.map((item, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-on-surface-variant font-light">
+                <li key={i} className="flex items-start gap-3 text-sm text-on-surface-variant font-normal">
                   <span className={cn(
-                    "mt-[6px] size-1.5 rounded-full shrink-0",
+                    "mt-2 size-1.5 rounded-full shrink-0",
                     day.highlight ? "bg-primary" : "bg-outline-variant/60",
                   )} />
                   {item}
@@ -104,7 +100,7 @@ export default function SerengetiNgorongoroItinerarySection() {
             </ul>
           </div>
         ))}
-      </div>
+      </RouteRail>
 
       <Separator className="mt-16 bg-outline-variant/10" />
     </section>

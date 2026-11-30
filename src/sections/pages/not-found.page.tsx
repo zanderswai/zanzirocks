@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { RiArrowLeftLine, RiWhatsappLine } from "@remixicon/react";
 
 export default function NotFoundPage() {
@@ -20,37 +19,32 @@ export default function NotFoundPage() {
 
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center text-center px-6 max-w-xl">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label uppercase tracking-widest text-xs mb-8"
-        >
-          404 · Page Not Found
-        </Badge>
+        <p className="font-mono text-xs text-outline mb-4">404 · page not found</p>
 
-        <h1 className="font-headline text-7xl md:text-9xl text-white leading-none mb-4">
-          Lost <br />
-          <span className="italic font-normal text-primary">in the wild.</span>
-        </h1>
+        <h1 className="font-headline text-white mb-4 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
+Lost <br />
+          <span className="italic text-primary">in the wild.</span>
+</h1>
 
-        <p className="text-on-surface-variant text-sm md:text-base font-light leading-relaxed mb-10 max-w-sm">
-          This page isn't here yet — but it's coming. Like the Great Migration,
-          some things arrive exactly when they're meant to.
+        <p className="text-on-surface-variant text-sm md:text-base font-normal leading-relaxed mb-10 max-w-sm">
+          The link may be old or the page may still be in progress. The trips
+          and places are all a click away from home.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4">
           <Button
             asChild
-            className="bg-primary text-on-primary hover:bg-primary-container font-bold uppercase tracking-widest text-xs px-10 shadow-lg shadow-primary/20 hover:scale-105 transition-transform"
+            className="bg-primary text-on-primary hover:bg-primary-fixed font-medium text-sm px-5 shadow-lg transition-transform h-11 rounded-lg"
           >
             <Link to="/">
               <RiArrowLeftLine data-icon="inline-start" />
-              Back to Home
+              Back to home
             </Link>
           </Button>
           <Button
             asChild
             variant="outline"
-            className="border-white/20 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:text-white font-bold uppercase tracking-widest text-xs px-8 gap-2"
+            className="border-white/20 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:text-white font-medium text-sm px-5 gap-2 h-11 rounded-lg"
           >
             <a
               href="https://wa.me/+255750908776"
@@ -58,14 +52,14 @@ export default function NotFoundPage() {
               rel="noopener noreferrer"
             >
               <RiWhatsappLine data-icon="inline-start" />
-              WhatsApp Us
+              WhatsApp us
             </a>
           </Button>
         </div>
       </div>
 
       {/* Bottom coordinate strip */}
-      <p className="absolute bottom-5 left-1/2 -translate-x-1/2 font-label text-[10px] text-white/25 uppercase tracking-[0.3em] select-none whitespace-nowrap">
+      <p className="absolute bottom-5 left-1/2 -translate-x-1/2 font-label text-xs text-white/25 select-none whitespace-nowrap">
         ZanziRocks · Stone Town, Zanzibar, Tanzania
       </p>
     </div>

@@ -1,4 +1,4 @@
-import { Badge } from "@/components/ui/badge";
+import Breadcrumbs from "@/components/breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { RiArrowRightLine } from "@remixicon/react";
 import { Link } from "react-router-dom";
@@ -23,28 +23,16 @@ export default function SerengetiNgorongoroHeroSection() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-transparent" />
       </div>
 
-      {/* Breadcrumb */}
-      <div className="relative z-10 flex items-center gap-2 font-label text-[10px] uppercase tracking-widest text-white/35 px-8 md:px-16 pt-8">
-        <Link to="/" className="hover:text-white/60 transition-colors">Home</Link>
-        <span className="text-white/20">/</span>
-        <Link to="/packages" className="hover:text-white/60 transition-colors">Packages</Link>
-        <span className="text-white/20">/</span>
-        <span className="text-primary/70">Serengeti & Ngorongoro</span>
-      </div>
+      <Breadcrumbs trail={[{ label: "Home", to: "/" }, { label: "Packages", to: "/packages" }]} current="Serengeti & Ngorongoro" />
 
       <div className="relative z-10 mt-auto px-8 md:px-16 pb-16">
         <div className="max-w-5xl">
-          <Badge
-            variant="outline"
-            className="border-primary/40 text-primary font-label uppercase tracking-[0.3em] text-[10px] mb-4"
-          >
-            Top Rated · Northern Circuit · 3 Days
-          </Badge>
-          <h1 className="font-headline text-5xl md:text-7xl lg:text-[7rem] text-white leading-none tracking-tight text-shadow-hero mb-6">
-            Migration.{" "}
+          <p className="font-mono text-xs text-outline mb-4">Top rated · Northern Circuit · 3 days</p>
+          <h1 className="font-headline text-white text-shadow-hero mb-6 text-[2.5rem] md:text-6xl lg:text-7xl leading-[1.05] tracking-[-0.02em]">
+Migration.{" "}
             <span className="italic text-primary">Crater.</span>{" "}
-            Three Days.
-          </h1>
+            Three days.
+</h1>
 
           <div className="flex flex-wrap gap-2 mb-8">
             {CHIPS.map((chip, i) => (
@@ -53,13 +41,13 @@ export default function SerengetiNgorongoroHeroSection() {
                 className="flex items-center gap-2 bg-white/8 backdrop-blur-sm border border-white/12 rounded-full px-3 py-1.5"
               >
                 <span className="font-headline text-sm text-primary">{chip.value}</span>
-                <span className="font-label text-[9px] uppercase tracking-wider text-white/40">{chip.label}</span>
+                <span className="font-label text-xs text-white/40">{chip.label}</span>
               </div>
             ))}
           </div>
 
           <div className="flex flex-col sm:flex-row items-start gap-4">
-            <p className="text-white/55 text-sm font-light max-w-md leading-relaxed">
+            <p className="text-white/55 text-sm font-normal max-w-md leading-relaxed">
               Tanzania's two most iconic wildlife experiences back to back.
               Fly direct from Zanzibar and witness the wildebeest migration, then
               descend 600 metres into the world's most concentrated wildlife arena.
@@ -67,18 +55,18 @@ export default function SerengetiNgorongoroHeroSection() {
             <div className="flex flex-wrap gap-3 shrink-0 sm:ml-auto">
               <Button
                 asChild
-                className="bg-primary text-on-primary hover:bg-primary-container font-bold uppercase tracking-widest text-xs px-8 gap-2"
+                className="bg-primary text-on-primary hover:bg-primary-fixed font-medium text-sm px-5 gap-2 h-11 rounded-lg"
               >
                 <Link to="/contact">
-                  Book This Safari <RiArrowRightLine data-icon="inline-end" />
+                  Book this safari <RiArrowRightLine data-icon="inline-end" />
                 </Link>
               </Button>
               <Button
                 asChild
                 variant="outline"
-                className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white backdrop-blur-sm font-label uppercase tracking-widest text-xs px-8"
+                className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white backdrop-blur-sm font-label text-sm px-5 h-11 rounded-lg"
               >
-                <Link to="#itinerary">See Itinerary</Link>
+                <Link to="#itinerary">See itinerary</Link>
               </Button>
             </div>
           </div>

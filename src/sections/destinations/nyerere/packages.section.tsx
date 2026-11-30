@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { RiArrowRightLine, RiTimeLine, RiFlightTakeoffLine, RiCarLine } from "@remixicon/react";
@@ -22,9 +21,9 @@ type NyererePackage = {
 const PACKAGES: NyererePackage[] = [
   {
     slug: "nyerere-fly-in-safari-3-days",
-    badge: "Most Popular",
+    badge: "Most popular",
     title: "Nyerere Fly-In Safari",
-    subtitle: "3 Days / 2 Nights",
+    subtitle: "3 days / 2 nights",
     duration: "3 Days",
     price: "From $620",
     mode: "fly-in",
@@ -39,9 +38,9 @@ const PACKAGES: NyererePackage[] = [
   },
   {
     slug: "nyerere-selous-safari-from-dar-3-days",
-    badge: "Budget Value",
+    badge: "Budget value",
     title: "Nyerere from Dar es Salaam",
-    subtitle: "3 Days / 2 Nights",
+    subtitle: "3 days / 2 nights",
     duration: "3 Days",
     price: "From $620",
     mode: "road",
@@ -56,9 +55,9 @@ const PACKAGES: NyererePackage[] = [
   },
   {
     slug: "southern-safari-zanzibar-selous-3-days",
-    badge: "Southern Classic",
+    badge: "Southern classic",
     title: "Southern Safari — Zanzibar to Selous",
-    subtitle: "3 Days / 2 Nights",
+    subtitle: "3 days / 2 nights",
     duration: "3 Days",
     price: "From $1,200",
     mode: "combo",
@@ -81,8 +80,8 @@ const MODE_ICON: Record<DepartureMode, React.ComponentType<{ className?: string 
 
 const MODE_STYLE: Record<DepartureMode, string> = {
   "fly-in": "border-primary/30 text-primary/70",
-  "road":   "border-sky-500/30 text-sky-400/70",
-  "combo":  "border-emerald-500/30 text-emerald-400/70",
+  "road":   "border-on-surface/12 text-on-surface-variant",
+  "combo":  "border-on-surface/12 text-emerald-400/70",
 };
 
 // Horizontal card — different from Zanzibar's vertical cards
@@ -103,16 +102,11 @@ function PackageRow({ pkg, index }: { pkg: NyererePackage; index: number }) {
         <img
           alt={pkg.title}
           src={pkg.image}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className="w-full h-full object-cover transition-transform duration-300"
           loading="lazy"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-transparent to-surface-container/80 hidden sm:block" />
-        <Badge
-          variant="secondary"
-          className="absolute top-3 left-3 font-label uppercase tracking-widest text-[9px]"
-        >
-          {pkg.badge}
-        </Badge>
+        
       </div>
 
       {/* Content */}
@@ -122,13 +116,13 @@ function PackageRow({ pkg, index }: { pkg: NyererePackage; index: number }) {
           <div className="flex flex-wrap items-center gap-3">
             <div className={cn("flex items-center gap-1.5 border rounded-full px-3 py-1", MODE_STYLE[pkg.mode])}>
               <ModeIcon className="size-3" />
-              <span className="font-label text-[9px] uppercase tracking-widest font-bold">
+              <span className="font-label text-xs font-medium">
                 {pkg.modeLabel}
               </span>
             </div>
             <div className="flex items-center gap-1.5 text-on-surface-variant/50">
               <RiTimeLine className="size-3 text-primary/50" />
-              <span className="font-label text-[10px] uppercase tracking-widest">{pkg.duration}</span>
+              <span className="font-label text-xs">{pkg.duration}</span>
             </div>
           </div>
 
@@ -136,8 +130,8 @@ function PackageRow({ pkg, index }: { pkg: NyererePackage; index: number }) {
 
           <ul className="flex flex-col gap-2">
             {pkg.highlights.map((h, i) => (
-              <li key={i} className="flex items-start gap-2 text-[11px] text-on-surface-variant font-light leading-snug">
-                <span className="mt-[3px] size-1.5 rounded-full bg-primary/60 shrink-0" />
+              <li key={i} className="flex items-start gap-2 text-[13px] text-on-surface-variant font-normal leading-snug">
+                <span className="mt-1 size-1.5 rounded-full bg-primary/60 shrink-0" />
                 {h}
               </li>
             ))}
@@ -145,10 +139,10 @@ function PackageRow({ pkg, index }: { pkg: NyererePackage; index: number }) {
         </div>
 
         <div className="flex items-center justify-between border-t border-outline-variant/10 pt-4">
-          <span className="font-label text-primary font-bold text-base tracking-wider">{pkg.price}</span>
-          <span className="flex items-center gap-1.5 font-label text-[10px] uppercase tracking-widest text-on-surface-variant/40 group-hover:text-primary font-bold transition-colors duration-300">
-            View Package
-            <RiArrowRightLine className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+          <span className="font-label text-primary font-medium text-base">{pkg.price}</span>
+          <span className="flex items-center gap-1.5 font-label text-xs text-on-surface-variant/40 group-hover:text-primary font-medium transition-colors duration-300">
+            View package
+            <RiArrowRightLine className="size-3.5 transition-transform duration-300" />
           </span>
         </div>
       </div>
@@ -161,24 +155,19 @@ export default function NyererePackagesSection() {
     <section className="mb-32 md:mb-48">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-12">
         <div>
-          <Badge
-            variant="outline"
-            className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
-          >
-            Choose Your Route In
-          </Badge>
-          <h2 className="font-headline text-4xl md:text-5xl leading-tight">
-            Three Ways to Reach <br />
-            <span className="italic text-primary">the Wild.</span>
-          </h2>
+          <p className="font-mono text-xs text-outline mb-4">Choose your route in</p>
+          <h2 className="font-headline leading-tight text-4xl md:text-5xl tracking-[-0.02em]">
+Three ways to reach <br />
+            <span className="italic text-primary">the wild.</span>
+</h2>
         </div>
         <Button
           asChild
           variant="outline"
-          className="border-primary/40 text-primary hover:bg-primary/10 hover:text-primary tracking-widest text-xs font-bold uppercase shrink-0 gap-2"
+          className="border-primary/40 text-primary hover:bg-primary/10 hover:text-primary text-xs font-medium shrink-0 gap-2"
         >
           <Link to="/packages">
-            All Packages
+            All packages
             <RiArrowRightLine />
           </Link>
         </Button>

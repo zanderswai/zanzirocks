@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 type Season = "peak" | "shoulder" | "low";
@@ -31,9 +30,9 @@ const BAR_STYLES: Record<Season, string> = {
 };
 
 const LEGEND: { season: Season; label: string; desc: string }[] = [
-  { season: "peak",     label: "Peak Season",     desc: "Dry, sunny — ideal for beach & safari" },
-  { season: "shoulder", label: "Shoulder Season",  desc: "Short rains, fewer crowds, great value" },
-  { season: "low",      label: "Low Season",       desc: "Heavy rains, some lodge closures" },
+  { season: "peak",     label: "Peak season",     desc: "Dry, sunny — ideal for beach & safari" },
+  { season: "shoulder", label: "Shoulder season",  desc: "Short rains, fewer crowds, great value" },
+  { season: "low",      label: "Low season",       desc: "Heavy rains, some lodge closures" },
 ];
 
 export default function ZanzibarBestTimeSection() {
@@ -41,17 +40,12 @@ export default function ZanzibarBestTimeSection() {
     <section className="mb-32 md:mb-48">
       {/* Header */}
       <div className="text-center mb-14">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
-        >
-          Plan Your Visit
-        </Badge>
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight mb-4">
-          When to Come to{" "}
+        <p className="font-mono text-xs text-outline mb-4">Plan your visit</p>
+        <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl tracking-[-0.02em]">
+When to come to{" "}
           <span className="italic text-primary">Zanzibar</span>
-        </h2>
-        <p className="text-on-surface-variant text-sm font-light max-w-md mx-auto leading-relaxed">
+</h2>
+        <p className="text-on-surface-variant text-sm font-normal max-w-md mx-auto leading-relaxed">
           Two dry seasons, separated by rains. Both are worth it — the rains are
           what keep the island so vividly green.
         </p>
@@ -64,13 +58,13 @@ export default function ZanzibarBestTimeSection() {
             <div
               className={cn(
                 "w-full rounded-lg py-5 flex flex-col items-center justify-center gap-1.5",
-                "transition-transform duration-200 hover:scale-105 cursor-default",
+                "transition-transform duration-200 cursor-default",
                 BAR_STYLES[m.season],
               )}
             >
-              <span className="font-label text-[11px] font-bold leading-none">{m.short}</span>
+              <span className="font-label text-[13px] font-medium leading-none">{m.short}</span>
             </div>
-            <span className="font-label text-[9px] uppercase tracking-wide text-on-surface-variant/40 text-center leading-tight hidden md:block">
+            <span className="font-label text-xs tracking-wide text-on-surface-variant/40 text-center leading-tight hidden md:block">
               {m.note}
             </span>
           </div>
@@ -88,8 +82,8 @@ export default function ZanzibarBestTimeSection() {
               )}
             />
             <div className="flex items-center gap-2">
-              <span className="font-label text-[11px] font-bold text-white">{label}</span>
-              <span className="font-label text-[10px] text-on-surface-variant/60 hidden sm:inline">
+              <span className="font-label text-[13px] font-medium text-white">{label}</span>
+              <span className="font-label text-xs text-on-surface-variant/60 hidden sm:inline">
                 — {desc}
               </span>
             </div>
@@ -100,8 +94,8 @@ export default function ZanzibarBestTimeSection() {
       {/* Callout strip */}
       <div className="mt-12 rounded-xl border border-primary/15 bg-primary/5 px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
         <div className="size-1.5 rounded-full bg-primary shrink-0 mt-1 sm:mt-0" />
-        <p className="text-on-surface-variant text-sm font-light leading-relaxed">
-          <span className="text-primary font-bold">Pro tip:</span> February is
+        <p className="text-on-surface-variant text-sm font-normal leading-relaxed">
+          <span className="text-primary font-medium">Pro tip:</span> February is
           Zanzibar at its most theatrical — peak dry heat, calm seas, and whale
           shark season is in full swing just a 50-minute flight away on Mafia
           Island.

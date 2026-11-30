@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
@@ -29,25 +28,25 @@ const MONTHS: MonthEntry[] = [
 
 const PHASE_META: Record<Phase, { label: string; desc: string; barClass: string; textClass: string }> = {
   calving: {
-    label: "Calving Season",
+    label: "Calving season",
     desc: "500,000 wildebeest calves born in 3 weeks. Predator activity peaks. The Ndutu area is at its most dramatic — predators and prey in constant, breathless proximity.",
     barClass: "bg-primary/75",
     textClass: "text-primary",
   },
   northward: {
-    label: "Northward Trek",
+    label: "Northward trek",
     desc: "The herds follow the rains north through the Western Corridor. Grumeti River provides the first dramatic crossing opportunity — crocodiles and wildebeest in open conflict.",
     barClass: "bg-amber-500/50",
     textClass: "text-amber-400",
   },
   crossing: {
-    label: "Mara River Crossings",
+    label: "Mara River crossings",
     desc: "The defining image of the migration. Thousands of wildebeest mass on the bank, then launch themselves across the Mara River where crocodiles wait. The most requested wildlife spectacle on earth.",
     barClass: "bg-rose-500/60",
     textClass: "text-rose-400",
   },
   southward: {
-    label: "Return South",
+    label: "Return south",
     desc: "The herds swing back south through the eastern Serengeti, following the short rains. Game viewing remains exceptional — the animals are everywhere.",
     barClass: "bg-sky-500/40",
     textClass: "text-sky-400",
@@ -61,17 +60,12 @@ export default function SerengetiMigrationSection() {
   return (
     <section className="mb-32 md:mb-48">
       <div className="text-center mb-14">
-        <Badge
-          variant="outline"
-          className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
-        >
-          The Great Migration
-        </Badge>
-        <h2 className="font-headline text-4xl md:text-5xl leading-tight mb-4">
-          1.5 Million Animals.{" "}
-          <span className="italic text-primary">One Endless Circle.</span>
-        </h2>
-        <p className="text-on-surface-variant text-sm font-light max-w-lg mx-auto leading-relaxed">
+        <p className="font-mono text-xs text-outline mb-4">The Great Migration</p>
+        <h2 className="font-headline leading-tight mb-4 text-4xl md:text-5xl tracking-[-0.02em]">
+1.5 million animals.{" "}
+          <span className="italic text-primary">One endless circle.</span>
+</h2>
+        <p className="text-on-surface-variant text-sm font-normal max-w-lg mx-auto leading-relaxed">
           The wildebeest migration never stops — it simply changes location.
           Where you go depends on when you travel. Tap a phase to learn more.
         </p>
@@ -93,15 +87,15 @@ export default function SerengetiMigrationSection() {
             >
               <div
                 className={cn(
-                  "w-full rounded-lg py-5 flex items-center justify-center transition-all duration-200",
-                  "hover:scale-105",
+                  "w-full rounded-lg py-5 flex items-center justify-center transition-[color,background-color,border-color,opacity,transform] duration-200",
+                  "",
                   meta.barClass,
                   isActive ? "ring-2 ring-white/40 ring-offset-1 ring-offset-surface-dim" : "opacity-60 hover:opacity-90",
                 )}
               >
-                <span className="font-label text-[11px] font-bold text-white">{m.short}</span>
+                <span className="font-label text-[13px] font-medium text-white">{m.short}</span>
               </div>
-              <span className="font-label text-[9px] uppercase tracking-wide text-on-surface-variant/35 text-center leading-tight hidden md:block">
+              <span className="font-label text-xs tracking-wide text-on-surface-variant/35 text-center leading-tight hidden md:block">
                 {m.location.split(" ")[0]}
               </span>
             </button>
@@ -112,13 +106,13 @@ export default function SerengetiMigrationSection() {
       {/* Active phase detail */}
       <div
         className={cn(
-          "rounded-xl border p-8 md:p-10 transition-all duration-300",
+          "rounded-xl border p-8 md:p-10 transition-[color,background-color,border-color,opacity,transform] duration-300",
           "border-outline-variant/10 bg-surface-container",
         )}
       >
         <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-8 items-start">
           <div className="flex flex-col gap-2 md:w-56">
-            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant/50">
+            <p className="font-label text-xs text-on-surface-variant/50">
               Selected phase
             </p>
             <h3 className={cn("font-headline text-3xl", active.textClass)}>
@@ -128,7 +122,7 @@ export default function SerengetiMigrationSection() {
               {MONTHS.filter((m) => m.phase === activePhase).map((m, i) => (
                 <span
                   key={i}
-                  className="font-label text-[9px] border border-outline-variant/20 text-on-surface-variant/60 rounded-full px-2 py-0.5"
+                  className="font-label text-xs border border-outline-variant/20 text-on-surface-variant/60 rounded-full px-2 py-0.5"
                 >
                   {m.short}
                 </span>
@@ -139,17 +133,17 @@ export default function SerengetiMigrationSection() {
           <Separator orientation="vertical" className="hidden md:block bg-outline-variant/10 self-stretch" />
 
           <div className="flex flex-col gap-3">
-            <p className="text-on-surface-variant text-sm leading-relaxed font-light">{active.desc}</p>
+            <p className="text-on-surface-variant text-sm leading-relaxed font-normal">{active.desc}</p>
             {activePhase === "crossing" && (
               <div className="mt-2 p-4 rounded-lg bg-rose-500/5 border border-rose-500/15">
-                <p className="font-label text-[10px] uppercase tracking-widest text-rose-400/70 mb-1">Best months for crossings</p>
-                <p className="text-on-surface-variant text-xs font-light">July, August, and September. Book at least 3–6 months in advance — these dates sell out fastest.</p>
+                <p className="font-label text-xs text-rose-400/70 mb-1">Best months for crossings</p>
+                <p className="text-on-surface-variant text-xs font-normal">July, August, and September. Book at least 3–6 months in advance — these dates sell out fastest.</p>
               </div>
             )}
             {activePhase === "calving" && (
               <div className="mt-2 p-4 rounded-lg bg-primary/5 border border-primary/15">
-                <p className="font-label text-[10px] uppercase tracking-widest text-primary/70 mb-1">Best months for calving</p>
-                <p className="text-on-surface-variant text-xs font-light">January and February in the Ndutu area. Cheetah, lion, and wild dog sightings peak during this period.</p>
+                <p className="font-label text-xs text-primary/70 mb-1">Best months for calving</p>
+                <p className="text-on-surface-variant text-xs font-normal">January and February in the Ndutu area. Cheetah, lion, and wild dog sightings peak during this period.</p>
               </div>
             )}
           </div>

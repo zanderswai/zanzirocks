@@ -6,9 +6,8 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { RiStarFill, RiArrowLeftLine, RiArrowRightLine } from "@remixicon/react";
+import { RiArrowLeftLine, RiArrowRightLine } from "@remixicon/react";
 import { cn } from "@/lib/utils";
 
 const reviews = [
@@ -16,53 +15,41 @@ const reviews = [
     id: "sarah",
     name: "Sarah M.",
     country: "UK",
-    flag: "🇬🇧",
     package: "Serengeti & Ngorongoro Safari",
     quote:
       "I'd been to Africa three times before. This was the first time I forgot to check my phone for three whole days. Our guide read the land like a story — every track, every rustle meant something.",
     stars: 5,
     initials: "SM",
-    image:
-      "https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=2668&auto=format&fit=crop",
   },
   {
     id: "james",
     name: "James K.",
     country: "USA",
-    flag: "🇺🇸",
     package: "Nyerere Fly-In Safari",
     quote:
       "I woke up at 5am not because of an alarm — but because something enormous was moving just outside my tent. That sound. That morning. That's the ZanziRocks difference.",
     stars: 5,
     initials: "JK",
-    image:
-      "https://plus.unsplash.com/premium_photo-1697730083060-f024eecacd48?q=80&w=2670&auto=format&fit=crop",
   },
   {
     id: "anna",
     name: "Anna L.",
     country: "Germany",
-    flag: "🇩🇪",
     package: "Mafia Island Whale Shark Day Trip",
     quote:
       "The whale shark was the length of a school bus and I was in the water alongside it. I've dived across three oceans. Nothing has come close to that moment.",
     stars: 5,
     initials: "AL",
-    image:
-      "https://images.unsplash.com/photo-1517016006573-2eefaa2f5b63?q=80&w=1287&auto=format&fit=crop",
   },
   {
     id: "marcus",
     name: "Marcus T.",
     country: "Canada",
-    flag: "🇨🇦",
     package: "4-Day Northern Circuit Safari",
     quote:
       "Reaching the crater rim at sunrise, with a sea of mist below and lions in the distance — that image will never leave me. Incredible guides, every single day.",
     stars: 5,
     initials: "MT",
-    image:
-      "https://plus.unsplash.com/premium_photo-1664304370557-233bccc0ac85?q=80&w=2679&auto=format&fit=crop",
   },
 ] as const;
 
@@ -74,8 +61,8 @@ function Dot({ active, index, onClick }: { active: boolean; index: number; onCli
       onClick={onClick}
       aria-label={`Go to review ${index + 1}`}
       className={cn(
-        "rounded-full bg-white/20 hover:bg-white/40 transition-all duration-300",
-        active ? "w-6 h-1.5 bg-primary hover:bg-primary" : "size-1.5",
+        "h-1.5 rounded-full bg-on-surface/20 hover:bg-on-surface/40 transition-colors duration-200",
+        active ? "w-6 bg-on-surface hover:bg-on-surface" : "w-1.5",
       )}
     />
   );
@@ -87,67 +74,25 @@ type Review = (typeof reviews)[number];
 
 function ReviewCard({ review }: { review: Review }) {
   return (
-    <div className="group relative rounded-xl overflow-hidden h-[390px] md:h-[410px]">
-      {/* Full-bleed image */}
-      <img
-        alt={`${review.name}'s review`}
-        src={review.image}
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        loading="lazy"
-      />
-
-      {/* Gradient stack — heavier mid-veil than PackageCard, no amber wash */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/98 via-black/70 to-black/10" />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-transparent" />
-      {/* Hover: cool silver shimmer (distinct from packages' amber) */}
-      <div className="absolute inset-0 bg-gradient-to-t from-white/6 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-      {/* Top-left: stars + package */}
-      <div className="absolute top-4 left-4 flex flex-col gap-2">
-        <div className="flex gap-0.5" aria-label={`${review.stars} out of 5 stars`}>
-          {Array.from({ length: review.stars }).map((_, i) => (
-            <RiStarFill key={i} className="size-3 text-primary" aria-hidden="true" />
-          ))}
+    <figure className="h-full flex flex-col rounded-2xl bg-surface-container-low border border-on-surface/8 p-6 md:p-8">
+      <p className="font-mono text-xs text-outline">
+        <span className="text-on-surface-variant">{review.stars}.0/5</span> · {review.package}
+      </p>
+      <blockquote className="mt-5 font-headline text-xl md:text-[22px] text-on-surface leading-snug">
+        &ldquo;{review.quote}&rdquo;
+      </blockquote>
+      <figcaption className="mt-auto pt-6 flex items-center gap-3">
+        <Avatar className="size-8 shrink-0">
+          <AvatarFallback className="bg-surface-container-high text-on-surface-variant text-xs">
+            {review.initials}
+          </AvatarFallback>
+        </Avatar>
+        <div className="flex flex-col min-w-0">
+          <span className="text-sm text-on-surface truncate">{review.name}</span>
+          <span className="text-xs text-outline">{review.country}</span>
         </div>
-        <Badge
-          variant="outline"
-          className="w-fit border-white/20 text-white/60 font-label uppercase tracking-[0.12em] text-[9px] backdrop-blur-sm"
-        >
-          {review.package}
-        </Badge>
-      </div>
-
-      {/* Decorative quote mark — top-right watermark */}
-      <span
-        className="absolute top-3 right-5 font-headline text-[5.5rem] leading-none text-white/8 select-none pointer-events-none"
-        aria-hidden="true"
-      >
-        &ldquo;
-      </span>
-
-      {/* Bottom: quote + reviewer */}
-      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-5">
-        <blockquote className="font-headline text-xl text-white leading-snug italic">
-          &ldquo;{review.quote}&rdquo;
-        </blockquote>
-
-        <div className="flex items-center gap-3 pt-2.5 border-t border-white/10">
-          <Avatar className="size-7 shrink-0">
-            <AvatarFallback className="bg-primary-container/30 text-primary text-[10px] font-bold">
-              {review.initials}
-            </AvatarFallback>
-          </Avatar>
-          <div className="flex flex-col min-w-0">
-            <span className="font-label text-[11px] font-bold text-white truncate">
-              {review.name}
-            </span>
-            <span className="text-white/45 text-[10px] font-light">
-              {review.flag} {review.country}
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -167,19 +112,17 @@ export default function CollectiveEchoSection() {
   }, [api]);
 
   return (
-    <section className="mb-32 md:mb-48" aria-label="Guest reviews">
+    <section className="py-20 md:py-28" aria-label="Guest reviews">
       {/* Heading */}
-      <div className="text-center mb-16">
-        <Badge
-          variant="secondary"
-          className="gap-2 mb-6 font-label uppercase tracking-[0.35em] text-xs font-bold"
-        >
-          <RiStarFill className="text-primary size-3" aria-hidden="true" />
-          500+ Adventures · Zero Regrets
-        </Badge>
-        <h2 className="font-headline text-5xl mb-4">You Don't Have to Take Our Word for It</h2>
-        <p className="text-on-surface-variant text-sm max-w-md mx-auto font-light leading-relaxed">
-          Over 500 travellers have made the leap from beach to bush. Here's what they came back saying.
+      <div className="mb-10 md:mb-12 max-w-2xl">
+        <p className="font-mono text-xs text-outline mb-3">500+ trips run</p>
+        <h2 className="font-headline leading-tight tracking-[-0.02em] text-4xl md:text-5xl">
+          You don't have to take{" "}
+<span className="italic text-primary">our word for it</span>
+        </h2>
+        <p className="mt-4 text-base text-on-surface-variant">
+          Over 500 travellers have gone from beach to bush with us. Here is what a few of them
+          wrote afterwards.
         </p>
       </div>
 
@@ -195,7 +138,7 @@ export default function CollectiveEchoSection() {
           {reviews.map((review, i) => (
             <CarouselItem
               key={review.id}
-              className="pl-4 basis-full sm:basis-[85%] md:basis-1/2 lg:basis-1/3 group"
+              className="pl-4 basis-full sm:basis-[85%] md:basis-1/2 lg:basis-1/3"
               aria-label={`Review ${i + 1} of ${count} by ${review.name}`}
               aria-roledescription="slide"
             >
@@ -224,7 +167,7 @@ export default function CollectiveEchoSection() {
               variant="outline"
               size="icon-sm"
               onClick={() => api?.scrollPrev()}
-              className="rounded-full border-outline-variant/30 hover:border-primary hover:text-primary transition-colors"
+              className="rounded-lg border-on-surface/12 bg-transparent hover:bg-surface-container transition-colors"
               aria-label="Previous review"
             >
               <RiArrowLeftLine aria-hidden="true" />
@@ -233,7 +176,7 @@ export default function CollectiveEchoSection() {
               variant="outline"
               size="icon-sm"
               onClick={() => api?.scrollNext()}
-              className="rounded-full border-outline-variant/30 hover:border-primary hover:text-primary transition-colors"
+              className="rounded-lg border-on-surface/12 bg-transparent hover:bg-surface-container transition-colors"
               aria-label="Next review"
             >
               <RiArrowRightLine aria-hidden="true" />

@@ -19,6 +19,9 @@ import SerengetiPage from "@/sections/pages/destinations/serengeti.page";
 import TarangirePage from "@/sections/pages/destinations/tarangire.page";
 import ContactPage from "@/sections/pages/contact/page";
 import BlogPage from "@/sections/pages/blog.page";
+import SearchPage from "@/sections/pages/search.page";
+import TripPage from "@/sections/templates/trip-page";
+import PlacePage from "@/sections/templates/place-page";
 
 const router = createBrowserRouter([
   {
@@ -35,6 +38,10 @@ const router = createBrowserRouter([
       { path: "packages/nyerere-fly-in-safari-3-days", element: <NyerereFlySafariPage /> },
       { path: "packages/serengeti-ngorongoro-safari-3-days", element: <SerengetiNgorongoroPage /> },
       { path: "packages/grand-safari-zanzibar-6-days", element: <GrandSafariPage /> },
+      { path: "packages/nyerere-selous-safari-from-dar-3-days", element: <TripPage slug="nyerere-selous-safari-from-dar-3-days" /> },
+      { path: "packages/southern-safari-zanzibar-selous-3-days", element: <TripPage slug="southern-safari-zanzibar-selous-3-days" /> },
+      { path: "packages/tarangire-ngorongoro-lake-manyara-3-days", element: <TripPage slug="tarangire-ngorongoro-lake-manyara-3-days" /> },
+      { path: "destinations/lake-manyara", element: <PlacePage id="lake-manyara" /> },
       { path: "destinations/zanzibar", element: <ZanzibarPage /> },
       { path: "destinations/nyerere", element: <NyererePage /> },
       { path: "destinations/mafia", element: <MafiaPage /> },
@@ -43,6 +50,7 @@ const router = createBrowserRouter([
       { path: "destinations/tarangire", element: <TarangirePage /> },
       { path: "contact", element: <ContactPage /> },
       { path: "blog", element: <BlogPage /> },
+      { path: "search", element: <SearchPage /> },
     ],
   },
   {
