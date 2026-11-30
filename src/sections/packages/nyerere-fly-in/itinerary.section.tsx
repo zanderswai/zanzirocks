@@ -13,7 +13,7 @@ type Step = {
 const DAYS: Step[] = [
   {
     day: "Day 1",
-    title: "Fly-In & First River Safari",
+    title: "Fly-in & first river safari",
     location: "Zanzibar → Nyerere",
     items: [
       "Morning light aircraft departs Zanzibar (~07:30)",
@@ -26,7 +26,7 @@ const DAYS: Step[] = [
   },
   {
     day: "Day 2",
-    title: "Full Wilderness Day",
+    title: "Full wilderness day",
     location: "Nyerere National Park",
     highlight: true,
     items: [
@@ -40,7 +40,7 @@ const DAYS: Step[] = [
   },
   {
     day: "Day 3",
-    title: "Final Morning & Fly-Out",
+    title: "Final morning & fly-out",
     location: "Nyerere → Zanzibar",
     items: [
       "Sunrise game drive (last chance — make it count)",
@@ -58,13 +58,13 @@ export default function NyerereItinerarySection() {
       <div className="mb-14">
         <Badge
           variant="outline"
-          className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
+          className="border-primary/40 text-primary font-label text-xs mb-4"
         >
           3-Day Itinerary
         </Badge>
         <h2 className="font-headline text-4xl md:text-5xl leading-tight">
           Three Days.{" "}
-          <span className="italic text-primary">A Lifetime of Stories.</span>
+          <span className="text-primary">A lifetime of stories.</span>
         </h2>
       </div>
 
@@ -83,7 +83,7 @@ export default function NyerereItinerarySection() {
             <div className="flex flex-col gap-1">
               <span
                 className={cn(
-                  "font-label text-[9px] uppercase tracking-widest",
+                  "font-label text-xs",
                   day.highlight
                     ? "text-primary/70"
                     : "text-on-surface-variant/40",
@@ -94,7 +94,7 @@ export default function NyerereItinerarySection() {
               <p className="font-headline text-2xl text-on-surface leading-tight">
                 {day.title}
               </p>
-              <p className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/40 mt-1">
+              <p className="font-label text-xs text-on-surface-variant/40 mt-1">
                 {day.location}
               </p>
             </div>
@@ -104,11 +104,11 @@ export default function NyerereItinerarySection() {
               {day.items.map((item, i) => (
                 <li
                   key={i}
-                  className="flex items-start gap-3 text-sm text-on-surface-variant font-light"
+                  className="flex items-start gap-3 text-sm text-on-surface-variant font-normal"
                 >
                   <span
                     className={cn(
-                      "mt-[6px] size-1.5 rounded-full shrink-0",
+                      "mt-2 size-1.5 rounded-full shrink-0",
                       day.highlight ? "bg-primary" : "bg-outline-variant/60",
                     )}
                   />

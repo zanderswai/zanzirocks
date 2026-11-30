@@ -74,7 +74,7 @@ function Dot({ active, index, onClick }: { active: boolean; index: number; onCli
       onClick={onClick}
       aria-label={`Go to review ${index + 1}`}
       className={cn(
-        "rounded-full bg-white/20 hover:bg-white/40 transition-all duration-300",
+        "rounded-full bg-white/20 hover:bg-white/40 transition-[color,background-color,border-color,opacity,transform] duration-300",
         active ? "w-6 h-1.5 bg-primary hover:bg-primary" : "size-1.5",
       )}
     />
@@ -92,7 +92,7 @@ function ReviewCard({ review }: { review: Review }) {
       <img
         alt={`${review.name}'s review`}
         src={review.image}
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 ease-out"
         loading="lazy"
       />
 
@@ -100,7 +100,7 @@ function ReviewCard({ review }: { review: Review }) {
       <div className="absolute inset-0 bg-gradient-to-t from-black/98 via-black/70 to-black/10" />
       <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-transparent" />
       {/* Hover: cool silver shimmer (distinct from packages' amber) */}
-      <div className="absolute inset-0 bg-gradient-to-t from-white/6 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <div className="absolute inset-0 bg-gradient-to-t from-white/6 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
       {/* Top-left: stars + package */}
       <div className="absolute top-4 left-4 flex flex-col gap-2">
@@ -111,7 +111,7 @@ function ReviewCard({ review }: { review: Review }) {
         </div>
         <Badge
           variant="outline"
-          className="w-fit border-white/20 text-white/60 font-label uppercase tracking-[0.12em] text-[9px] backdrop-blur-sm"
+          className="w-fit border-white/20 text-white/60 font-label text-xs backdrop-blur-sm"
         >
           {review.package}
         </Badge>
@@ -119,7 +119,7 @@ function ReviewCard({ review }: { review: Review }) {
 
       {/* Decorative quote mark — top-right watermark */}
       <span
-        className="absolute top-3 right-5 font-headline text-[5.5rem] leading-none text-white/8 select-none pointer-events-none"
+        className="absolute top-3 right-5 font-headline text-7xl leading-none text-white/8 select-none pointer-events-none"
         aria-hidden="true"
       >
         &ldquo;
@@ -127,21 +127,21 @@ function ReviewCard({ review }: { review: Review }) {
 
       {/* Bottom: quote + reviewer */}
       <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-5">
-        <blockquote className="font-headline text-xl text-white leading-snug italic">
+        <blockquote className="font-headline text-xl text-white leading-snug">
           &ldquo;{review.quote}&rdquo;
         </blockquote>
 
         <div className="flex items-center gap-3 pt-2.5 border-t border-white/10">
           <Avatar className="size-7 shrink-0">
-            <AvatarFallback className="bg-primary-container/30 text-primary text-[10px] font-bold">
+            <AvatarFallback className="bg-primary-container/30 text-primary text-xs font-medium">
               {review.initials}
             </AvatarFallback>
           </Avatar>
           <div className="flex flex-col min-w-0">
-            <span className="font-label text-[11px] font-bold text-white truncate">
+            <span className="font-label text-[13px] font-medium text-white truncate">
               {review.name}
             </span>
-            <span className="text-white/45 text-[10px] font-light">
+            <span className="text-white/45 text-xs font-normal">
               {review.flag} {review.country}
             </span>
           </div>
@@ -172,13 +172,13 @@ export default function CollectiveEchoSection() {
       <div className="text-center mb-16">
         <Badge
           variant="secondary"
-          className="gap-2 mb-6 font-label uppercase tracking-[0.35em] text-xs font-bold"
+          className="gap-2 mb-6 font-label text-xs font-medium"
         >
           <RiStarFill className="text-primary size-3" aria-hidden="true" />
           500+ Adventures · Zero Regrets
         </Badge>
-        <h2 className="font-headline text-5xl mb-4">You Don't Have to Take Our Word for It</h2>
-        <p className="text-on-surface-variant text-sm max-w-md mx-auto font-light leading-relaxed">
+        <h2 className="font-headline text-5xl mb-4">You don't have to take our word for it</h2>
+        <p className="text-on-surface-variant text-sm max-w-md mx-auto font-normal leading-relaxed">
           Over 500 travellers have made the leap from beach to bush. Here's what they came back saying.
         </p>
       </div>

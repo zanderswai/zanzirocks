@@ -7,7 +7,7 @@ const socials = [
   { label: "Instagram", href: "#" },
   { label: "Facebook", href: "#" },
   { label: "TripAdvisor", href: "#" },
-  { label: "Privacy Policy", href: "#" },
+  { label: "Privacy policy", href: "#" },
 ] as const;
 
 export default function Footer() {
@@ -17,9 +17,9 @@ export default function Footer() {
       <div className="max-w-[1440px] mx-auto px-8 md:px-12 py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-b border-white/5">
         <div className="flex flex-col gap-1 min-w-0">
           <h3 className="font-headline text-2xl text-white leading-tight">
-            The Wild Won't Wait.
+            The wild won't wait.
           </h3>
-          <p className="text-on-surface-variant text-xs font-light max-w-sm leading-relaxed">
+          <p className="text-on-surface-variant text-xs font-normal max-w-sm leading-relaxed">
             Tanzania's greatest moments are tied to the calendar — tell us when you're here.
           </p>
         </div>
@@ -28,15 +28,15 @@ export default function Footer() {
           <Button
             asChild
             size="sm"
-            className="bg-primary text-on-primary hover:bg-primary-container font-bold uppercase tracking-widest text-[10px] px-6 shadow-lg shadow-primary/10"
+            className="bg-primary text-on-primary hover:bg-primary-container font-medium text-xs px-6 shadow-lg"
           >
-            <Link to="/contact">Plan My Safari</Link>
+            <Link to="/contact">Plan my safari</Link>
           </Button>
           <Button
             asChild
             size="sm"
             variant="outline"
-            className="border-white/15 bg-white/5 text-white hover:bg-white/10 hover:text-white font-bold uppercase tracking-widest text-[10px] px-5 gap-2 backdrop-blur-sm"
+            className="border-white/15 bg-white/5 text-white hover:bg-white/10 hover:text-white font-medium text-xs px-5 gap-2 backdrop-blur-sm"
           >
             <a href="https://wa.me/+255750908776" target="_blank" rel="noopener noreferrer">
               <RiWhatsappLine data-icon="inline-start" />
@@ -50,7 +50,7 @@ export default function Footer() {
       <div className="max-w-[1440px] mx-auto px-8 md:px-12 pt-10 pb-10">
         <div className="flex flex-col md:flex-row justify-between items-end gap-12 mb-12">
           <div>
-            <Link to="/" className="text-2xl font-bold text-primary mb-8 block font-headline">
+            <Link to="/" className="text-2xl font-medium text-primary mb-8 block font-headline">
               ZanziRocks
             </Link>
             <nav className="flex flex-wrap gap-1">
@@ -60,7 +60,7 @@ export default function Footer() {
                   variant="ghost"
                   size="sm"
                   asChild
-                  className="font-body uppercase tracking-[0.2em] text-[10px] text-primary/60 hover:text-primary hover:bg-transparent px-3 h-7 font-bold"
+                  className="font-body text-xs text-primary/60 hover:text-primary hover:bg-transparent px-3 h-7 font-medium"
                 >
                   <a href={href}>{label}</a>
                 </Button>
@@ -69,12 +69,12 @@ export default function Footer() {
           </div>
 
           <div className="text-right">
-            <p className="font-body uppercase tracking-[0.2em] text-[10px] text-primary/40 mb-4 font-bold">
+            <p className="font-body text-xs text-primary/40 mb-4 font-medium">
               © 2026 ZanziRocks. All rights reserved.
             </p>
             <div className="flex gap-4 justify-end items-center">
-              <span className="size-2 rounded-full bg-primary animate-pulse" />
-              <span className="font-label text-[10px] text-primary tracking-widest uppercase font-bold">
+              <span className="size-2 rounded-full bg-primary" />
+              <span className="font-label text-xs text-primary font-medium">
                 Curated in Tanzania
               </span>
             </div>
@@ -84,10 +84,10 @@ export default function Footer() {
         <Separator className="bg-outline-variant/10" />
 
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="font-body text-[10px] text-outline uppercase tracking-widest">
+          <p className="font-body text-xs text-outline">
             Wonderful Zanzibar Tours &amp; Safaris · Stone Town, Zanzibar, Tanzania
           </p>
-          <p className="font-body text-[10px] text-outline/50 uppercase tracking-widest shrink-0">
+          <p className="font-body text-xs text-outline/50 shrink-0">
             Digital architecture by{" "}
             <a
               href="https://underscor.io"

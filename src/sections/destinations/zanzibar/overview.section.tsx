@@ -3,8 +3,8 @@ import { Separator } from "@/components/ui/separator";
 
 const STATS = [
   { value: "UNESCO", label: "World Heritage Site" },
-  { value: "1,651km²", label: "Island Area" },
-  { value: "45 min", label: "Fly to Safari Parks" },
+  { value: "1,651km²", label: "Island area" },
+  { value: "45 min", label: "Fly to safari parks" },
   { value: "~350k", label: "Population" },
 ];
 
@@ -35,7 +35,7 @@ export default function ZanzibarOverviewSection() {
         <div className="lg:sticky lg:top-24">
           <Badge
             variant="outline"
-            className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-6"
+            className="border-primary/40 text-primary font-label text-xs mb-6"
           >
             The Island
           </Badge>
@@ -43,10 +43,10 @@ export default function ZanzibarOverviewSection() {
           <h2 className="font-headline text-4xl md:text-5xl leading-tight mb-8">
             More Than a Beach.{" "}
             <br className="hidden md:block" />
-            <span className="italic text-primary">A World Apart.</span>
+            <span className="text-primary">A world apart.</span>
           </h2>
 
-          <div className="flex flex-col gap-5 text-on-surface-variant text-sm leading-relaxed font-light">
+          <div className="flex flex-col gap-5 text-on-surface-variant text-sm leading-relaxed font-normal">
             <p>
               Zanzibar is where the Indian Ocean meets the soul of East Africa.
               Its labyrinthine Stone Town — a living, breathing UNESCO World
@@ -76,7 +76,7 @@ export default function ZanzibarOverviewSection() {
             {STATS.map(({ value, label }) => (
               <div key={label} className="flex flex-col gap-1">
                 <p className="font-headline text-2xl text-primary">{value}</p>
-                <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant/70 leading-tight">
+                <p className="font-label text-xs text-on-surface-variant/70 leading-tight">
                   {label}
                 </p>
               </div>
@@ -91,7 +91,7 @@ export default function ZanzibarOverviewSection() {
               <img
                 alt={alt}
                 src={src}
-                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                className="w-full h-full object-cover transition-transform duration-300"
                 loading="lazy"
               />
             </div>

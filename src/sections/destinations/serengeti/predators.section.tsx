@@ -20,7 +20,7 @@ const CATS: Cat[] = [
   {
     name: "Lion",
     latin: "Panthera leo",
-    tag: "Most Sightings",
+    tag: "Most sightings",
     tagClass: "bg-amber-500/20 text-amber-400 border-amber-500/30",
     stat: "3,000+",
     statLabel: "In the ecosystem",
@@ -46,7 +46,7 @@ const CATS: Cat[] = [
   {
     name: "Cheetah",
     latin: "Acinonyx jubatus",
-    tag: "Open Plains Icon",
+    tag: "Open plains icon",
     tagClass: "bg-sky-500/20 text-sky-400 border-sky-500/30",
     stat: "1,000+",
     statLabel: "In the Serengeti",
@@ -76,7 +76,7 @@ function CatCard({ cat, reversed }: { cat: Cat; reversed: boolean }) {
         />
         <div className={cn("absolute inset-0 bg-gradient-to-t", cat.accent, "to-transparent")} />
         <div className="absolute bottom-5 left-5">
-          <p className="font-label text-[9px] uppercase tracking-widest text-white/40 mb-1">{cat.latin}</p>
+          <p className="font-label text-xs text-white/40 mb-1">{cat.latin}</p>
           <p className="font-headline text-3xl text-white">{cat.name}</p>
         </div>
       </div>
@@ -85,24 +85,24 @@ function CatCard({ cat, reversed }: { cat: Cat; reversed: boolean }) {
       <div className="bg-surface-container p-8 md:p-10 flex flex-col gap-6 justify-between">
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-3">
-            <span className={cn("font-label text-[9px] uppercase tracking-widest border rounded-full px-2.5 py-1", cat.tagClass)}>
+            <span className={cn("font-label text-xs border rounded-full px-2.5 py-1", cat.tagClass)}>
               {cat.tag}
             </span>
           </div>
 
           <div className="flex items-baseline gap-3">
             <span className="font-headline text-4xl text-primary">{cat.stat}</span>
-            <span className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant/50">{cat.statLabel}</span>
+            <span className="font-label text-xs text-on-surface-variant/50">{cat.statLabel}</span>
           </div>
 
           <Separator className="bg-outline-variant/10" />
 
-          <p className="text-on-surface-variant text-sm leading-relaxed font-light">{cat.desc}</p>
+          <p className="text-on-surface-variant text-sm leading-relaxed font-normal">{cat.desc}</p>
         </div>
 
         <div className="rounded-lg bg-surface-container-high p-4">
-          <p className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/40 mb-1">Best viewing window</p>
-          <p className="text-on-surface-variant text-xs font-light leading-snug">{cat.bestFor}</p>
+          <p className="font-label text-xs text-on-surface-variant/40 mb-1">Best viewing window</p>
+          <p className="text-on-surface-variant text-xs font-normal leading-snug">{cat.bestFor}</p>
         </div>
       </div>
     </div>
@@ -115,15 +115,15 @@ export default function SerengetiPredatorsSection() {
       <div className="text-center mb-14">
         <Badge
           variant="outline"
-          className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
+          className="border-primary/40 text-primary font-label text-xs mb-4"
         >
-          Apex Predators
+          Apex predators
         </Badge>
         <h2 className="font-headline text-4xl md:text-5xl leading-tight mb-4">
           The Big Cats of{" "}
-          <span className="italic text-primary">the Serengeti.</span>
+          <span className="text-primary">the Serengeti.</span>
         </h2>
-        <p className="text-on-surface-variant text-sm font-light max-w-lg mx-auto leading-relaxed">
+        <p className="text-on-surface-variant text-sm font-normal max-w-lg mx-auto leading-relaxed">
           Nowhere on earth offers more consistent big cat sightings. Lions,
           leopards, and cheetahs share this ecosystem in extraordinary density —
           often visible in a single morning drive.

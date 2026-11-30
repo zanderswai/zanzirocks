@@ -31,7 +31,7 @@ const BIG_FIVE: Animal[] = [
     alt: "Elephant Ngorongoro Crater floor",
   },
   {
-    name: "Black Rhino",
+    name: "Black rhino",
     latin: "Diceros bicornis",
     desc: "One of Africa's rarest wildlife encounters. The crater is one of the last places on earth where black rhino sightings remain relatively consistent — still a privilege, never guaranteed.",
     rarity: "rare",
@@ -73,15 +73,15 @@ export default function NgorongoroBigFiveSection() {
       <div className="text-center mb-14">
         <Badge
           variant="outline"
-          className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
+          className="border-primary/40 text-primary font-label text-xs mb-4"
         >
-          The Permanent Residents
+          The permanent residents
         </Badge>
         <h2 className="font-headline text-4xl md:text-5xl leading-tight mb-4">
           The Big Five.{" "}
-          <span className="italic text-primary">All Year. Every Year.</span>
+          <span className="text-primary">All Year. Every Year.</span>
         </h2>
-        <p className="text-on-surface-variant text-sm font-light max-w-md mx-auto leading-relaxed">
+        <p className="text-on-surface-variant text-sm font-normal max-w-md mx-auto leading-relaxed">
           No migration windows. No "wrong season." The crater's walls keep the
           wildlife in — and the crowds out.
         </p>
@@ -99,14 +99,14 @@ export default function NgorongoroBigFiveSection() {
               <img
                 alt={animal.alt}
                 src={animal.image}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                className="w-full h-full object-cover transition-transform duration-300"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
               <Badge
                 variant="outline"
                 className={cn(
-                  "absolute top-3 left-3 font-label uppercase tracking-widest text-[9px]",
+                  "absolute top-3 left-3 font-label text-xs",
                   RARITY_STYLE[animal.rarity],
                   "bg-black/30 backdrop-blur-sm",
                 )}
@@ -118,9 +118,9 @@ export default function NgorongoroBigFiveSection() {
             {/* Text */}
             <div className="bg-surface-container flex flex-col gap-2 p-5 flex-1">
               <h3 className="font-headline text-xl text-white leading-tight">{animal.name}</h3>
-              <p className="font-label text-[10px] text-primary/60 italic">{animal.latin}</p>
+              <p className="font-label text-xs text-primary/60">{animal.latin}</p>
               <Separator className="bg-outline-variant/10 my-1" />
-              <p className="text-on-surface-variant text-xs leading-relaxed font-light">{animal.desc}</p>
+              <p className="text-on-surface-variant text-xs leading-relaxed font-normal">{animal.desc}</p>
             </div>
           </div>
         ))}
@@ -128,13 +128,13 @@ export default function NgorongoroBigFiveSection() {
 
       {/* Bonus species strip */}
       <div className="mt-8 p-5 rounded-xl border border-outline-variant/10 bg-surface-container flex flex-wrap items-center gap-3">
-        <span className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant/50">
+        <span className="font-label text-xs text-on-surface-variant/50">
           Also in the crater:
         </span>
         {["Flamingo", "Hippo", "Wildebeest", "Zebra", "Jackal", "Cheetah", "Hyena", "Warthog"].map((s) => (
           <span
             key={s}
-            className="font-label text-[10px] text-on-surface-variant/70 border border-outline-variant/20 rounded-full px-3 py-1"
+            className="font-label text-xs text-on-surface-variant/70 border border-outline-variant/20 rounded-full px-3 py-1"
           >
             {s}
           </span>

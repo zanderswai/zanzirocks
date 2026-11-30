@@ -44,15 +44,15 @@ export default function GrandSafariWorldsSection() {
       <div className="text-center mb-14">
         <Badge
           variant="outline"
-          className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
+          className="border-primary/40 text-primary font-label text-xs mb-4"
         >
           Two Worlds. One Journey.
         </Badge>
         <h2 className="font-headline text-4xl md:text-5xl leading-tight mb-4">
           Wild Africa.{" "}
-          <span className="italic text-primary">Then the Ocean.</span>
+          <span className="text-primary">Then the Ocean.</span>
         </h2>
-        <p className="text-on-surface-variant text-sm font-light max-w-lg mx-auto leading-relaxed">
+        <p className="text-on-surface-variant text-sm font-normal max-w-lg mx-auto leading-relaxed">
           No other package in our collection delivers this contrast — raw
           wilderness followed by the ancient coast of Zanzibar. The Grand Safari
           is Tanzania, complete.
@@ -65,7 +65,7 @@ export default function GrandSafariWorldsSection() {
             <img
               src={world.image}
               alt={world.imageAlt}
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 ease-out"
               loading="lazy"
             />
             <div className={`absolute inset-0 bg-gradient-to-t ${world.accentClass} to-transparent opacity-70`} />
@@ -74,15 +74,15 @@ export default function GrandSafariWorldsSection() {
             <div className="absolute inset-x-0 bottom-0 p-7 md:p-8 flex flex-col gap-4">
               <div>
                 <div className="flex items-center gap-3 mb-2">
-                  <span className={`font-label text-[8px] uppercase tracking-widest ${world.accentText}`}>{world.label}</span>
-                  <span className="font-label text-[8px] uppercase tracking-widest text-white/30">{world.days}</span>
+                  <span className={`font-label text-xs ${world.accentText}`}>{world.label}</span>
+                  <span className="font-label text-xs text-white/30">{world.days}</span>
                 </div>
                 <h3 className="font-headline text-2xl md:text-3xl text-white leading-tight">{world.headline}</h3>
               </div>
 
-              <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-500 ease-out">
+              <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-[color,background-color,border-color,opacity,transform] duration-300 ease-out">
                 <div className="overflow-hidden">
-                  <p className="text-white/60 text-xs font-light leading-relaxed pt-2 pb-3 max-w-sm">{world.desc}</p>
+                  <p className="text-white/60 text-xs font-normal leading-relaxed pt-2 pb-3 max-w-sm">{world.desc}</p>
                 </div>
               </div>
 
@@ -90,7 +90,7 @@ export default function GrandSafariWorldsSection() {
                 {world.facts.map((fact, i) => (
                   <span
                     key={i}
-                    className="font-label text-[8px] uppercase tracking-widest border border-white/15 text-white/45 rounded-full px-2.5 py-1"
+                    className="font-label text-xs border border-white/15 text-white/45 rounded-full px-2.5 py-1"
                   >
                     {fact}
                   </span>

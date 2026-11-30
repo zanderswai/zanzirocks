@@ -57,13 +57,13 @@ export default function AboutTeamSection() {
       <div className="mb-14">
         <Badge
           variant="outline"
-          className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
+          className="border-primary/40 text-primary font-label text-xs mb-4"
         >
           The Team
         </Badge>
         <h2 className="font-headline text-4xl md:text-5xl leading-tight">
           Built by people{" "}
-          <span className="italic text-primary">who never left.</span>
+          <span className="text-primary">who never left.</span>
         </h2>
       </div>
 
@@ -77,7 +77,7 @@ export default function AboutTeamSection() {
                 <img
                   src={member.image}
                   alt={member.imageAlt}
-                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="w-full h-full object-cover object-top transition-transform duration-300 ease-out"
                   loading="lazy"
                 />
                 <div className={`absolute inset-0 bg-gradient-to-t ${member.accentClass} to-transparent opacity-50`} />
@@ -85,14 +85,14 @@ export default function AboutTeamSection() {
 
                 {/* Name overlay on image */}
                 <div className="absolute inset-x-0 bottom-0 p-7">
-                  <p className="font-label text-[9px] uppercase tracking-widest text-white/40 mb-1">{member.role}</p>
+                  <p className="font-label text-xs text-white/40 mb-1">{member.role}</p>
                   <h3 className="font-headline text-4xl text-white leading-none">{member.name}</h3>
                 </div>
               </div>
 
               {/* Content panel */}
               <div className="bg-surface-container flex flex-col gap-5 p-7">
-                <p className="text-on-surface-variant text-sm font-light leading-relaxed">{member.bio}</p>
+                <p className="text-on-surface-variant text-sm font-normal leading-relaxed">{member.bio}</p>
 
                 <Separator className="bg-outline-variant/10" />
 
@@ -103,7 +103,7 @@ export default function AboutTeamSection() {
                   className="flex items-center gap-2.5 group/link self-start"
                 >
                   <SocialIcon className="size-5 text-on-surface-variant/40 group-hover/link:text-primary transition-colors duration-200" />
-                  <span className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/40 group-hover/link:text-primary transition-colors duration-200">
+                  <span className="font-label text-xs text-on-surface-variant/40 group-hover/link:text-primary transition-colors duration-200">
                     {member.social.label}
                   </span>
                   <RiArrowRightUpLine className="size-3 text-on-surface-variant/20 group-hover/link:text-primary transition-colors duration-200" />

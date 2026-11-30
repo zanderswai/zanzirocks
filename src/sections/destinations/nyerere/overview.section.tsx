@@ -3,10 +3,10 @@ import { Separator } from "@/components/ui/separator";
 
 // Numbers lead the section — inverse of Zanzibar's editorial-first layout
 const FIGURES = [
-  { value: "30,893",  unit: "km²",   label: "Park Area",                sub: "Larger than Belgium" },
-  { value: "2019",    unit: "",       label: "Year Established",          sub: "From northern Selous GR" },
+  { value: "30,893",  unit: "km²",   label: "Park area",                sub: "Larger than Belgium" },
+  { value: "2019",    unit: "",       label: "Year established",          sub: "From northern Selous GR" },
   { value: "~45",     unit: "min",   label: "Flight from Zanzibar",      sub: "Via Mtemere Airstrip" },
-  { value: "1,300+",  unit: "",      label: "Bird Species in Tanzania",   sub: "500+ within Nyerere" },
+  { value: "1,300+",  unit: "",      label: "Bird species in Tanzania",   sub: "500+ within Nyerere" },
 ];
 
 export default function NyerereOverviewSection() {
@@ -24,13 +24,13 @@ export default function NyerereOverviewSection() {
                 {value}
               </span>
               {unit && (
-                <span className="font-label text-sm text-primary/60 font-bold">{unit}</span>
+                <span className="font-label text-sm text-primary/60 font-medium">{unit}</span>
               )}
             </div>
-            <p className="font-label text-[11px] font-bold text-white uppercase tracking-wide leading-tight">
+            <p className="font-label text-[13px] font-medium text-white tracking-wide leading-tight">
               {label}
             </p>
-            <p className="font-label text-[10px] text-on-surface-variant/50">{sub}</p>
+            <p className="font-label text-xs text-on-surface-variant/50">{sub}</p>
           </div>
         ))}
       </div>
@@ -40,15 +40,15 @@ export default function NyerereOverviewSection() {
         <div className="pr-0 lg:pr-16 pb-10 lg:pb-0">
           <Badge
             variant="outline"
-            className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-5"
+            className="border-primary/40 text-primary font-label text-xs mb-5"
           >
             About the Park
           </Badge>
           <h2 className="font-headline text-3xl md:text-4xl leading-tight mb-6">
             Remote. Pristine. <br />
-            <span className="italic text-primary">Undisturbed.</span>
+            <span className="text-primary">Undisturbed.</span>
           </h2>
-          <div className="flex flex-col gap-4 text-on-surface-variant text-sm leading-relaxed font-light">
+          <div className="flex flex-col gap-4 text-on-surface-variant text-sm leading-relaxed font-normal">
             <p>
               Nyerere National Park was carved from the northern portion of the
               Selous Game Reserve in 2019 and named after Tanzania's founding
@@ -72,15 +72,15 @@ export default function NyerereOverviewSection() {
         <div className="pl-0 lg:pl-16 pt-10 lg:pt-0">
           <Badge
             variant="outline"
-            className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-5"
+            className="border-primary/40 text-primary font-label text-xs mb-5"
           >
             The Rufiji River
           </Badge>
           <h2 className="font-headline text-3xl md:text-4xl leading-tight mb-6">
             Tanzania's Greatest <br />
-            <span className="italic text-primary">Wild River.</span>
+            <span className="text-primary">Wild river.</span>
           </h2>
-          <div className="flex flex-col gap-4 text-on-surface-variant text-sm leading-relaxed font-light">
+          <div className="flex flex-col gap-4 text-on-surface-variant text-sm leading-relaxed font-normal">
             <p>
               The Rufiji is the largest river in Tanzania, flowing through the
               northern heart of the park before emptying into the Indian Ocean.

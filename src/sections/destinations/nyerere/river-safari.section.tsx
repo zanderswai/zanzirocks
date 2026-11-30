@@ -13,25 +13,25 @@ import { Link } from "react-router-dom";
 const ACTIVITIES = [
   {
     icon: RiSailboatLine,
-    title: "Rufiji River Boat Safari",
+    title: "Rufiji River boat safari",
     desc: "Two hours drifting through channels and lagoons — hippos surface metres away, crocodiles bask on sandy banks, and the sky erupts with bee-eaters and kingfishers.",
     duration: "2 hrs",
   },
   {
     icon: RiWalkLine,
-    title: "Guided Bush Walk",
+    title: "Guided bush walk",
     desc: "Your armed ranger reads the land the way most people read a map — every track, every scent, every sound has a story. The bush walk turns the savannah into a conversation.",
     duration: "2–3 hrs",
   },
   {
     icon: RiCameraLine,
-    title: "Full-Day Game Drive",
+    title: "Full-day game drive",
     desc: "Private Land Cruiser, pop-up roof, window seat guaranteed. The park's photographic zone designation means every game drive runs through pristine, unmarked wilderness.",
     duration: "Full day",
   },
   {
     icon: RiTeamLine,
-    title: "Maasai Village Visit",
+    title: "Maasai village visit",
     desc: "A cultural immersion into one of East Africa's most iconic communities — traditional homesteads, warrior ceremonies, and the chance to understand a world-view shaped by generations of living alongside wild animals.",
     duration: "~1.5 hrs",
   },
@@ -58,7 +58,7 @@ export default function NyerereRiverSafariSection() {
               <span className="font-headline text-3xl text-primary leading-none">
                 Rufiji
               </span>
-              <span className="font-label text-[10px] uppercase tracking-widest text-white/50">
+              <span className="font-label text-xs text-white/50">
                 Tanzania's longest river
               </span>
             </div>
@@ -70,13 +70,13 @@ export default function NyerereRiverSafariSection() {
           <div>
             <Badge
               variant="outline"
-              className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
+              className="border-primary/40 text-primary font-label text-xs mb-4"
             >
-              Signature Experiences
+              Signature experiences
             </Badge>
             <h2 className="font-headline text-4xl md:text-5xl leading-tight">
               The River. The Bush. <br />
-              <span className="italic text-primary">The Wild.</span>
+              <span className="text-primary">The Wild.</span>
             </h2>
           </div>
 
@@ -90,14 +90,14 @@ export default function NyerereRiverSafariSection() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <h3 className="font-label text-[13px] font-bold text-white uppercase tracking-wide">
+                    <h3 className="font-label text-[13px] font-medium text-white tracking-wide">
                       {title}
                     </h3>
-                    <span className="font-label text-[10px] text-primary/60 shrink-0">
+                    <span className="font-label text-xs text-primary/60 shrink-0">
                       {duration}
                     </span>
                   </div>
-                  <p className="text-on-surface-variant text-sm font-light leading-relaxed">
+                  <p className="text-on-surface-variant text-sm font-normal leading-relaxed">
                     {desc}
                   </p>
                 </div>
@@ -109,10 +109,10 @@ export default function NyerereRiverSafariSection() {
 
           <Button
             asChild
-            className="w-fit bg-primary text-on-primary hover:bg-primary-container font-bold uppercase tracking-widest text-xs px-8 gap-2"
+            className="w-fit bg-primary text-on-primary hover:bg-primary-container font-medium text-xs px-8 gap-2"
           >
             <Link to="/packages/nyerere-fly-in-safari-3-days">
-              See the Full Itinerary
+              See the full itinerary
               <RiArrowRightLine data-icon="inline-end" />
             </Link>
           </Button>

@@ -26,7 +26,7 @@ const PACKAGES: Package[] = [
   {
     id: "premium",
     slug: "packages/grand-safari-zanzibar-6-days",
-    badge: "Premium Experience",
+    badge: "Premium experience",
     title: "Grand Safari & Zanzibar Town",
     subtitle: "The complete Tanzania story — migration, crater, coast, and culture.",
     duration: "6 Days / 5 Nights",
@@ -41,7 +41,7 @@ const PACKAGES: Package[] = [
   {
     id: "3-day",
     slug: "packages/serengeti-ngorongoro-safari-3-days",
-    badge: "Top Rated",
+    badge: "Top rated",
     title: "Serengeti & Ngorongoro",
     subtitle: "The Great Migration meets the world's largest caldera.",
     duration: "3 Days / 2 Nights",
@@ -56,7 +56,7 @@ const PACKAGES: Package[] = [
   {
     id: "nyerere",
     slug: "packages/nyerere-fly-in-safari-3-days",
-    badge: "Most Popular",
+    badge: "Most popular",
     title: "Nyerere Fly-In Safari",
     subtitle: "Africa's most remote wilderness — accessed by light aircraft.",
     duration: "3 Days / 2 Nights",
@@ -71,7 +71,7 @@ const PACKAGES: Package[] = [
   {
     id: "4-day",
     slug: "packages/northern-circuit-4-days-tarangire-serengeti-ngorongoro",
-    badge: "Adventure Pick",
+    badge: "Adventure pick",
     title: "4-Day Northern Circuit",
     subtitle: "Three iconic parks. One private Land Cruiser. No compromises.",
     duration: "4 Days / 3 Nights",
@@ -86,7 +86,7 @@ const PACKAGES: Package[] = [
   {
     id: "day-trips",
     slug: "packages/mafia-island-whale-shark-adventure-day-trip",
-    badge: "Bucket List",
+    badge: "Bucket list",
     title: "Mafia Island Whale Sharks",
     subtitle: "The only protected marine park on earth where you can swim with whale sharks.",
     duration: "1 Day (from Zanzibar)",
@@ -124,7 +124,7 @@ function PackageCard({ pkg, featured = false }: { pkg: Package; featured?: boole
       <img
         src={pkg.image}
         alt={pkg.imageAlt}
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 ease-out"
         loading="lazy"
       />
       <div className={cn("absolute inset-0 bg-gradient-to-t", pkg.accentClass, "to-transparent opacity-60")} />
@@ -132,10 +132,10 @@ function PackageCard({ pkg, featured = false }: { pkg: Package; featured?: boole
 
       {/* Top */}
       <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-        <Badge variant="secondary" className="font-label uppercase tracking-widest text-[8px] bg-black/40 backdrop-blur-sm border-white/10 text-white/70">
+        <Badge variant="secondary" className="font-label text-xs bg-black/40 backdrop-blur-sm border-white/10 text-white/70">
           {pkg.badge}
         </Badge>
-        <span className="font-label text-[9px] font-bold text-primary bg-black/40 backdrop-blur-sm border border-primary/30 rounded-full px-2.5 py-0.5">
+        <span className="font-label text-xs font-medium text-primary bg-black/40 backdrop-blur-sm border border-primary/30 rounded-full px-2.5 py-0.5">
           {pkg.price}
         </span>
       </div>
@@ -145,11 +145,11 @@ function PackageCard({ pkg, featured = false }: { pkg: Package; featured?: boole
         <div className="flex items-center gap-3 flex-wrap">
           <div className="flex items-center gap-1.5">
             <RiTimeLine className="size-3 text-primary" />
-            <span className="font-label text-[8px] uppercase tracking-widest text-white/40">{pkg.duration}</span>
+            <span className="font-label text-xs text-white/40">{pkg.duration}</span>
           </div>
           <div className="flex items-center gap-1.5">
             <RiMapPinLine className="size-3 text-primary" />
-            <span className="font-label text-[8px] uppercase tracking-widest text-white/40">
+            <span className="font-label text-xs text-white/40">
               {pkg.destinations.join(" · ")}
             </span>
           </div>
@@ -159,15 +159,15 @@ function PackageCard({ pkg, featured = false }: { pkg: Package; featured?: boole
           {pkg.title}
         </h2>
 
-        <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-500 ease-out">
+        <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-[color,background-color,border-color,opacity,transform] duration-300 ease-out">
           <div className="overflow-hidden">
-            <p className="text-white/55 text-xs font-light leading-relaxed pt-1.5 pb-3 max-w-sm">
+            <p className="text-white/55 text-xs font-normal leading-relaxed pt-1.5 pb-3 max-w-sm">
               {pkg.subtitle}
             </p>
             <ul className="flex flex-col gap-1.5 mb-3">
               {pkg.highlights.map((h, i) => (
-                <li key={i} className="flex items-start gap-2 text-[11px] text-white/55 font-light">
-                  <span className="mt-[3px] size-1.5 rounded-full bg-primary shrink-0" />
+                <li key={i} className="flex items-start gap-2 text-[13px] text-white/55 font-normal">
+                  <span className="mt-1 size-1.5 rounded-full bg-primary shrink-0" />
                   {h}
                 </li>
               ))}
@@ -177,8 +177,8 @@ function PackageCard({ pkg, featured = false }: { pkg: Package; featured?: boole
         </div>
 
         <div className="flex items-center justify-between border-t border-white/10 pt-3 mt-0.5">
-          <span className="font-label text-[8px] uppercase tracking-widest text-white/30">View package</span>
-          <span className="flex items-center gap-1 font-label text-[8px] uppercase tracking-widest text-white/30 group-hover:text-primary transition-colors font-bold">
+          <span className="font-label text-xs text-white/30">View package</span>
+          <span className="flex items-center gap-1 font-label text-xs text-white/30 group-hover:text-primary transition-colors font-medium">
             Book <RiArrowRightLine className="size-3" />
           </span>
         </div>
@@ -197,14 +197,14 @@ function CustomSafariCard() {
         {/* Content */}
         <div className="bg-surface-container p-8 lg:p-10 flex flex-col justify-between">
           <div>
-            <p className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/40 mb-3">
-              Custom Package
+            <p className="font-label text-xs text-on-surface-variant/40 mb-3">
+              Custom package
             </p>
             <h3 className="font-headline text-3xl md:text-4xl leading-tight mb-3">
               Nothing fits?{" "}
-              <span className="italic text-primary">We'll build it.</span>
+              <span className="text-primary">We'll build it.</span>
             </h3>
-            <p className="text-on-surface-variant text-sm font-light leading-relaxed max-w-md">
+            <p className="text-on-surface-variant text-sm font-normal leading-relaxed max-w-md">
               Every itinerary we've ever sold started with a conversation. Tell
               us your dates, your budget, and what you want to feel — and we'll
               design the rest.
@@ -213,7 +213,7 @@ function CustomSafariCard() {
           <div className="flex flex-wrap gap-3 mt-4">
             <Button
               asChild
-              className="bg-primary text-on-primary hover:bg-primary-container font-bold uppercase tracking-widest text-xs px-7 gap-2"
+              className="bg-primary text-on-primary hover:bg-primary-container font-medium text-xs px-7 gap-2"
             >
               <Link to="/contact">
                 Start Planning <RiArrowRightLine className="size-3" />
@@ -221,8 +221,8 @@ function CustomSafariCard() {
             </Button>
             <div className="flex items-center gap-2">
               <RiGroupLine className="size-4 text-on-surface-variant/40" />
-              <span className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/40">
-                Solo · Couples · Groups · Families
+              <span className="font-label text-xs text-on-surface-variant/40">
+                Solo · couples · groups · families
               </span>
             </div>
           </div>
@@ -280,7 +280,7 @@ export default function PackagesGridSection() {
         ].map((item, i) => (
           <div key={i} className="bg-surface-container px-6 py-5">
             <p className="font-headline text-xl text-primary mb-0.5">{item.value}</p>
-            <p className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/50">{item.label}</p>
+            <p className="font-label text-xs text-on-surface-variant/50">{item.label}</p>
           </div>
         ))}
       </div>

@@ -69,13 +69,13 @@ export default function PostcardsSection() {
     <section className="mb-32 md:mb-48">
       <div className="flex justify-between items-end mb-24">
         <div>
-          <h2 className="text-5xl font-headline mb-4">Sightseeing Postcards</h2>
-          <p className="text-on-surface-variant italic font-light">
+          <h2 className="text-5xl font-headline mb-4">Sightseeing postcards</h2>
+          <p className="text-on-surface-variant font-normal">
             Hover to bring the memories to life.
           </p>
         </div>
-        <span className="font-label text-outline tracking-widest text-[10px] uppercase hidden md:block font-bold">
-          Vintage Archives // Vol 01
+        <span className="font-label text-outline text-xs hidden md:block font-medium">
+          Vintage archives // vol 01
         </span>
       </div>
 
@@ -86,7 +86,7 @@ export default function PostcardsSection() {
             className={`relative group cursor-pointer ${offset ? "pt-8 md:pt-12" : ""}`}
           >
             <div
-              className="bg-white p-3 pb-8 shadow-2xl transition-all duration-500 group-hover:rotate-0"
+              className="bg-white p-3 pb-8 shadow-lg transition-[color,background-color,border-color,opacity,transform] duration-300 group-hover:rotate-0"
               style={{ rotate }}
             >
               <div className="overflow-hidden aspect-[3/4] mb-4">
@@ -99,7 +99,7 @@ export default function PostcardsSection() {
               <p className="font-handwritten text-surface-dim text-xl leading-none text-center px-2">
                 {quote}
               </p>
-              <div className="mt-4 border-t border-black/10 pt-2 font-headline text-surface-dim text-right pr-2 text-[10px] uppercase tracking-tighter">
+              <div className="mt-4 border-t border-black/10 pt-2 font-headline text-surface-dim text-right pr-2 text-xs">
                 {location}
               </div>
             </div>

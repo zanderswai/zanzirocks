@@ -38,7 +38,7 @@ const DAYS: Day[] = [
   },
   {
     day: "Day 3",
-    title: "Full Day — Serengeti",
+    title: "Full day — Serengeti",
     location: "Serengeti National Park",
     highlight: true,
     items: [
@@ -52,7 +52,7 @@ const DAYS: Day[] = [
   },
   {
     day: "Day 4",
-    title: "Ngorongoro Crater Descent",
+    title: "Ngorongoro Crater descent",
     location: "Ngorongoro → Arusha",
     items: [
       "Transfer from Serengeti to Ngorongoro Crater rim",
@@ -71,13 +71,13 @@ export default function NorthernCircuitItinerarySection() {
       <div className="mb-14">
         <Badge
           variant="outline"
-          className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
+          className="border-primary/40 text-primary font-label text-xs mb-4"
         >
           4-Day Itinerary
         </Badge>
         <h2 className="font-headline text-4xl md:text-5xl leading-tight">
           Day by Day.{" "}
-          <span className="italic text-primary">Park by Park.</span>
+          <span className="text-primary">Park by Park.</span>
         </h2>
       </div>
 
@@ -94,20 +94,20 @@ export default function NorthernCircuitItinerarySection() {
           >
             <div className="flex flex-col gap-1">
               <span className={cn(
-                "font-label text-[9px] uppercase tracking-widest",
+                "font-label text-xs",
                 day.highlight ? "text-primary/70" : "text-on-surface-variant/40",
               )}>
                 {day.day}
               </span>
               <p className="font-headline text-2xl text-on-surface leading-tight">{day.title}</p>
-              <p className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/40 mt-1">{day.location}</p>
+              <p className="font-label text-xs text-on-surface-variant/40 mt-1">{day.location}</p>
             </div>
 
             <ul className="flex flex-col gap-2.5">
               {day.items.map((item, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-on-surface-variant font-light">
+                <li key={i} className="flex items-start gap-3 text-sm text-on-surface-variant font-normal">
                   <span className={cn(
-                    "mt-[6px] size-1.5 rounded-full shrink-0",
+                    "mt-2 size-1.5 rounded-full shrink-0",
                     day.highlight ? "bg-primary" : "bg-outline-variant/60",
                   )} />
                   {item}

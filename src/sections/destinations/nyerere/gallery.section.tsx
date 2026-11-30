@@ -134,8 +134,8 @@ const FILTERS: { value: Category; label: string }[] = [
   { value: "all",       label: "All" },
   { value: "savanna",   label: "Savanna" },
   { value: "river",     label: "River" },
-  { value: "big-cats",  label: "Big Cats" },
-  { value: "camp",      label: "Bush Camp" },
+  { value: "big-cats",  label: "Big cats" },
+  { value: "camp",      label: "Bush camp" },
 ];
 
 const PROOF_STATS = [
@@ -176,7 +176,7 @@ function GalleryCard({ item }: { item: GalleryItem }) {
       <img
         alt={item.alt}
         src={item.image}
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 ease-out"
         loading="lazy"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
@@ -184,7 +184,7 @@ function GalleryCard({ item }: { item: GalleryItem }) {
 
       {/* Category chip */}
       <div className="absolute top-3 left-3">
-        <span className="font-label text-[9px] uppercase tracking-widest text-white/60 bg-black/30 backdrop-blur-sm px-2 py-1 rounded-full border border-white/10">
+        <span className="font-label text-xs text-white/60 bg-black/30 backdrop-blur-sm px-2 py-1 rounded-full border border-white/10">
           {item.category.replace("-", " ")}
         </span>
       </div>
@@ -196,20 +196,20 @@ function GalleryCard({ item }: { item: GalleryItem }) {
       )}
 
       {item.review && (
-        <div className="absolute inset-x-0 bottom-0 p-4 translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-400 ease-out">
-          <p className="font-headline text-white text-base leading-snug italic mb-3">
+        <div className="absolute inset-x-0 bottom-0 p-4 translate-y-3 opacity-0 group-hover:opacity-100 transition-[color,background-color,border-color,opacity,transform] duration-400 ease-out">
+          <p className="font-headline text-white text-base leading-snug mb-3">
             &ldquo;{item.review.quote}&rdquo;
           </p>
           <Separator className="bg-white/10 mb-3" />
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
               <Avatar className="size-7 border border-white/20 shrink-0">
-                <AvatarFallback className="bg-primary-container/20 text-primary text-[10px] font-bold">
+                <AvatarFallback className="bg-primary-container/20 text-primary text-xs font-medium">
                   {item.review.initials}
                 </AvatarFallback>
               </Avatar>
               <div className="min-w-0">
-                <p className="font-label text-[11px] font-bold text-white truncate">
+                <p className="font-label text-[13px] font-medium text-white truncate">
                   {item.review.name}{" "}
                   <span className="text-xs">{item.review.flag}</span>
                 </p>
@@ -218,7 +218,7 @@ function GalleryCard({ item }: { item: GalleryItem }) {
             </div>
             <Badge
               variant="outline"
-              className="border-primary/30 text-primary/70 font-label text-[9px] uppercase tracking-widest shrink-0"
+              className="border-primary/30 text-primary/70 font-label text-xs shrink-0"
             >
               Verified
             </Badge>
@@ -247,17 +247,17 @@ export default function NyerereGallerySection() {
         <div>
           <Badge
             variant="outline"
-            className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
+            className="border-primary/40 text-primary font-label text-xs mb-4"
           >
             In the Field
           </Badge>
           <h2 className="font-headline text-4xl md:text-5xl leading-tight">
             No Staging. No Filters. <br />
-            <span className="italic text-primary">Just Nyerere.</span>
+            <span className="text-primary">Just Nyerere.</span>
           </h2>
         </div>
 
-        <p className="text-on-surface-variant text-sm font-light max-w-xs leading-relaxed sm:text-right">
+        <p className="text-on-surface-variant text-sm font-normal max-w-xs leading-relaxed sm:text-right">
           Shot by real guests on real ZanziRocks safaris.
           Every moment happened exactly as you see it.
         </p>
@@ -278,7 +278,7 @@ export default function NyerereGallerySection() {
             key={value}
             value={value}
             className={cn(
-              "font-label uppercase tracking-widest text-[10px] font-bold",
+              "font-label text-xs font-medium",
               "border-outline-variant/20 text-on-surface-variant",
               "data-[state=on]:border-primary data-[state=on]:text-primary data-[state=on]:bg-primary/10",
             )}
@@ -301,7 +301,7 @@ export default function NyerereGallerySection() {
         </div>
       ) : (
         <div className="flex items-center justify-center h-40 rounded-xl border border-outline-variant/10 bg-surface-container">
-          <p className="font-label text-[11px] uppercase tracking-widest text-on-surface-variant/50">
+          <p className="font-label text-[13px] text-on-surface-variant/50">
             No photos in this category yet.
           </p>
         </div>
@@ -315,7 +315,7 @@ export default function NyerereGallerySection() {
             className="bg-surface-container px-8 py-7 flex flex-col gap-1.5 items-center text-center"
           >
             <span className="font-headline text-3xl text-primary">{value}</span>
-            <span className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant/60">
+            <span className="font-label text-xs text-on-surface-variant/60">
               {label}
             </span>
           </div>

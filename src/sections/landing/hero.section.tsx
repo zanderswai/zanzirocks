@@ -15,17 +15,17 @@ export default function HeroSection() {
       </div>
 
       <div className="relative z-10 text-center px-4 max-w-4xl">
-        <span className="font-label text-primary uppercase tracking-[0.4em] mb-6 block text-[0.75rem]">
-          A Legacy of Adventure
+        <span className="font-label text-primary mb-6 block text-xs">
+          A legacy of adventure
         </span>
-        <h1 className="text-6xl md:text-9xl font-headline font-bold text-white mb-12 tracking-tight leading-none text-shadow-hero">
+        <h1 className="text-6xl md:text-7xl font-headline font-medium text-white mb-12 tracking-tight leading-none text-shadow-hero">
           Unearth the <br />
-          <span className="italic text-stroke-primary font-normal">
+          <span className="text-stroke-primary font-normal">
             Extraordinary
           </span>
         </h1>
 
-        <div className="max-w-2xl mx-auto bg-surface-container/60 backdrop-blur-xl p-2 rounded-xl flex flex-col md:flex-row items-center gap-2 border border-outline-variant/30 shadow-2xl">
+        <div className="max-w-2xl mx-auto bg-surface-container/60 backdrop-blur-xl p-2 rounded-xl flex flex-col md:flex-row items-center gap-2 border border-outline-variant/30 shadow-lg">
           <div className="flex-1 w-full px-4 flex items-center gap-3 md:border-r border-outline-variant/30">
             <RiSearchLine className="text-primary shrink-0" />
             <Input
@@ -33,7 +33,7 @@ export default function HeroSection() {
               placeholder="Explore destinations..."
             />
           </div>
-          <Button className="w-full md:w-auto bg-primary text-on-primary hover:bg-primary-container tracking-widest text-xs font-bold uppercase px-10">
+          <Button className="w-full md:w-auto bg-primary text-on-primary hover:bg-primary-container text-xs font-medium px-10">
             Discover
           </Button>
         </div>

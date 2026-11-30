@@ -9,7 +9,7 @@ const MODES = [
     desc: "A 6-seater light aircraft departs Zanzibar each morning. An hour and a half later, the airstrip appears in the middle of 30,000 km² of wilderness. Your guide is waiting on the grass.",
   },
   {
-    label: "River Safaris",
+    label: "River safaris",
     image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=900&auto=format&fit=crop",
     imageAlt: "Boat safari on the Rufiji River",
     desc: "The Rufiji River is the spine of Nyerere. Hippo pods surface metres from the boat. Crocodiles watch from sandbanks. Birds fill the canopy. This is safari from the water — a perspective no game drive can match.",
@@ -28,15 +28,15 @@ export default function NyerereExperienceSection() {
       <div className="text-center mb-14">
         <Badge
           variant="outline"
-          className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
+          className="border-primary/40 text-primary font-label text-xs mb-4"
         >
-          Three Safari Modes
+          Three safari modes
         </Badge>
         <h2 className="font-headline text-4xl md:text-5xl leading-tight mb-4">
           By Air. By Boat.{" "}
-          <span className="italic text-primary">On Foot.</span>
+          <span className="text-primary">On Foot.</span>
         </h2>
-        <p className="text-on-surface-variant text-sm font-light max-w-lg mx-auto leading-relaxed">
+        <p className="text-on-surface-variant text-sm font-normal max-w-lg mx-auto leading-relaxed">
           Nyerere is the only national park in Tanzania where you can experience
           safari from three completely different perspectives in a single trip.
         </p>
@@ -51,15 +51,15 @@ export default function NyerereExperienceSection() {
             <img
               src={mode.image}
               alt={mode.imageAlt}
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-300"
               loading="lazy"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 flex flex-col gap-3">
-              <span className="font-label text-[8px] uppercase tracking-widest text-primary/70">0{i + 1}</span>
+              <span className="font-label text-xs text-primary/70">0{i + 1}</span>
               <h3 className="font-headline text-2xl text-white">{mode.label}</h3>
-              <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-500">
-                <p className="overflow-hidden text-white/60 text-xs font-light leading-relaxed">{mode.desc}</p>
+              <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-[color,background-color,border-color,opacity,transform] duration-300">
+                <p className="overflow-hidden text-white/60 text-xs font-normal leading-relaxed">{mode.desc}</p>
               </div>
             </div>
           </div>
@@ -67,8 +67,8 @@ export default function NyerereExperienceSection() {
       </div>
 
       <div className="mt-10 rounded-xl bg-emerald-500/5 border border-emerald-500/15 p-6">
-        <p className="font-label text-[9px] uppercase tracking-widest text-emerald-400/70 mb-2">Wild Dogs</p>
-        <p className="text-on-surface-variant text-sm font-light leading-relaxed max-w-3xl">
+        <p className="font-label text-xs text-emerald-400/70 mb-2">Wild dogs</p>
+        <p className="text-on-surface-variant text-sm font-normal leading-relaxed max-w-3xl">
           Nyerere holds the largest population of African wild dogs in the world. Your guide knows the packs by name.
           A sighting is never guaranteed — but the odds here are better than anywhere else on the continent.
         </p>

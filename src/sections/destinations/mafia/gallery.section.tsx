@@ -91,11 +91,11 @@ function Stars({ count }: { count: number }) {
 function GalleryCard({ item }: { item: GalleryItem }) {
   return (
     <div className={cn("group relative w-full overflow-hidden rounded-xl", ASPECT_CLASS[item.aspect])}>
-      <img alt={item.alt} src={item.image} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy" />
+      <img alt={item.alt} src={item.image} className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 ease-out" loading="lazy" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/92 via-black/30 to-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
       <div className="absolute top-3 left-3">
-        <span className="font-label text-[9px] uppercase tracking-widest text-white/60 bg-black/30 backdrop-blur-sm px-2 py-1 rounded-full border border-white/10">
+        <span className="font-label text-xs text-white/60 bg-black/30 backdrop-blur-sm px-2 py-1 rounded-full border border-white/10">
           {item.category}
         </span>
       </div>
@@ -105,20 +105,20 @@ function GalleryCard({ item }: { item: GalleryItem }) {
         </div>
       )}
       {item.review && (
-        <div className="absolute inset-x-0 bottom-0 p-4 translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-400 ease-out">
-          <p className="font-headline text-white text-base leading-snug italic mb-3">&ldquo;{item.review.quote}&rdquo;</p>
+        <div className="absolute inset-x-0 bottom-0 p-4 translate-y-3 opacity-0 group-hover:opacity-100 transition-[color,background-color,border-color,opacity,transform] duration-400 ease-out">
+          <p className="font-headline text-white text-base leading-snug mb-3">&ldquo;{item.review.quote}&rdquo;</p>
           <Separator className="bg-white/10 mb-3" />
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
               <Avatar className="size-7 border border-white/20 shrink-0">
-                <AvatarFallback className="bg-primary-container/20 text-primary text-[10px] font-bold">{item.review.initials}</AvatarFallback>
+                <AvatarFallback className="bg-primary-container/20 text-primary text-xs font-medium">{item.review.initials}</AvatarFallback>
               </Avatar>
               <div className="min-w-0">
-                <p className="font-label text-[11px] font-bold text-white truncate">{item.review.name} <span className="text-xs">{item.review.flag}</span></p>
+                <p className="font-label text-[13px] font-medium text-white truncate">{item.review.name} <span className="text-xs">{item.review.flag}</span></p>
                 <Stars count={item.review.rating} />
               </div>
             </div>
-            <Badge variant="outline" className="border-primary/30 text-primary/70 font-label text-[9px] uppercase tracking-widest shrink-0">Verified</Badge>
+            <Badge variant="outline" className="border-primary/30 text-primary/70 font-label text-xs shrink-0">Verified</Badge>
           </div>
         </div>
       )}
@@ -136,21 +136,21 @@ export default function MafiaGallerySection() {
     <section className="mb-32 md:mb-48">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-10">
         <div>
-          <Badge variant="outline" className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4">
-            In the Water & On the Shore
+          <Badge variant="outline" className="border-primary/40 text-primary font-label text-xs mb-4">
+            In the water & on the shore
           </Badge>
           <h2 className="font-headline text-4xl md:text-5xl leading-tight">
-            Seen Through <span className="italic text-primary">Their Masks.</span>
+            Seen Through <span className="text-primary">Their masks.</span>
           </h2>
         </div>
-        <p className="text-on-surface-variant text-sm font-light max-w-xs leading-relaxed sm:text-right">
+        <p className="text-on-surface-variant text-sm font-normal max-w-xs leading-relaxed sm:text-right">
           Real guests. Real encounters. Shot on the day of their trip.
         </p>
       </div>
 
       <ToggleGroup type="single" value={active} onValueChange={(v) => v && setActive(v as Category)} variant="outline" size="sm" className="flex-wrap justify-start gap-2 mb-8" spacing={2}>
         {FILTERS.map(({ value, label }) => (
-          <ToggleGroupItem key={value} value={value} className={cn("font-label uppercase tracking-widest text-[10px] font-bold border-outline-variant/20 text-on-surface-variant data-[state=on]:border-primary data-[state=on]:text-primary data-[state=on]:bg-primary/10")}>
+          <ToggleGroupItem key={value} value={value} className={cn("font-label text-xs font-medium border-outline-variant/20 text-on-surface-variant data-[state=on]:border-primary data-[state=on]:text-primary data-[state=on]:bg-primary/10")}>
             {label}
           </ToggleGroupItem>
         ))}
@@ -166,7 +166,7 @@ export default function MafiaGallerySection() {
         </div>
       ) : (
         <div className="flex items-center justify-center h-40 rounded-xl border border-outline-variant/10 bg-surface-container">
-          <p className="font-label text-[11px] uppercase tracking-widest text-on-surface-variant/50">No photos in this category yet.</p>
+          <p className="font-label text-[13px] text-on-surface-variant/50">No photos in this category yet.</p>
         </div>
       )}
 
@@ -174,7 +174,7 @@ export default function MafiaGallerySection() {
         {PROOF.map(({ value, label }) => (
           <div key={label} className="bg-surface-container px-8 py-7 flex flex-col gap-1.5 items-center text-center">
             <span className="font-headline text-3xl text-primary">{value}</span>
-            <span className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant/60">{label}</span>
+            <span className="font-label text-xs text-on-surface-variant/60">{label}</span>
           </div>
         ))}
       </div>

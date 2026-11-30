@@ -57,7 +57,7 @@ export default function AboutSocialSection() {
             <img
               src={src}
               alt="ZanziRocks Tanzania — on Instagram"
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              className="w-full h-full object-cover transition-transform duration-300"
               loading="lazy"
             />
             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">
@@ -72,16 +72,16 @@ export default function AboutSocialSection() {
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 p-8 md:p-10 items-center">
           {/* Text */}
           <div>
-            <p className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/40 mb-3">
+            <p className="font-label text-xs text-on-surface-variant/40 mb-3">
               Follow the journey
             </p>
             <h3 className="font-headline text-3xl md:text-4xl leading-tight mb-3">
               Tanzania looks better{" "}
-              <span className="italic text-primary">
+              <span className="text-primary">
                 when you're following along.
               </span>
             </h3>
-            <p className="text-on-surface-variant text-sm font-light max-w-md leading-relaxed">
+            <p className="text-on-surface-variant text-sm font-normal max-w-md leading-relaxed">
               Behind-the-scenes from the parks, honest travel advice, and the
               occasional wildebeest doing something extraordinary.
             </p>
@@ -105,14 +105,14 @@ export default function AboutSocialSection() {
                 <Wrapper
                   key={i}
                   {...(wrapperProps as any)}
-                  className="group/s flex items-center gap-3 rounded-xl border border-outline-variant/10 bg-surface-container-high hover:border-primary/30 hover:bg-primary/4 px-4 py-3 transition-all duration-200"
+                  className="group/s flex items-center gap-3 rounded-xl border border-outline-variant/10 bg-surface-container-high hover:border-primary/30 hover:bg-primary/4 px-4 py-3 transition-[color,background-color,border-color,opacity,transform] duration-200"
                 >
                   <Icon className="size-5 text-on-surface-variant/50 group-hover/s:text-primary transition-colors shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <p className="font-label text-[10px] uppercase tracking-widest text-on-surface font-bold truncate">
+                    <p className="font-label text-xs text-on-surface font-medium truncate">
                       {social.label}
                     </p>
-                    <p className="font-label text-[9px] text-on-surface-variant/40 truncate">
+                    <p className="font-label text-xs text-on-surface-variant/40 truncate">
                       {social.handle}
                     </p>
                   </div>
@@ -125,12 +125,12 @@ export default function AboutSocialSection() {
 
         {/* Bottom CTA strip */}
         <div className="border-t border-outline-variant/10 px-8 md:px-10 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <p className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/40">
+          <p className="font-label text-xs text-on-surface-variant/40">
             Ready to go? Let's plan your Tanzania trip.
           </p>
           <Button
             asChild
-            className="bg-primary text-on-primary hover:bg-primary-container font-bold uppercase tracking-widest text-xs px-7 gap-2"
+            className="bg-primary text-on-primary hover:bg-primary-container font-medium text-xs px-7 gap-2"
           >
             <Link to="/contact">
               Start Planning <RiArrowRightLine className="size-3" />

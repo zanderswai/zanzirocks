@@ -16,17 +16,17 @@ export default function DestinationsHeroSection() {
       <div className="max-w-4xl">
         <Badge
           variant="outline"
-          className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-6"
+          className="border-primary/40 text-primary font-label text-xs mb-6"
         >
-          All Destinations · Tanzania
+          All destinations · Tanzania
         </Badge>
 
-        <h1 className="font-headline text-6xl md:text-7xl lg:text-[6rem] leading-none tracking-tight mb-6">
+        <h1 className="font-headline text-6xl md:text-7xl lg:text-7xl leading-none tracking-tight mb-6">
           Tanzania,{" "}
-          <span className="italic text-primary">in full.</span>
+          <span className="text-primary">in full.</span>
         </h1>
 
-        <p className="text-on-surface-variant text-base font-light max-w-xl leading-relaxed mb-10">
+        <p className="text-on-surface-variant text-base font-normal max-w-xl leading-relaxed mb-10">
           Six places that will change how you see the natural world. Each
           extraordinary on its own — together, the most complete safari
           experience in Africa.
@@ -38,7 +38,7 @@ export default function DestinationsHeroSection() {
             <Link
               key={i}
               to={pill.href}
-              className="font-label text-[9px] uppercase tracking-widest border border-outline-variant/20 text-on-surface-variant/60 hover:border-primary/50 hover:text-primary rounded-full px-3 py-1.5 transition-colors duration-200"
+              className="font-label text-xs border border-outline-variant/20 text-on-surface-variant/60 hover:border-primary/50 hover:text-primary rounded-full px-3 py-1.5 transition-colors duration-200"
             >
               {pill.label}
             </Link>

@@ -128,20 +128,20 @@ export default function TrustSection() {
           <div className="px-8 pt-8 pb-6 border-b border-outline-variant/10">
             <Badge
               variant="secondary"
-              className="gap-2 mb-5 font-label uppercase tracking-[0.35em] text-[10px] font-bold"
+              className="gap-2 mb-5 font-label text-xs font-medium"
             >
               <RiStarFill className="text-[#00b67a] size-3" aria-hidden="true" />
-              Trustpilot Excellent
+              Trustpilot excellent
             </Badge>
 
             <h2 className="font-headline text-3xl md:text-4xl text-white leading-tight mb-3">
-              What Our Guests Say
+              What our guests say
             </h2>
 
             {/* Rating summary */}
             <div className="flex items-center gap-3">
               <Stars count={5} size="size-3.5" />
-              <span className="font-label text-[11px] text-on-surface-variant font-bold uppercase tracking-widest">
+              <span className="font-label text-[13px] text-on-surface-variant font-medium">
                 4.9 · 500+ Adventures
               </span>
             </div>
@@ -171,7 +171,7 @@ export default function TrustSection() {
                   {/* Name + stars */}
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="text-[11px] font-bold text-on-surface font-label truncate">
+                      <span className="text-[13px] font-medium text-on-surface font-label truncate">
                         {review.name}
                       </span>
                       <span className="text-sm leading-none" aria-hidden="true">{review.flag}</span>
@@ -183,7 +183,7 @@ export default function TrustSection() {
                   <Badge
                     variant="outline"
                     className={cn(
-                      "w-fit font-label uppercase tracking-[0.12em] text-[9px] transition-colors",
+                      "w-fit font-label text-xs transition-colors",
                       isActive
                         ? "border-primary/30 text-primary/80"
                         : "border-outline-variant/20 text-on-surface-variant/60",
@@ -193,7 +193,7 @@ export default function TrustSection() {
                   </Badge>
 
                   {/* Preview text */}
-                  <p className="text-[11px] text-on-surface-variant font-light leading-relaxed truncate">
+                  <p className="text-[13px] text-on-surface-variant font-normal leading-relaxed truncate">
                     &ldquo;{review.preview}&rdquo;
                   </p>
                 </button>
@@ -207,7 +207,7 @@ export default function TrustSection() {
               href="https://www.trustpilot.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-label text-[10px] uppercase tracking-widest text-[#00b67a] hover:text-[#00b67a]/80 font-bold transition-colors"
+              className="inline-flex items-center gap-1.5 font-label text-xs text-[#00b67a] hover:text-[#00b67a]/80 font-medium transition-colors"
             >
               View all on Trustpilot
               <RiExternalLinkLine className="size-3" aria-hidden="true" />
@@ -223,7 +223,7 @@ export default function TrustSection() {
             alt=""
             src={active.image}
             aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500"
+            className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
           />
 
           {/* Gradient stack */}
@@ -234,7 +234,7 @@ export default function TrustSection() {
           <div className="relative h-full flex flex-col justify-end p-8 md:p-10 gap-5">
             {/* Decorative quote mark */}
             <span
-              className="font-headline text-[6rem] leading-none text-primary/20 select-none absolute top-6 left-8"
+              className="font-headline text-7xl leading-none text-primary/20 select-none absolute top-6 left-8"
               aria-hidden="true"
             >
               &ldquo;
@@ -243,7 +243,7 @@ export default function TrustSection() {
             {/* Quote */}
             <blockquote
               key={active.id}
-              className="font-headline text-2xl md:text-3xl text-white leading-snug italic max-w-lg animate-in fade-in duration-500"
+              className="font-headline text-2xl md:text-3xl text-white leading-snug max-w-lg animate-in fade-in duration-300"
             >
               {active.quote}
             </blockquote>
@@ -254,15 +254,15 @@ export default function TrustSection() {
             <div className="flex items-center justify-between gap-4 flex-wrap">
               <div className="flex items-center gap-3">
                 <Avatar className="size-9 border border-white/20">
-                  <AvatarFallback className="bg-primary-container/30 text-primary text-[11px] font-bold">
+                  <AvatarFallback className="bg-primary-container/30 text-primary text-[13px] font-medium">
                     {active.initials}
                   </AvatarFallback>
                 </Avatar>
                 <div className="flex flex-col gap-0.5">
-                  <span className="font-label text-[12px] font-bold text-white">
+                  <span className="font-label text-xs font-medium text-white">
                     {active.name}
                   </span>
-                  <span className="font-label text-[10px] text-white/50 uppercase tracking-widest">
+                  <span className="font-label text-xs text-white/50">
                     {active.flag} {active.country} · {active.date}
                   </span>
                 </div>
@@ -270,7 +270,7 @@ export default function TrustSection() {
 
               <Badge
                 variant="outline"
-                className="border-primary/30 text-primary/70 font-label uppercase tracking-[0.12em] text-[9px] shrink-0"
+                className="border-primary/30 text-primary/70 font-label text-xs shrink-0"
               >
                 {active.package}
               </Badge>

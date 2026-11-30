@@ -12,45 +12,45 @@ type Step = {
 const STEPS: Step[] = [
   {
     time: "~05:30",
-    title: "Hotel Pick-Up",
+    title: "Hotel pick-up",
     desc: "Our driver collects you from your Zanzibar hotel — coffee in hand recommended.",
   },
   {
     time: "~06:30",
-    title: "Morning Flight to Mafia",
+    title: "Morning flight to Mafia",
     desc: "50-minute scenic flight across the southern Tanzanian coast. Window seat views of the coastline from above.",
     highlight: false,
   },
   {
     time: "~07:30",
-    title: "Arrival & Briefing",
+    title: "Arrival & briefing",
     desc: "Met by the whale shark team on the airstrip. Transfer to base for a full safety and behavioural briefing before heading out.",
   },
   {
     time: "~08:30",
-    title: "Boat Out & Whale Shark Search",
+    title: "Boat out & whale shark search",
     desc: "Local spotter boats fan out across the protected area. When a shark is located, the crew positions the boat and you enter the water one at a time.",
     highlight: true,
   },
   {
     time: "~10:30",
-    title: "Snorkelling with Whale Sharks",
+    title: "Snorkelling with whale sharks",
     desc: "In the water alongside the world's largest fish. No cages, no constraints — just open ocean and a creature the size of a bus gliding beneath you.",
     highlight: true,
   },
   {
     time: "~13:00",
-    title: "Shore BBQ Lunch",
+    title: "Shore BBQ lunch",
     desc: "Fresh seafood BBQ on the beach at base. Snacks, soft drinks, and time to absorb what you just experienced.",
   },
   {
     time: "~14:30",
-    title: "Kilindoni City Tour",
+    title: "Kilindoni city tour",
     desc: "Optional guided tour of Kilindoni — Mafia's only town. Local market, fishing harbour, and a slice of coastal Tanzanian life far off the tourist circuit.",
   },
   {
     time: "~16:30",
-    title: "Return Flight to Zanzibar",
+    title: "Return flight to Zanzibar",
     desc: "Transfer to the airstrip and fly back to Zanzibar. Hotel transfer on arrival. Dinner reservation recommended — you'll be hungry and happy.",
   },
 ];
@@ -61,15 +61,15 @@ export default function MafiaItinerarySection() {
       <div className="text-center mb-14">
         <Badge
           variant="outline"
-          className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
+          className="border-primary/40 text-primary font-label text-xs mb-4"
         >
-          The Day Trip
+          The day trip
         </Badge>
         <h2 className="font-headline text-4xl md:text-5xl leading-tight mb-4">
           One Day.{" "}
-          <span className="italic text-primary">A Lifetime's Memory.</span>
+          <span className="text-primary">A lifetime's memory.</span>
         </h2>
-        <p className="text-on-surface-variant text-sm font-light max-w-md mx-auto leading-relaxed">
+        <p className="text-on-surface-variant text-sm font-normal max-w-md mx-auto leading-relaxed">
           Every detail handled. You just show up. Here's what your day looks
           like.
         </p>
@@ -85,7 +85,7 @@ export default function MafiaItinerarySection() {
             <div key={i} className="relative flex gap-6 sm:gap-10">
               {/* Time column */}
               <div className="w-16 sm:w-16 shrink-0 pt-6 text-right">
-                <span className="font-label text-[10px] text-on-surface-variant/40 tracking-wider">
+                <span className="font-label text-xs text-on-surface-variant/40">
                   {step.time}
                 </span>
               </div>
@@ -112,18 +112,18 @@ export default function MafiaItinerarySection() {
               >
                 <h3
                   className={cn(
-                    "font-label text-[13px] font-bold uppercase tracking-wide mb-1.5",
+                    "font-label text-[13px] font-medium tracking-wide mb-1.5",
                     step.highlight ? "text-primary" : "text-white",
                   )}
                 >
                   {step.title}
                   {step.highlight && (
-                    <span className="ml-2 font-label text-[9px] bg-primary/15 text-primary px-2 py-0.5 rounded-full uppercase tracking-widest">
+                    <span className="ml-2 font-label text-xs bg-primary/15 text-primary px-2 py-0.5 rounded-full">
                       Key moment
                     </span>
                   )}
                 </h3>
-                <p className="text-on-surface-variant text-sm font-light leading-relaxed">
+                <p className="text-on-surface-variant text-sm font-normal leading-relaxed">
                   {step.desc}
                 </p>
               </div>

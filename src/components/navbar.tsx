@@ -32,7 +32,7 @@ const packageItems = [
   {
     label: "Nyerere Fly-In Safari",
     desc: "Rufiji River boat safari · 3 Days",
-    badge: "Most Popular",
+    badge: "Most popular",
     href: "/packages/nyerere-fly-in-safari-3-days",
     image:
       "https://images.unsplash.com/photo-1695367255234-2cb7fbc6425b?q=80&w=160&auto=format&fit=crop",
@@ -40,7 +40,7 @@ const packageItems = [
   {
     label: "Serengeti & Ngorongoro",
     desc: "The Great Migration · 3 Days",
-    badge: "Top Rated",
+    badge: "Top rated",
     href: "/packages/serengeti-ngorongoro-safari-3-days",
     image:
       "https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=160&auto=format&fit=crop",
@@ -48,7 +48,7 @@ const packageItems = [
   {
     label: "Mafia Island Whale Sharks",
     desc: "Swim with giants · Day Trip",
-    badge: "Bucket List",
+    badge: "Bucket list",
     href: "/packages/mafia-island-whale-shark-adventure-day-trip",
     image:
       "https://images.unsplash.com/photo-1621583628955-42fbc37bf424?q=80&w=160&auto=format&fit=crop",
@@ -134,17 +134,17 @@ function PackagesMenu() {
           <img
             alt={featuredPackage.label}
             src={featuredPackage.image}
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover/feat:scale-105"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-300"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent" />
           <div className="absolute inset-0 flex flex-col justify-end p-4 gap-0.5">
-            <span className="font-label text-primary text-[9px] uppercase tracking-[0.3em] font-bold">
-              Premium Experience
+            <span className="font-label text-primary text-xs font-medium">
+              Premium experience
             </span>
             <span className="font-headline text-white text-lg leading-tight">
               {featuredPackage.label}
             </span>
-            <span className="font-label text-white/50 text-[10px] font-light">
+            <span className="font-label text-white/50 text-xs font-normal">
               {featuredPackage.desc}
             </span>
           </div>
@@ -169,19 +169,19 @@ function PackagesMenu() {
               />
               <div className="flex flex-col gap-0.5 min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-on-surface text-[12px] font-semibold truncate">
+                  <span className="text-on-surface text-xs font-medium truncate">
                     {pkg.label}
                   </span>
                   {pkg.badge && (
                     <Badge
                       variant="secondary"
-                      className="font-label uppercase tracking-widest text-[8px] shrink-0 py-0 h-4"
+                      className="font-label text-xs shrink-0 py-0 h-4"
                     >
                       {pkg.badge}
                     </Badge>
                   )}
                 </div>
-                <span className="text-on-surface-variant text-[10px] font-light">
+                <span className="text-on-surface-variant text-xs font-normal">
                   {pkg.desc}
                 </span>
               </div>
@@ -196,9 +196,9 @@ function PackagesMenu() {
       <NavigationMenuLink asChild>
         <Link
           to="/packages"
-          className="flex items-center gap-1.5 px-2 py-1.5 text-primary font-label text-[10px] font-bold uppercase tracking-widest hover:bg-primary/8 rounded transition-colors"
+          className="flex items-center gap-1.5 px-2 py-1.5 text-primary font-label text-xs font-medium hover:bg-primary/8 rounded transition-colors"
         >
-          View All Packages
+          View all packages
           <RiArrowRightLine className="size-3" />
         </Link>
       </NavigationMenuLink>
@@ -219,14 +219,14 @@ function DestinationsMenu() {
               <img
                 alt={dest.label}
                 src={dest.image}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover/dest:scale-110"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-300"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-2">
-                <div className="font-headline text-white text-[12px] leading-tight">
+                <div className="font-headline text-white text-xs leading-tight">
                   {dest.label}
                 </div>
-                <div className="text-white/50 text-[9px] font-light leading-tight truncate">
+                <div className="text-white/50 text-xs font-normal leading-tight truncate">
                   {dest.desc}
                 </div>
               </div>
@@ -240,9 +240,9 @@ function DestinationsMenu() {
       <NavigationMenuLink asChild>
         <Link
           to="/destinations"
-          className="flex items-center gap-1.5 px-2 py-1.5 text-primary font-label text-[10px] font-bold uppercase tracking-widest hover:bg-primary/8 rounded transition-colors"
+          className="flex items-center gap-1.5 px-2 py-1.5 text-primary font-label text-xs font-medium hover:bg-primary/8 rounded transition-colors"
         >
-          Explore All Destinations
+          Explore all destinations
           <RiArrowRightLine className="size-3" />
         </Link>
       </NavigationMenuLink>
@@ -259,13 +259,13 @@ export default function Navbar() {
   return (
     <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-5xl">
       <nav
-        className="flex items-center h-12 px-3 gap-1 rounded-2xl bg-black/25 backdrop-blur-2xl border border-white/[0.08] shadow-2xl shadow-black/30"
+        className="flex items-center h-12 px-3 gap-1 rounded-2xl bg-black/25 backdrop-blur-2xl border border-white/[0.08] shadow-lg"
         aria-label="Main navigation"
       >
         {/* Logo */}
         <Link
           to="/"
-          className="text-xl font-bold text-primary font-headline tracking-tighter px-2 shrink-0"
+          className="text-xl font-medium text-primary font-headline px-2 shrink-0"
         >
           ZanziRocks
         </Link>
@@ -278,7 +278,7 @@ export default function Navbar() {
           <NavigationMenuList className="gap-0">
             {/* Packages */}
             <NavigationMenuItem>
-              <NavigationMenuTrigger className="bg-transparent hover:bg-white/6 text-white/60 hover:text-white data-[state=open]:bg-white/6 data-[state=open]:text-white text-[11px] tracking-[0.15em] uppercase font-semibold h-8 px-3 rounded-lg transition-colors">
+              <NavigationMenuTrigger className="bg-transparent hover:bg-white/6 text-white/60 hover:text-white data-[state=open]:bg-white/6 data-[state=open]:text-white text-[13px] font-medium h-8 px-3 rounded-lg transition-colors">
                 Packages
               </NavigationMenuTrigger>
               <NavigationMenuContent className={CONTENT_CLS}>
@@ -288,7 +288,7 @@ export default function Navbar() {
 
             {/* Destinations */}
             <NavigationMenuItem>
-              <NavigationMenuTrigger className="bg-transparent hover:bg-white/6 text-white/60 hover:text-white data-[state=open]:bg-white/6 data-[state=open]:text-white text-[11px] tracking-[0.15em] uppercase font-semibold h-8 px-3 rounded-lg transition-colors">
+              <NavigationMenuTrigger className="bg-transparent hover:bg-white/6 text-white/60 hover:text-white data-[state=open]:bg-white/6 data-[state=open]:text-white text-[13px] font-medium h-8 px-3 rounded-lg transition-colors">
                 Destinations
               </NavigationMenuTrigger>
               <NavigationMenuContent className={CONTENT_CLS}>
@@ -302,7 +302,7 @@ export default function Navbar() {
                 <NavigationMenuLink asChild>
                   <Link
                     to={href}
-                    className="inline-flex items-center text-white/60 hover:text-white transition-colors font-body text-[11px] tracking-[0.15em] uppercase font-semibold px-3 h-8 rounded-lg hover:bg-white/6"
+                    className="inline-flex items-center text-white/60 hover:text-white transition-colors font-body text-[13px] font-medium px-3 h-8 rounded-lg hover:bg-white/6"
                   >
                     {label}
                   </Link>
@@ -317,9 +317,9 @@ export default function Navbar() {
           <Button
             asChild
             size="sm"
-            className="hidden md:inline-flex h-8 px-5 bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold tracking-widest text-[10px] uppercase hover:scale-105 transition-transform duration-200 shadow-lg shadow-primary/20"
+            className="hidden md:inline-flex h-8 px-5 bg-primary hover:bg-primary-fixed text-on-primary font-medium text-xs transition-transform duration-200 shadow-lg"
           >
-            <Link to="/contact">Book Now</Link>
+            <Link to="/contact">Book now</Link>
           </Button>
 
           {/* Mobile sheet */}
@@ -346,16 +346,16 @@ export default function Navbar() {
                   <Link
                     key={href}
                     to={href}
-                    className="px-3 py-2.5 rounded-lg text-white/70 hover:text-primary hover:bg-primary/8 transition-colors font-body text-sm tracking-widest uppercase font-semibold"
+                    className="px-3 py-2.5 rounded-lg text-white/70 hover:text-primary hover:bg-primary/8 transition-colors font-body text-sm font-medium"
                   >
                     {label}
                   </Link>
                 ))}
                 <Button
                   asChild
-                  className="mt-4 bg-primary text-on-primary hover:bg-primary-container tracking-widest text-xs font-bold uppercase"
+                  className="mt-4 bg-primary text-on-primary hover:bg-primary-container text-xs font-medium"
                 >
-                  <Link to="/contact">Book Now</Link>
+                  <Link to="/contact">Book now</Link>
                 </Button>
               </nav>
             </SheetContent>

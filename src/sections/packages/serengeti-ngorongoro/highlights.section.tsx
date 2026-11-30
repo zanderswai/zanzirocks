@@ -31,15 +31,15 @@ export default function SerengetiNgorongoroHighlightsSection() {
       <div className="text-center mb-14">
         <Badge
           variant="outline"
-          className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
+          className="border-primary/40 text-primary font-label text-xs mb-4"
         >
           Two Icons. One Package.
         </Badge>
         <h2 className="font-headline text-4xl md:text-5xl leading-tight mb-4">
           Nothing else in Africa{" "}
-          <span className="italic text-primary">comes close.</span>
+          <span className="text-primary">comes close.</span>
         </h2>
-        <p className="text-on-surface-variant text-sm font-light max-w-lg mx-auto leading-relaxed">
+        <p className="text-on-surface-variant text-sm font-normal max-w-lg mx-auto leading-relaxed">
           The Serengeti and Ngorongoro aren't just two parks — they're two
           completely different wildlife experiences that happen to sit two hours
           apart. In three days, you get both.
@@ -52,7 +52,7 @@ export default function SerengetiNgorongoroHighlightsSection() {
           <img
             src="https://images.unsplash.com/photo-1672660534079-5aa7d27d55e6?q=80&w=1000&auto=format&fit=crop"
             alt="Wildebeest migration crossing the Serengeti"
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-300"
             loading="lazy"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
@@ -60,13 +60,13 @@ export default function SerengetiNgorongoroHighlightsSection() {
 
           <div className="absolute inset-x-0 bottom-0 p-7 flex flex-col gap-4">
             <div>
-              <p className="font-label text-[8px] uppercase tracking-widest text-amber-400/70 mb-1">
+              <p className="font-label text-xs text-amber-400/70 mb-1">
                 Days 1 – 2
               </p>
               <h3 className="font-headline text-3xl text-white">
                 The Serengeti
               </h3>
-              <p className="text-white/55 text-xs font-light mt-1">
+              <p className="text-white/55 text-xs font-normal mt-1">
                 The greatest wildlife show on earth
               </p>
             </div>
@@ -77,7 +77,7 @@ export default function SerengetiNgorongoroHighlightsSection() {
                     className={`size-1.5 rounded-full shrink-0 ${item.highlight ? "bg-primary" : "bg-white/20"}`}
                   />
                   <span
-                    className={`font-label text-[9px] uppercase tracking-wide ${item.highlight ? "text-white/70" : "text-white/35"}`}
+                    className={`font-label text-xs ${item.highlight ? "text-white/70" : "text-white/35"}`}
                   >
                     {item.label}
                   </span>
@@ -92,7 +92,7 @@ export default function SerengetiNgorongoroHighlightsSection() {
           <img
             src="https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=1000&auto=format&fit=crop"
             alt="Ngorongoro Crater panorama with wildlife on the crater floor"
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-300"
             loading="lazy"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
@@ -100,13 +100,13 @@ export default function SerengetiNgorongoroHighlightsSection() {
 
           <div className="absolute inset-x-0 bottom-0 p-7 flex flex-col gap-4">
             <div>
-              <p className="font-label text-[8px] uppercase tracking-widest text-primary/70 mb-1">
+              <p className="font-label text-xs text-primary/70 mb-1">
                 Day 3
               </p>
               <h3 className="font-headline text-3xl text-white">
                 Ngorongoro Crater
               </h3>
-              <p className="text-white/55 text-xs font-light mt-1">
+              <p className="text-white/55 text-xs font-normal mt-1">
                 260 km² of enclosed wildlife paradise
               </p>
             </div>
@@ -117,7 +117,7 @@ export default function SerengetiNgorongoroHighlightsSection() {
                     className={`size-1.5 rounded-full shrink-0 ${item.highlight ? "bg-primary" : "bg-white/20"}`}
                   />
                   <span
-                    className={`font-label text-[9px] uppercase tracking-wide ${item.highlight ? "text-white/70" : "text-white/35"}`}
+                    className={`font-label text-xs ${item.highlight ? "text-white/70" : "text-white/35"}`}
                   >
                     {item.label}
                   </span>

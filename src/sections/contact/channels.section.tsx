@@ -37,12 +37,12 @@ export default function ContactChannelsSection() {
       <Separator className="mb-14 bg-outline-variant/10" />
 
       <div className="mb-10">
-        <p className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/40 mb-3">
+        <p className="font-label text-xs text-on-surface-variant/40 mb-3">
           Other ways to reach us
         </p>
         <h2 className="font-headline text-3xl md:text-4xl leading-tight">
           Prefer to{" "}
-          <span className="italic text-primary">skip the form?</span>
+          <span className="text-primary">skip the form?</span>
         </h2>
       </div>
 
@@ -55,20 +55,20 @@ export default function ContactChannelsSection() {
               href={channel.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`group flex flex-col gap-4 rounded-2xl border p-7 transition-all duration-200 ${channel.accentBg}`}
+              className={`group flex flex-col gap-4 rounded-2xl border p-7 transition-[color,background-color,border-color,opacity,transform] duration-200 ${channel.accentBg}`}
             >
               <div className="flex items-center justify-between">
                 <Icon className={`size-6 ${channel.accent}`} />
-                <RiArrowRightLine className="size-4 text-on-surface-variant/20 group-hover:text-on-surface-variant/60 transition-colors duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <RiArrowRightLine className="size-4 text-on-surface-variant/20 group-hover:text-on-surface-variant/60 transition-colors duration-200 transition-transform" />
               </div>
               <div>
-                <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant/50 mb-1">
+                <p className="font-label text-xs text-on-surface-variant/50 mb-1">
                   {channel.label}
                 </p>
                 <p className={`font-headline text-xl mb-2 ${channel.accent}`}>
                   {channel.handle}
                 </p>
-                <p className="text-on-surface-variant text-xs font-light leading-relaxed">
+                <p className="text-on-surface-variant text-xs font-normal leading-relaxed">
                   {channel.desc}
                 </p>
               </div>

@@ -120,9 +120,9 @@ const ITEMS: GalleryItem[] = [
 const FILTERS: { key: FilterKey; label: string }[] = [
   { key: "all", label: "All" },
   { key: "migration", label: "Migration" },
-  { key: "big-cats", label: "Big Cats" },
-  { key: "plains", label: "Plains & Sky" },
-  { key: "camp", label: "Camp Life" },
+  { key: "big-cats", label: "Big cats" },
+  { key: "plains", label: "Plains & sky" },
+  { key: "camp", label: "Camp life" },
 ];
 
 function StarRating({ rating }: { rating: number }) {
@@ -149,13 +149,13 @@ export default function SerengetiGallerySection() {
         <div>
           <Badge
             variant="outline"
-            className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
+            className="border-primary/40 text-primary font-label text-xs mb-4"
           >
             Gallery
           </Badge>
           <h2 className="font-headline text-4xl md:text-5xl leading-tight">
             Seen Through{" "}
-            <span className="italic text-primary">Our Guests' Eyes.</span>
+            <span className="text-primary">Our guests' eyes.</span>
           </h2>
         </div>
         <ToggleGroup
@@ -168,7 +168,7 @@ export default function SerengetiGallerySection() {
             <ToggleGroupItem
               key={f.key}
               value={f.key}
-              className="font-label text-[9px] uppercase tracking-widest border border-outline-variant/20 px-3 py-1 h-auto rounded-full data-[state=on]:bg-primary data-[state=on]:text-on-primary data-[state=on]:border-primary"
+              className="font-label text-xs border border-outline-variant/20 px-3 py-1 h-auto rounded-full data-[state=on]:bg-primary data-[state=on]:text-on-primary data-[state=on]:border-primary"
             >
               {f.label}
             </ToggleGroupItem>
@@ -185,29 +185,29 @@ export default function SerengetiGallerySection() {
                 <img
                   src={item.src}
                   alt={item.alt}
-                  className="w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="w-full object-cover transition-transform duration-300 ease-out"
                   loading="lazy"
                 />
                 {item.review && (
                   <div className="absolute inset-0 bg-black/70 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex flex-col justify-end p-5 gap-3">
                     <div className="flex items-center gap-2">
                       <Avatar className="size-7 border border-primary/30">
-                        <AvatarFallback className="text-[9px] font-label bg-primary/10 text-primary">
+                        <AvatarFallback className="text-xs font-label bg-primary/10 text-primary">
                           {item.review.initials}
                         </AvatarFallback>
                       </Avatar>
                       <div>
-                        <p className="font-label text-[10px] text-white font-bold">{item.review.name}</p>
-                        <p className="font-label text-[8px] uppercase tracking-widest text-white/40">{item.review.country}</p>
+                        <p className="font-label text-xs text-white font-medium">{item.review.name}</p>
+                        <p className="font-label text-xs text-white/40">{item.review.country}</p>
                       </div>
                       <div className="ml-auto flex items-center gap-1">
                         <RiVerifiedBadgeFill className="size-3 text-primary" />
-                        <span className="font-label text-[8px] text-primary/70 uppercase tracking-wide">Verified</span>
+                        <span className="font-label text-xs text-primary/70 tracking-wide">Verified</span>
                       </div>
                     </div>
                     <Separator className="bg-white/10" />
                     <StarRating rating={item.review.rating} />
-                    <p className="text-white/80 text-xs font-light leading-relaxed italic">
+                    <p className="text-white/80 text-xs font-normal leading-relaxed">
                       &ldquo;{item.review.text}&rdquo;
                     </p>
                   </div>
@@ -227,7 +227,7 @@ export default function SerengetiGallerySection() {
         ].map((stat, i) => (
           <div key={i} className="bg-surface-container px-6 py-5 flex flex-col gap-1">
             <span className="font-headline text-2xl text-primary">{stat.value}</span>
-            <span className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/50">{stat.label}</span>
+            <span className="font-label text-xs text-on-surface-variant/50">{stat.label}</span>
           </div>
         ))}
       </div>

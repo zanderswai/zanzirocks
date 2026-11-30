@@ -113,7 +113,7 @@ const TANZANIA_BOUNDS: [[number, number], [number, number]] = [
 
 function Compass() {
   return (
-    <div className="absolute top-5 right-5 z-[1000] bg-surface-container/85 backdrop-blur-md rounded-full border border-outline-variant/20 size-[52px] flex items-center justify-center shadow-xl">
+    <div className="absolute top-5 right-5 z-[1000] bg-surface-container/85 backdrop-blur-md rounded-full border border-outline-variant/20 size-[52px] flex items-center justify-center shadow-lg">
       <svg
         viewBox="0 0 48 48"
         className="size-9"
@@ -202,9 +202,9 @@ function Compass() {
 
 function Legend() {
   return (
-    <div className="absolute bottom-5 left-5 z-[1000] bg-surface-container/85 backdrop-blur-md rounded-xl border border-outline-variant/20 px-4 py-3 shadow-xl flex flex-col gap-2">
-      <span className="font-label uppercase tracking-[0.3em] text-[9px] text-on-surface-variant/60 font-bold">
-        Map Key
+    <div className="absolute bottom-5 left-5 z-[1000] bg-surface-container/85 backdrop-blur-md rounded-xl border border-outline-variant/20 px-4 py-3 shadow-lg flex flex-col gap-2">
+      <span className="font-label text-xs text-on-surface-variant/60 font-medium">
+        Map key
       </span>
       {LEGEND_TYPES.map((type) => (
         <div key={type} className="flex items-center gap-2.5">
@@ -212,7 +212,7 @@ function Legend() {
             className="size-2.5 rounded-full shrink-0"
             style={{ backgroundColor: TYPE_COLORS[type] }}
           />
-          <span className="text-on-surface text-[11px] font-light">
+          <span className="text-on-surface text-[13px] font-normal">
             {TYPE_LABELS[type]}
           </span>
         </div>
@@ -270,12 +270,12 @@ export default function GeographySection() {
       <div className="text-center mb-16">
         <Badge
           variant="outline"
-          className="border-primary/40 text-primary font-label uppercase tracking-widest text-xs mb-6"
+          className="border-primary/40 text-primary font-label text-xs mb-6"
         >
           Explore Tanzania
         </Badge>
-        <h2 className="font-headline text-5xl">Tanzania, All in One Place</h2>
-        <p className="text-on-surface-variant mt-4 text-sm max-w-md mx-auto font-light leading-relaxed">
+        <h2 className="font-headline text-5xl">Tanzania, all in one place</h2>
+        <p className="text-on-surface-variant mt-4 text-sm max-w-md mx-auto font-normal leading-relaxed">
           Nine extraordinary destinations — one team, rooted in Stone Town. Tap
           any pin to explore.
         </p>
@@ -320,7 +320,7 @@ export default function GeographySection() {
         <Legend />
 
         {/* Attribution */}
-        <p className="absolute bottom-2 right-3 z-[1000] text-[9px] text-on-surface-variant/30 font-label select-none pointer-events-none">
+        <p className="absolute bottom-2 right-3 z-[1000] text-xs text-on-surface-variant/30 font-label select-none pointer-events-none">
           © OpenStreetMap contributors · © CARTO
         </p>
       </div>
@@ -331,14 +331,14 @@ export default function GeographySection() {
             className="size-3 text-primary shrink-0"
             aria-hidden="true"
           />
-          <span className="font-label text-[10px] text-on-surface-variant tracking-[0.22em] uppercase tabular-nums select-all">
+          <span className="font-label text-xs text-on-surface-variant tabular-nums select-all">
             6°22′22″ S &nbsp;·&nbsp; 34°53′33″ E
           </span>
           <span
             className="size-1 rounded-full bg-outline-variant/40 shrink-0"
             aria-hidden="true"
           />
-          <span className="font-headline text-xs italic text-on-surface-variant/50">
+          <span className="font-headline text-xs text-on-surface-variant/50">
             "The sky is wider here."
           </span>
         </div>

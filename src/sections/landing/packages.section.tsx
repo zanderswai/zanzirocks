@@ -43,13 +43,13 @@ const ALL_PACKAGES: ZanziPackage[] = [
   {
     id: "nyerere-fly-in-3d",
     slug: "nyerere-fly-in-safari-3-days",
-    badge: "Most Popular",
+    badge: "Most popular",
     title: "Nyerere National Park Fly-In Safari",
     duration: "3 Days / 2 Nights",
     durationDays: 3,
     price: "From $620",
     priceNum: 620,
-    category: "Southern Safari",
+    category: "Southern safari",
     type: "safari",
     circuit: "southern",
     highlights: [
@@ -63,13 +63,13 @@ const ALL_PACKAGES: ZanziPackage[] = [
   {
     id: "serengeti-ngorongoro-fly-3d",
     slug: "serengeti-ngorongoro-safari-3-days",
-    badge: "Top Rated",
+    badge: "Top rated",
     title: "Serengeti & Ngorongoro Safari",
     duration: "3 Days / 2 Nights",
     durationDays: 3,
     price: "From $1,589",
     priceNum: 1589,
-    category: "Northern Safari",
+    category: "Northern safari",
     type: "safari",
     circuit: "northern",
     highlights: [
@@ -83,13 +83,13 @@ const ALL_PACKAGES: ZanziPackage[] = [
   {
     id: "mafia-whale-shark-day",
     slug: "mafia-island-whale-shark-adventure-day-trip",
-    badge: "Bucket List",
+    badge: "Bucket list",
     title: "Mafia Island Whale Shark Adventure",
     duration: "Day Trip",
     durationDays: 1,
     price: "From $550",
     priceNum: 550,
-    category: "Coastal Island",
+    category: "Coastal island",
     type: "day-trip",
     circuit: "coastal",
     highlights: [
@@ -103,13 +103,13 @@ const ALL_PACKAGES: ZanziPackage[] = [
   {
     id: "nyerere-drive-dar-3d",
     slug: "nyerere-selous-safari-from-dar-3-days",
-    badge: "Budget Value",
+    badge: "Budget value",
     title: "Nyerere Safari from Dar es Salaam",
     duration: "3 Days / 2 Nights",
     durationDays: 3,
     price: "From $620",
     priceNum: 620,
-    category: "Southern Safari",
+    category: "Southern safari",
     type: "safari",
     circuit: "southern",
     highlights: [
@@ -123,13 +123,13 @@ const ALL_PACKAGES: ZanziPackage[] = [
   {
     id: "southern-safari-zanzibar-3d",
     slug: "southern-safari-zanzibar-selous-3-days",
-    badge: "Southern Classic",
+    badge: "Southern classic",
     title: "Southern Safari — Zanzibar to Selous",
     duration: "3 Days / 2 Nights",
     durationDays: 3,
     price: "From $1,200",
     priceNum: 1200,
-    category: "Southern Safari",
+    category: "Southern safari",
     type: "safari",
     circuit: "southern",
     highlights: [
@@ -143,13 +143,13 @@ const ALL_PACKAGES: ZanziPackage[] = [
   {
     id: "tarangire-ngorongoro-manyara-3d",
     slug: "tarangire-ngorongoro-lake-manyara-3-days",
-    badge: "Best Variety",
+    badge: "Best variety",
     title: "Tarangire, Ngorongoro & Lake Manyara",
     duration: "3 Days / 2 Nights",
     durationDays: 3,
     price: "On Request",
     priceNum: 0,
-    category: "Northern Safari",
+    category: "Northern safari",
     type: "safari",
     circuit: "northern",
     highlights: [
@@ -163,13 +163,13 @@ const ALL_PACKAGES: ZanziPackage[] = [
   {
     id: "northern-circuit-4d",
     slug: "northern-circuit-4-days-tarangire-serengeti-ngorongoro",
-    badge: "Adventure Pick",
+    badge: "Adventure pick",
     title: "4-Day Northern Safari Circuit",
     duration: "4 Days / 3 Nights",
     durationDays: 4,
     price: "On Request",
     priceNum: 0,
-    category: "Northern Safari",
+    category: "Northern safari",
     type: "safari",
     circuit: "northern",
     highlights: [
@@ -183,7 +183,7 @@ const ALL_PACKAGES: ZanziPackage[] = [
   {
     id: "grand-safari-zanzibar-6d",
     slug: "grand-safari-zanzibar-6-days",
-    badge: "Premium Experience",
+    badge: "Premium experience",
     title: "Grand Safari & Zanzibar Town",
     duration: "6 Days / 5 Nights",
     durationDays: 6,
@@ -205,8 +205,8 @@ const ALL_PACKAGES: ZanziPackage[] = [
 const TYPE_TABS = [
   { value: "all", label: "All" },
   { value: "safaris", label: "Safaris" },
-  { value: "island", label: "Island Trips" },
-  { value: "day-trips", label: "Day Trips" },
+  { value: "island", label: "Island trips" },
+  { value: "day-trips", label: "Day trips" },
   { value: "budget", label: "Budget" },
   { value: "premium", label: "Premium" },
 ] as const;
@@ -253,7 +253,7 @@ function PackageCard({ pkg }: { pkg: ZanziPackage }) {
       <img
         alt={pkg.title}
         src={pkg.image}
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 ease-out"
         loading="lazy"
       />
 
@@ -263,12 +263,12 @@ function PackageCard({ pkg }: { pkg: ZanziPackage }) {
       {/* Secondary: top badge shadow */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-transparent" />
       {/* Hover: amber colour wash */}
-      <div className="absolute inset-0 bg-gradient-to-t from-primary/12 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <div className="absolute inset-0 bg-gradient-to-t from-primary/12 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
       {/* Badge */}
       <Badge
         variant="secondary"
-        className="absolute top-4 left-4 font-label uppercase tracking-widest text-[10px] shadow-lg"
+        className="absolute top-4 left-4 font-label text-xs shadow-lg"
       >
         {pkg.badge}
       </Badge>
@@ -277,12 +277,12 @@ function PackageCard({ pkg }: { pkg: ZanziPackage }) {
       <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-5">
         {/* Meta row */}
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="flex items-center gap-1.5 font-label text-[10px] uppercase tracking-widest text-white/55 font-bold">
+          <span className="flex items-center gap-1.5 font-label text-xs text-white/55 font-medium">
             <RiMapPinLine className="size-3 text-primary shrink-0" />
             {pkg.category}
           </span>
           <span className="text-white/20">·</span>
-          <span className="flex items-center gap-1.5 font-label text-[10px] uppercase tracking-widest text-white/55 font-bold">
+          <span className="flex items-center gap-1.5 font-label text-xs text-white/55 font-medium">
             <RiTimeLine className="size-3 text-primary shrink-0" />
             {pkg.duration}
           </span>
@@ -292,11 +292,11 @@ function PackageCard({ pkg }: { pkg: ZanziPackage }) {
         <h3 className="font-headline text-[1.6rem] leading-tight text-white">{pkg.title}</h3>
 
         {/* Highlights: always visible on mobile, revealed on hover on desktop */}
-        <div className="grid grid-rows-[1fr] md:grid-rows-[0fr] md:group-hover:grid-rows-[1fr] transition-all duration-500 ease-out">
+        <div className="grid grid-rows-[1fr] md:grid-rows-[0fr] md:group-hover:grid-rows-[1fr] transition-[color,background-color,border-color,opacity,transform] duration-300 ease-out">
           <ul className="overflow-hidden flex flex-col gap-1.5">
             {pkg.highlights.map((h, i) => (
-              <li key={i} className="flex items-start gap-2 text-[11px] text-white/60 font-light leading-snug">
-                <span className="mt-[3px] size-1.5 rounded-full bg-primary shrink-0" />
+              <li key={i} className="flex items-start gap-2 text-[13px] text-white/60 font-normal leading-snug">
+                <span className="mt-1 size-1.5 rounded-full bg-primary shrink-0" />
                 {h}
               </li>
             ))}
@@ -305,10 +305,10 @@ function PackageCard({ pkg }: { pkg: ZanziPackage }) {
 
         {/* Price + CTA */}
         <div className="flex items-center justify-between border-t border-white/10 pt-3">
-          <span className="font-label text-primary font-bold text-sm tracking-wider">{pkg.price}</span>
-          <span className="flex items-center gap-1.5 font-label text-[10px] uppercase tracking-widest text-white/50 group-hover:text-primary font-bold transition-colors duration-300">
-            Book Now
-            <RiArrowRightLine className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+          <span className="font-label text-primary font-medium text-sm">{pkg.price}</span>
+          <span className="flex items-center gap-1.5 font-label text-xs text-white/50 group-hover:text-primary font-medium transition-colors duration-300">
+            Book now
+            <RiArrowRightLine className="size-3.5 transition-transform duration-300" />
           </span>
         </div>
       </div>
@@ -353,12 +353,12 @@ export default function PackagesSection() {
     <section className="py-16 md:py-32 mb-32 md:mb-48">
       {/* Heading */}
       <div className="text-center mb-16 md:mb-20">
-        <span className="font-label text-primary uppercase tracking-widest mb-4 block text-xs">
-          Curated Experiences
+        <span className="font-label text-primary mb-4 block text-xs">
+          Curated experiences
         </span>
         <h2 className="font-headline text-5xl md:text-6xl leading-tight">
           Pick Your <br />
-          <span className="text-primary italic">Wild</span>
+          <span className="text-primary">Wild</span>
         </h2>
       </div>
 
@@ -381,7 +381,7 @@ export default function PackagesSection() {
               <SelectValue placeholder="All Prices" />
             </SelectTrigger>
             <SelectContent className="bg-surface-dim border-outline-variant/20">
-              <SelectItem value="all">All Prices</SelectItem>
+              <SelectItem value="all">All prices</SelectItem>
               <SelectItem value="under-700">Under $700</SelectItem>
               <SelectItem value="700-1500">$700 – $1,500</SelectItem>
               <SelectItem value="over-1500">$1,500+</SelectItem>
@@ -394,8 +394,8 @@ export default function PackagesSection() {
               <SelectValue placeholder="Any Duration" />
             </SelectTrigger>
             <SelectContent className="bg-surface-dim border-outline-variant/20">
-              <SelectItem value="all">Any Duration</SelectItem>
-              <SelectItem value="1">Day Trip</SelectItem>
+              <SelectItem value="all">Any duration</SelectItem>
+              <SelectItem value="1">Day trip</SelectItem>
               <SelectItem value="2-3">2 – 3 Days</SelectItem>
               <SelectItem value="4plus">4+ Days</SelectItem>
             </SelectContent>
@@ -417,7 +417,7 @@ export default function PackagesSection() {
               key={value}
               value={value}
               className={cn(
-                "font-label uppercase tracking-widest text-[10px] font-bold border-outline-variant/20 text-on-surface-variant data-[state=on]:border-primary data-[state=on]:text-primary data-[state=on]:bg-primary/10",
+                "font-label text-xs font-medium border-outline-variant/20 text-on-surface-variant data-[state=on]:border-primary data-[state=on]:text-primary data-[state=on]:bg-primary/10",
               )}
             >
               {label}
@@ -428,7 +428,7 @@ export default function PackagesSection() {
 
       {/* Results count */}
       {filtered.length > 0 && (
-        <p className="font-label text-[10px] uppercase tracking-widest text-outline mb-8">
+        <p className="font-label text-xs text-outline mb-8">
           {filtered.length} package{filtered.length !== 1 ? "s" : ""} found
         </p>
       )}
@@ -461,9 +461,9 @@ export default function PackagesSection() {
         <Button
           asChild
           variant="outline"
-          className="border-primary/40 text-primary hover:bg-primary/10 hover:text-primary tracking-widest text-xs font-bold uppercase px-10"
+          className="border-primary/40 text-primary hover:bg-primary/10 hover:text-primary text-xs font-medium px-10"
         >
-          <Link to="/packages">View All Packages</Link>
+          <Link to="/packages">View all packages</Link>
         </Button>
       </div>
     </section>

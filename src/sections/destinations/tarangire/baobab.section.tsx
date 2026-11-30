@@ -19,12 +19,12 @@ export default function TarangireBaobabSection() {
         />
         <div className="absolute inset-0 bg-black/50" />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-8">
-          <p className="font-label text-[9px] uppercase tracking-[0.4em] text-primary/70 mb-4">The Baobab Forests</p>
+          <p className="font-label text-xs text-primary/70 mb-4">The baobab forests</p>
           <h2 className="font-headline text-4xl md:text-6xl text-white leading-tight max-w-2xl">
             Trees That Predate{" "}
-            <span className="italic text-primary">Civilisation.</span>
+            <span className="text-primary">Civilisation.</span>
           </h2>
-          <p className="text-white/55 text-sm font-light max-w-lg mt-6 leading-relaxed">
+          <p className="text-white/55 text-sm font-normal max-w-lg mt-6 leading-relaxed">
             Tarangire's baobabs are not a backdrop — they are the ecosystem.
             Ancient, hollow, and inhabited by everything from hornbills to bat
             colonies, they have outlasted empires and will outlast us all.
@@ -38,16 +38,16 @@ export default function TarangireBaobabSection() {
           <div key={i} className="bg-surface-container px-8 py-8 flex flex-col gap-3">
             <div className="flex items-baseline gap-2">
               <span className="font-headline text-4xl text-primary">{fact.value}</span>
-              <span className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/50">{fact.label}</span>
+              <span className="font-label text-xs text-on-surface-variant/50">{fact.label}</span>
             </div>
-            <p className="text-on-surface-variant text-sm font-light leading-relaxed">{fact.desc}</p>
+            <p className="text-on-surface-variant text-sm font-normal leading-relaxed">{fact.desc}</p>
           </div>
         ))}
       </div>
 
       {/* Editorial strip */}
       <div className="mt-10 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-8 items-start">
-        <p className="text-on-surface-variant text-sm font-light leading-relaxed">
+        <p className="text-on-surface-variant text-sm font-normal leading-relaxed">
           Unlike any other park in the northern circuit, Tarangire's landscape is defined by
           its baobab groves. These "upside-down trees" — so called because their bare branches
           look like roots — appear throughout the park in clusters that can feel almost primordial.
@@ -55,7 +55,7 @@ export default function TarangireBaobabSection() {
           can replicate.
         </p>
         <Separator orientation="vertical" className="hidden md:block bg-outline-variant/10 self-stretch" />
-        <p className="text-on-surface-variant text-sm font-light leading-relaxed">
+        <p className="text-on-surface-variant text-sm font-normal leading-relaxed">
           Elephant bulls are often found sheltering in the shade of the largest baobabs during the
           midday heat. Yellow-collared lovebirds nest in their cavities. Vervet monkeys raid the
           fruit. Every baobab is its own small community — a multi-storey habitat that has been

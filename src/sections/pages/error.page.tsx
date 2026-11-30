@@ -25,17 +25,17 @@ export default function ErrorPage() {
       <div className="relative z-10 flex flex-col items-center text-center px-6 max-w-xl">
         <Badge
           variant="outline"
-          className="border-primary/40 text-primary font-label uppercase tracking-widest text-xs mb-8"
+          className="border-primary/40 text-primary font-label text-xs mb-8"
         >
           {code} · Something Broke
         </Badge>
 
         <h1 className="font-headline text-7xl md:text-9xl text-white leading-none mb-4">
           Oops. <br />
-          <span className="italic font-normal text-primary">Our fault.</span>
+          <span className="font-normal text-primary">Our fault.</span>
         </h1>
 
-        <p className="text-on-surface-variant text-sm md:text-base font-light leading-relaxed mb-10 max-w-sm">
+        <p className="text-on-surface-variant text-sm md:text-base font-normal leading-relaxed mb-10 max-w-sm">
           Something broke on our end. The animals are fine — it's just us.
           Circle back home and we'll sort it out.
         </p>
@@ -43,26 +43,26 @@ export default function ErrorPage() {
         <div className="flex flex-col sm:flex-row gap-4">
           <Button
             asChild
-            className="bg-primary text-on-primary hover:bg-primary-container font-bold uppercase tracking-widest text-xs px-10 shadow-lg shadow-primary/20 hover:scale-105 transition-transform"
+            className="bg-primary text-on-primary hover:bg-primary-container font-medium text-xs px-10 shadow-lg transition-transform"
           >
             <Link to="/">
               <RiArrowLeftLine data-icon="inline-start" />
-              Circle Back Home
+              Circle back home
             </Link>
           </Button>
           <Button
             variant="outline"
             onClick={() => window.location.reload()}
-            className="border-white/20 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:text-white font-bold uppercase tracking-widest text-xs px-8 gap-2 cursor-pointer"
+            className="border-white/20 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:text-white font-medium text-xs px-8 gap-2 cursor-pointer"
           >
             <RiRefreshLine data-icon="inline-start" />
-            Try Again
+            Try again
           </Button>
         </div>
       </div>
 
       {/* Bottom strip */}
-      <p className="absolute bottom-5 left-1/2 -translate-x-1/2 font-label text-[10px] text-white/25 uppercase tracking-[0.3em] select-none whitespace-nowrap">
+      <p className="absolute bottom-5 left-1/2 -translate-x-1/2 font-label text-xs text-white/25 select-none whitespace-nowrap">
         ZanziRocks · Stone Town, Zanzibar, Tanzania
       </p>
     </div>

@@ -157,7 +157,7 @@ function Dot({ active, onClick }: { active: boolean; onClick: () => void }) {
       onClick={onClick}
       aria-label="Go to slide"
       className={cn(
-        "rounded-full bg-white/40 hover:bg-white/70 transition-all duration-300",
+        "rounded-full bg-white/40 hover:bg-white/70 transition-[color,background-color,border-color,opacity,transform] duration-300",
         active ? "w-6 h-1.5 bg-primary hover:bg-primary" : "size-1.5",
       )}
     />
@@ -189,11 +189,11 @@ export default function PillarsSection() {
       <div className="text-center mb-16">
         <Badge
           variant="outline"
-          className="border-primary/40 text-primary font-label uppercase tracking-widest text-xs mb-6"
+          className="border-primary/40 text-primary font-label text-xs mb-6"
         >
-          The Pillars of Experience
+          The pillars of experience
         </Badge>
-        <h2 className="font-headline text-5xl">Choose Your Horizon</h2>
+        <h2 className="font-headline text-5xl">Choose your horizon</h2>
       </div>
 
       {/* Carousel */}
@@ -223,7 +223,7 @@ export default function PillarsSection() {
                 <div className="absolute inset-0 flex flex-col justify-end px-8 md:px-16 pb-28 md:pb-32 max-w-3xl">
                   <Badge
                     variant="outline"
-                    className="w-fit border-primary/50 text-primary font-label uppercase tracking-[0.25em] text-[10px] mb-5"
+                    className="w-fit border-primary/50 text-primary font-label text-xs mb-5"
                   >
                     {TYPE_LABELS[dest.type]}
                   </Badge>
@@ -232,7 +232,7 @@ export default function PillarsSection() {
                     {dest.heroTag}
                   </h3>
 
-                  <p className="text-white/70 text-sm md:text-base font-light leading-relaxed mb-6 max-w-lg">
+                  <p className="text-white/70 text-sm md:text-base font-normal leading-relaxed mb-6 max-w-lg">
                     {dest.description}
                   </p>
 
@@ -241,7 +241,7 @@ export default function PillarsSection() {
                     {dest.highlights.map((h, i) => (
                       <li
                         key={i}
-                        className="flex items-center gap-2.5 text-[11px] text-white/60 uppercase tracking-widest font-label font-bold"
+                        className="flex items-center gap-2.5 text-[13px] text-white/60 font-label font-medium"
                       >
                         <span className="size-1.5 rounded-full bg-primary shrink-0" />
                         {h}
@@ -251,7 +251,7 @@ export default function PillarsSection() {
 
                   <Button
                     asChild
-                    className="w-fit bg-primary text-on-primary hover:bg-primary-container font-bold uppercase tracking-widest text-xs px-8 gap-2"
+                    className="w-fit bg-primary text-on-primary hover:bg-primary-container font-medium text-xs px-8 gap-2"
                   >
                     <Link to={dest.href}>
                       Explore {dest.name}
@@ -266,7 +266,7 @@ export default function PillarsSection() {
           {/* Bottom navigation bar */}
           <div className="absolute bottom-0 inset-x-0 flex items-center justify-between px-8 md:px-16 py-6 z-10">
             {/* Slide counter */}
-            <span className="font-label text-[11px] text-white/40 tracking-[0.35em] uppercase font-bold tabular-nums select-none">
+            <span className="font-label text-[13px] text-white/40 font-medium tabular-nums select-none">
               {String(current + 1).padStart(2, "0")}
               <span className="mx-2 text-white/20">/</span>
               {String(count).padStart(2, "0")}

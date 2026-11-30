@@ -16,7 +16,7 @@ type DeparturePackage = {
 const PACKAGES: DeparturePackage[] = [
   {
     slug: "nyerere-fly-in-safari-3-days",
-    badge: "Most Popular",
+    badge: "Most popular",
     title: "Nyerere Fly-In Safari",
     duration: "3 Days / 2 Nights",
     price: "From $620",
@@ -26,7 +26,7 @@ const PACKAGES: DeparturePackage[] = [
   },
   {
     slug: "serengeti-ngorongoro-safari-3-days",
-    badge: "Top Rated",
+    badge: "Top rated",
     title: "Serengeti & Ngorongoro",
     duration: "3 Days / 2 Nights",
     price: "From $1,589",
@@ -36,8 +36,8 @@ const PACKAGES: DeparturePackage[] = [
   },
   {
     slug: "mafia-island-whale-shark-adventure-day-trip",
-    badge: "Bucket List",
-    title: "Mafia Whale Shark Day Trip",
+    badge: "Bucket list",
+    title: "Mafia whale shark day trip",
     duration: "Day Trip",
     price: "From $550",
     image:
@@ -66,18 +66,18 @@ function PackageCard({ pkg }: { pkg: DeparturePackage }) {
       <img
         alt={pkg.title}
         src={pkg.image}
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 ease-out"
         loading="lazy"
       />
       {/* Gradients */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
       {/* Badge */}
       <Badge
         variant="secondary"
-        className="absolute top-4 left-4 font-label uppercase tracking-widest text-[9px] shadow-md"
+        className="absolute top-4 left-4 font-label text-xs shadow-md"
       >
         {pkg.badge}
       </Badge>
@@ -86,7 +86,7 @@ function PackageCard({ pkg }: { pkg: DeparturePackage }) {
       <div className="absolute inset-x-0 bottom-0 p-5 flex flex-col gap-2">
         <div className="flex items-center gap-1.5">
           <RiTimeLine className="size-3 text-primary shrink-0" />
-          <span className="font-label text-[9px] uppercase tracking-widest text-white/45">
+          <span className="font-label text-xs text-white/45">
             {pkg.duration}
           </span>
         </div>
@@ -95,18 +95,18 @@ function PackageCard({ pkg }: { pkg: DeparturePackage }) {
           {pkg.title}
         </h3>
 
-        <p className="flex items-center gap-1.5 text-white/45 text-[11px] font-light">
+        <p className="flex items-center gap-1.5 text-white/45 text-[13px] font-normal">
           <span className="size-1 rounded-full bg-primary shrink-0" />
           {pkg.highlight}
         </p>
 
         <div className="flex items-center justify-between border-t border-white/10 pt-3 mt-1">
-          <span className="font-label text-primary font-bold text-sm tracking-wider">
+          <span className="font-label text-primary font-medium text-sm">
             {pkg.price}
           </span>
-          <span className="flex items-center gap-1.5 font-label text-[9px] uppercase tracking-widest text-white/35 group-hover:text-primary font-bold transition-colors duration-300">
-            Book Now
-            <RiArrowRightLine className="size-3 transition-transform duration-300 group-hover:translate-x-0.5" />
+          <span className="flex items-center gap-1.5 font-label text-xs text-white/35 group-hover:text-primary font-medium transition-colors duration-300">
+            Book now
+            <RiArrowRightLine className="size-3 transition-transform duration-300" />
           </span>
         </div>
       </div>
@@ -122,22 +122,22 @@ export default function ZanzibarPackagesSection() {
         <div>
           <Badge
             variant="outline"
-            className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-4"
+            className="border-primary/40 text-primary font-label text-xs mb-4"
           >
-            Departing From Here
+            Departing from here
           </Badge>
           <h2 className="font-headline text-4xl md:text-5xl leading-tight">
             Adventures That{" "}
-            <span className="italic text-primary">Start Here.</span>
+            <span className="text-primary">Start here.</span>
           </h2>
         </div>
         <Button
           asChild
           variant="outline"
-          className="border-primary/40 text-primary hover:bg-primary/10 hover:text-primary tracking-widest text-xs font-bold uppercase shrink-0 gap-2"
+          className="border-primary/40 text-primary hover:bg-primary/10 hover:text-primary text-xs font-medium shrink-0 gap-2"
         >
           <Link to="/packages">
-            View All Packages
+            View all packages
             <RiArrowRightLine />
           </Link>
         </Button>

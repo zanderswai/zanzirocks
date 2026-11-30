@@ -8,9 +8,9 @@ import { RiArrowLeftLine, RiArrowRightLine, RiLeafLine, RiMapPinLine, RiCameraLi
 
 const TOPICS = [
   { icon: RiLeafLine, label: "Wildlife & Migration", desc: "The Serengeti's rhythms — month by month, species by species." },
-  { icon: RiMapPinLine, label: "Route Guides", desc: "How to sequence Tanzania's parks for maximum impact." },
-  { icon: RiCameraLine, label: "Field Notes", desc: "Unfiltered accounts from our guides and guests in the field." },
-  { icon: RiCompassLine, label: "Planning Advice", desc: "When to go, what to pack, and what nobody tells you beforehand." },
+  { icon: RiMapPinLine, label: "Route guides", desc: "How to sequence Tanzania's parks for maximum impact." },
+  { icon: RiCameraLine, label: "Field notes", desc: "Unfiltered accounts from our guides and guests in the field." },
+  { icon: RiCompassLine, label: "Planning advice", desc: "When to go, what to pack, and what nobody tells you beforehand." },
 ];
 
 export default function BlogPage() {
@@ -30,7 +30,7 @@ export default function BlogPage() {
         <div className="pt-12 pb-4">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 font-label text-[10px] uppercase tracking-widest text-on-surface-variant/40 hover:text-primary transition-colors"
+            className="inline-flex items-center gap-2 font-label text-xs text-on-surface-variant/40 hover:text-primary transition-colors"
           >
             <RiArrowLeftLine className="size-3" />
             Back to ZanziRocks
@@ -43,15 +43,15 @@ export default function BlogPage() {
             <div>
               <Badge
                 variant="outline"
-                className="border-primary/40 text-primary font-label uppercase tracking-widest text-[10px] mb-6"
+                className="border-primary/40 text-primary font-label text-xs mb-6"
               >
                 The Journal
               </Badge>
               <h1 className="font-headline text-5xl md:text-6xl lg:text-7xl leading-none mb-6">
                 Stories from{" "}
-                <span className="italic text-primary">the wild.</span>
+                <span className="text-primary">the wild.</span>
               </h1>
-              <p className="text-on-surface-variant font-light text-base leading-relaxed max-w-sm mb-8">
+              <p className="text-on-surface-variant font-normal text-base leading-relaxed max-w-sm mb-8">
                 Field notes, migration calendars, route guides, and honest
                 travel advice — written by people who spend their lives in these
                 parks. Coming soon.
@@ -60,8 +60,8 @@ export default function BlogPage() {
               {/* Email capture */}
               {submitted ? (
                 <div className="flex items-center gap-3 rounded-xl border border-primary/20 bg-primary/5 px-5 py-4 max-w-sm">
-                  <span className="size-2 rounded-full bg-primary animate-pulse shrink-0" />
-                  <p className="font-label text-[10px] uppercase tracking-widest text-primary">
+                  <span className="size-2 rounded-full bg-primary shrink-0" />
+                  <p className="font-label text-xs text-primary">
                     You're on the list — we'll let you know.
                   </p>
                 </div>
@@ -76,13 +76,13 @@ export default function BlogPage() {
                   />
                   <Button
                     type="submit"
-                    className="bg-primary text-on-primary hover:bg-primary/90 font-bold uppercase tracking-widest text-[10px] px-5 shrink-0 gap-1.5"
+                    className="bg-primary text-on-primary hover:bg-primary/90 font-medium text-xs px-5 shrink-0 gap-1.5"
                   >
                     Notify Me <RiArrowRightLine className="size-3" />
                   </Button>
                 </form>
               )}
-              <p className="mt-3 font-label text-[9px] uppercase tracking-widest text-on-surface-variant/30">
+              <p className="mt-3 font-label text-xs text-on-surface-variant/30">
                 No spam. One email when we launch.
               </p>
             </div>
@@ -97,17 +97,17 @@ export default function BlogPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                 <div className="relative z-10">
-                  <p className="font-label text-[9px] uppercase tracking-widest text-white/40 mb-1">Coming Soon</p>
+                  <p className="font-label text-xs text-white/40 mb-1">Coming soon</p>
                   <p className="font-headline text-white text-xl leading-tight">
                     The Great Migration:<br />
-                    <span className="italic text-primary">A Month-by-Month Guide</span>
+                    <span className="text-primary">A month-by-month guide</span>
                   </p>
                 </div>
               </div>
               <div className="rounded-2xl bg-surface-container border border-outline-variant/10 flex items-center px-6 gap-4">
                 <span className="font-headline text-5xl text-primary/20">01</span>
                 <div>
-                  <p className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/40 mb-0.5">First issue</p>
+                  <p className="font-label text-xs text-on-surface-variant/40 mb-0.5">First issue</p>
                   <p className="font-headline text-lg text-on-surface leading-tight">
                     Where to be in July
                   </p>
@@ -120,12 +120,12 @@ export default function BlogPage() {
         {/* Topics preview */}
         <section className="py-20 md:py-24">
           <div className="mb-12">
-            <p className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/40 mb-3">
+            <p className="font-label text-xs text-on-surface-variant/40 mb-3">
               What's coming
             </p>
             <h2 className="font-headline text-3xl md:text-4xl leading-tight">
               Intelligent writing about{" "}
-              <span className="italic text-primary">East Africa.</span>
+              <span className="text-primary">East Africa.</span>
             </h2>
           </div>
 
@@ -139,10 +139,10 @@ export default function BlogPage() {
                 >
                   <Icon className="size-5 text-primary/60" />
                   <div>
-                    <p className="font-label text-[10px] uppercase tracking-widest text-on-surface mb-2">
+                    <p className="font-label text-xs text-on-surface mb-2">
                       {topic.label}
                     </p>
-                    <p className="text-on-surface-variant text-xs font-light leading-relaxed">
+                    <p className="text-on-surface-variant text-xs font-normal leading-relaxed">
                       {topic.desc}
                     </p>
                   </div>
@@ -156,21 +156,21 @@ export default function BlogPage() {
           {/* Bottom CTA */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div>
-              <p className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/40 mb-2">
+              <p className="font-label text-xs text-on-surface-variant/40 mb-2">
                 While you wait
               </p>
               <p className="font-headline text-2xl md:text-3xl leading-tight">
                 Ready to experience it{" "}
-                <span className="italic text-primary">yourself?</span>
+                <span className="text-primary">yourself?</span>
               </p>
             </div>
             <div className="flex gap-3 shrink-0">
-              <Button asChild variant="outline" className="border-outline-variant/20 font-label uppercase tracking-widest text-[10px] gap-2">
+              <Button asChild variant="outline" className="border-outline-variant/20 font-label text-xs gap-2">
                 <Link to="/destinations">
-                  Explore Destinations
+                  Explore destinations
                 </Link>
               </Button>
-              <Button asChild className="bg-primary text-on-primary hover:bg-primary/90 font-bold uppercase tracking-widest text-[10px] px-6 gap-2">
+              <Button asChild className="bg-primary text-on-primary hover:bg-primary/90 font-medium text-xs px-6 gap-2">
                 <Link to="/contact">
                   Plan My Trip <RiArrowRightLine className="size-3" />
                 </Link>

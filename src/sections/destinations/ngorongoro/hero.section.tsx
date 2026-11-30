@@ -19,7 +19,7 @@ export default function NgorongoroHeroSection() {
       </div>
 
       {/* Breadcrumb — left */}
-      <div className="absolute top-8 left-8 md:left-16 flex items-center gap-2 font-label text-[10px] uppercase tracking-widest text-white/35 z-10">
+      <div className="absolute top-8 left-8 md:left-16 flex items-center gap-2 font-label text-xs text-white/35 z-10">
         <Link to="/" className="hover:text-white/60 transition-colors">Home</Link>
         <span className="text-white/20">/</span>
         <Link to="/destinations" className="hover:text-white/60 transition-colors">Destinations</Link>
@@ -31,17 +31,17 @@ export default function NgorongoroHeroSection() {
       <div className="relative z-10 text-right px-8 md:px-16 pb-20 max-w-3xl">
         <Badge
           variant="outline"
-          className="border-primary/40 text-primary font-label uppercase tracking-[0.3em] text-[10px] mb-5 ml-auto"
+          className="border-primary/40 text-primary font-label text-xs mb-5 ml-auto"
         >
           Northern Circuit · UNESCO World Heritage
         </Badge>
 
-        <h1 className="font-headline text-6xl md:text-8xl text-white leading-none mb-5 tracking-tight text-shadow-hero">
+        <h1 className="font-headline text-6xl md:text-7xl text-white leading-none mb-5 tracking-tight text-shadow-hero">
           The World's Largest <br />
-          <span className="italic text-primary">Intact Caldera.</span>
+          <span className="text-primary">Intact caldera.</span>
         </h1>
 
-        <p className="text-white/55 text-base font-light mb-10 leading-relaxed max-w-lg ml-auto">
+        <p className="text-white/55 text-base font-normal mb-10 leading-relaxed max-w-lg ml-auto">
           One hundred square miles. Six hundred metres deep. A permanent
           community of lions, elephants, rhinos, and flamingos that never
           needs to migrate — because everything they need is already inside.
@@ -50,19 +50,19 @@ export default function NgorongoroHeroSection() {
         <div className="flex flex-wrap justify-end gap-3">
           <Button
             asChild
-            className="bg-primary text-on-primary hover:bg-primary-container font-bold uppercase tracking-widest text-xs px-8 gap-2"
+            className="bg-primary text-on-primary hover:bg-primary-container font-medium text-xs px-8 gap-2"
           >
             <Link to="/packages/serengeti-ngorongoro-safari-3-days">
-              See Packages
+              See packages
               <RiArrowRightLine data-icon="inline-end" />
             </Link>
           </Button>
           <Button
             asChild
             variant="outline"
-            className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white backdrop-blur-sm font-label uppercase tracking-widest text-xs px-8"
+            className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white backdrop-blur-sm font-label text-xs px-8"
           >
-            <Link to="/contact">Plan My Trip</Link>
+            <Link to="/contact">Plan my trip</Link>
           </Button>
         </div>
       </div>

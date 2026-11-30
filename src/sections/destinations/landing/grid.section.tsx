@@ -28,7 +28,7 @@ const DESTINATIONS: Destination[] = [
     type: "Island",
     region: "Indian Ocean",
     bestTime: "Jun – Oct",
-    tag: "Your Base Camp",
+    tag: "Your base camp",
     image: "https://images.unsplash.com/photo-1644968519459-884c0c8b47d4?q=80&w=1600&auto=format&fit=crop",
     imageAlt: "Zanzibar pristine beach with turquoise water",
     facts: ["UNESCO Stone Town — 1,000 years of history", "Coral reef snorkelling & diving", "30-min flight to mainland safari parks"],
@@ -42,7 +42,7 @@ const DESTINATIONS: Destination[] = [
     type: "National Park",
     region: "Northern Circuit",
     bestTime: "Jul – Sep",
-    tag: "Bucket List",
+    tag: "Bucket list",
     image: "https://images.unsplash.com/photo-1721840432289-d0041522103d?q=80&w=1200&auto=format&fit=crop",
     imageAlt: "Wildebeest herd in the Serengeti at golden hour",
     facts: ["World's greatest wildlife spectacle", "Mara River crossings Jul–Sep", "Year-round big cat sightings"],
@@ -56,7 +56,7 @@ const DESTINATIONS: Destination[] = [
     type: "National Park",
     region: "Southern Tanzania",
     bestTime: "Jun – Oct",
-    tag: "Off The Beaten Path",
+    tag: "Off the beaten path",
     image: "https://images.unsplash.com/photo-1695367255234-2cb7fbc6425b?q=80&w=1000&auto=format&fit=crop",
     imageAlt: "Rufiji River boat safari through Nyerere National Park",
     facts: ["30,893 km² — twice the size of Denmark", "Rufiji River boat safaris", "Largest wild dog population in Africa"],
@@ -67,10 +67,10 @@ const DESTINATIONS: Destination[] = [
     slug: "destinations/ngorongoro",
     name: "Ngorongoro",
     tagline: "The world's largest intact volcanic caldera.",
-    type: "UNESCO Heritage Site",
+    type: "UNESCO heritage site",
     region: "Northern Circuit",
     bestTime: "Year-round",
-    tag: "World Famous",
+    tag: "World famous",
     image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=1000&auto=format&fit=crop",
     imageAlt: "Ngorongoro Crater panorama with wildlife on the crater floor",
     facts: ["260 km² enclosed ecosystem", "~25,000 large animals on the crater floor", "One of Africa's last wild black rhino"],
@@ -84,7 +84,7 @@ const DESTINATIONS: Destination[] = [
     type: "National Park",
     region: "Northern Circuit",
     bestTime: "Jun – Oct",
-    tag: "Hidden Gem",
+    tag: "Hidden gem",
     image: "https://images.unsplash.com/photo-1565639828644-ff8e088ebfa8?q=80&w=1000&auto=format&fit=crop",
     imageAlt: "Elephant herd under ancient baobab trees in Tarangire",
     facts: ["Highest elephant density in East Africa", "1,000-year-old baobab forests", "550+ bird species"],
@@ -98,7 +98,7 @@ const DESTINATIONS: Destination[] = [
     type: "Marine Park",
     region: "Indian Ocean",
     bestTime: "Oct – Feb",
-    tag: "Bucket List",
+    tag: "Bucket list",
     image: "https://plus.unsplash.com/premium_photo-1670349272577-58ee4aad079b?q=80&w=1600&auto=format&fit=crop",
     imageAlt: "Whale shark swimming in crystal clear Indian Ocean water off Mafia Island",
     facts: ["Swim with 10m whale sharks", "Pristine coral reefs & snorkelling", "Chumbe Island day trip option"],
@@ -130,7 +130,7 @@ function DestinationCard({ dest, size }: { dest: Destination; size: CardSize }) 
       <img
         src={dest.image}
         alt={dest.imageAlt}
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 ease-out"
         loading="lazy"
       />
 
@@ -142,11 +142,11 @@ function DestinationCard({ dest, size }: { dest: Destination; size: CardSize }) 
       <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
         <Badge
           variant="secondary"
-          className="font-label uppercase tracking-widest text-[8px] bg-black/40 backdrop-blur-sm border-white/10 text-white/70"
+          className="font-label text-xs bg-black/40 backdrop-blur-sm border-white/10 text-white/70"
         >
           {dest.type}
         </Badge>
-        <span className="font-label text-[8px] uppercase tracking-widest text-primary/80 bg-black/30 backdrop-blur-sm border border-primary/20 rounded-full px-2 py-0.5">
+        <span className="font-label text-xs text-primary/80 bg-black/30 backdrop-blur-sm border border-primary/20 rounded-full px-2 py-0.5">
           {dest.tag}
         </span>
       </div>
@@ -154,9 +154,9 @@ function DestinationCard({ dest, size }: { dest: Destination; size: CardSize }) 
       {/* Bottom content — always visible */}
       <div className="absolute inset-x-0 bottom-0 p-5 md:p-6 flex flex-col gap-2">
         <div className="flex items-center gap-2 mb-0.5">
-          <span className="font-label text-[8px] uppercase tracking-widest text-white/40">{dest.region}</span>
+          <span className="font-label text-xs text-white/40">{dest.region}</span>
           <span className="text-white/20">·</span>
-          <span className="font-label text-[8px] uppercase tracking-widest text-white/40">{dest.bestTime}</span>
+          <span className="font-label text-xs text-white/40">{dest.bestTime}</span>
         </div>
 
         <h2
@@ -169,15 +169,15 @@ function DestinationCard({ dest, size }: { dest: Destination; size: CardSize }) 
         </h2>
 
         {/* Hover reveal */}
-        <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-500 ease-out">
+        <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-[color,background-color,border-color,opacity,transform] duration-300 ease-out">
           <div className="overflow-hidden">
-            <p className="text-white/60 text-xs font-light leading-relaxed pt-2 pb-3 max-w-sm">
+            <p className="text-white/60 text-xs font-normal leading-relaxed pt-2 pb-3 max-w-sm">
               {dest.tagline}
             </p>
             <ul className="flex flex-col gap-1.5 mb-4">
               {dest.facts.map((fact, i) => (
-                <li key={i} className="flex items-start gap-2 text-[11px] text-white/55 font-light">
-                  <span className="mt-[3px] size-1.5 rounded-full bg-primary shrink-0" />
+                <li key={i} className="flex items-start gap-2 text-[13px] text-white/55 font-normal">
+                  <span className="mt-1 size-1.5 rounded-full bg-primary shrink-0" />
                   {fact}
                 </li>
               ))}
@@ -186,10 +186,10 @@ function DestinationCard({ dest, size }: { dest: Destination; size: CardSize }) 
         </div>
 
         <div className="flex items-center justify-between border-t border-white/10 pt-3">
-          <span className="font-label text-[8px] uppercase tracking-widest text-white/30">
+          <span className="font-label text-xs text-white/30">
             Explore destination
           </span>
-          <span className="flex items-center gap-1 font-label text-[8px] uppercase tracking-widest text-white/30 group-hover:text-primary transition-colors duration-300 font-bold">
+          <span className="flex items-center gap-1 font-label text-xs text-white/30 group-hover:text-primary transition-colors duration-300 font-medium">
             View <RiArrowRightLine className="size-3" />
           </span>
         </div>
@@ -213,36 +213,36 @@ function MafiaWideCard({ dest }: { dest: Destination }) {
             <div className="flex items-center gap-2">
               <Badge
                 variant="secondary"
-                className="font-label uppercase tracking-widest text-[8px]"
+                className="font-label text-xs"
               >
                 {dest.type}
               </Badge>
-              <span className="font-label text-[8px] uppercase tracking-widest text-primary/70 border border-primary/20 rounded-full px-2 py-0.5">
+              <span className="font-label text-xs text-primary/70 border border-primary/20 rounded-full px-2 py-0.5">
                 {dest.tag}
               </span>
             </div>
 
             <div>
-              <p className="font-label text-[8px] uppercase tracking-widest text-on-surface-variant/40 mb-1">
+              <p className="font-label text-xs text-on-surface-variant/40 mb-1">
                 {dest.region} · {dest.bestTime}
               </p>
               <h2 className="font-headline text-4xl text-on-surface leading-none">{dest.name}</h2>
             </div>
 
-            <p className="text-on-surface-variant text-xs font-light leading-relaxed max-w-xs">
+            <p className="text-on-surface-variant text-xs font-normal leading-relaxed max-w-xs">
               {dest.tagline}
             </p>
           </div>
 
           <div className="flex items-center gap-3">
             <Button
-              className="bg-primary text-on-primary hover:bg-primary-container font-bold uppercase tracking-widest text-[10px] px-5 h-8 gap-1.5 group-hover:gap-2.5 transition-all"
+              className="bg-primary text-on-primary hover:bg-primary-container font-medium text-xs px-5 h-8 gap-1.5 group-hover:gap-2.5 transition-[color,background-color,border-color,opacity,transform]"
             >
               Explore <RiArrowRightLine className="size-3" />
             </Button>
             <ul className="hidden sm:flex flex-col gap-1">
               {dest.facts.slice(0, 2).map((fact, i) => (
-                <li key={i} className="flex items-center gap-1.5 text-[10px] text-on-surface-variant/50 font-light">
+                <li key={i} className="flex items-center gap-1.5 text-xs text-on-surface-variant/50 font-normal">
                   <span className="size-1 rounded-full bg-primary/60 shrink-0" />
                   {fact}
                 </li>
@@ -256,7 +256,7 @@ function MafiaWideCard({ dest }: { dest: Destination }) {
           <img
             src={dest.image}
             alt={dest.imageAlt}
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 ease-out"
             loading="lazy"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-surface-container/80 via-transparent to-transparent" />
@@ -292,16 +292,16 @@ export default function DestinationsGridSection() {
       {/* CTA strip */}
       <div className="mt-16 rounded-2xl border border-outline-variant/10 bg-surface-container p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
-          <p className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant/40 mb-2">Not sure where to start?</p>
+          <p className="font-label text-xs text-on-surface-variant/40 mb-2">Not sure where to start?</p>
           <h3 className="font-headline text-3xl md:text-4xl leading-tight">
             Let us build your{" "}
-            <span className="italic text-primary">perfect itinerary.</span>
+            <span className="text-primary">perfect itinerary.</span>
           </h3>
         </div>
         <div className="flex flex-wrap gap-3 shrink-0">
           <Button
             asChild
-            className="bg-primary text-on-primary hover:bg-primary-container font-bold uppercase tracking-widest text-xs px-8 gap-2"
+            className="bg-primary text-on-primary hover:bg-primary-container font-medium text-xs px-8 gap-2"
           >
             <Link to="/contact">
               Plan My Trip <RiArrowRightLine />
@@ -310,9 +310,9 @@ export default function DestinationsGridSection() {
           <Button
             asChild
             variant="outline"
-            className="border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label uppercase tracking-widest text-xs px-8"
+            className="border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-xs px-8"
           >
-            <Link to="/packages">Browse Packages</Link>
+            <Link to="/packages">Browse packages</Link>
           </Button>
         </div>
       </div>
