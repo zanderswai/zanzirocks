@@ -221,7 +221,7 @@ function MenuOverlay({
       {/* The route hairline the menu opens from */}
       <div aria-hidden className="menu-line fixed left-0 right-0 top-1/2 h-px bg-primary z-10" />
 
-      <div className="menu-inner min-h-full max-w-6xl mx-auto px-6 md:px-8 pt-24 md:pt-28 pb-10 flex flex-col">
+      <div className="menu-inner min-h-full max-w-[1440px] mx-auto px-6 md:px-8 lg:px-12 pt-24 md:pt-28 pb-10 flex flex-col">
         <button
           type="button"
           onClick={onSearch}
@@ -494,7 +494,7 @@ export default function Navbar() {
 
   return (
     <>
-      <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-5xl">
+      <div className="fixed top-4 inset-x-0 z-50 max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12">
         <nav
           data-hidden={hidden}
           className={cn(

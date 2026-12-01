@@ -186,125 +186,135 @@ export default function PillarsSection() {
 
   return (
     <section className="py-20 md:py-28">
-      {/* Heading */}
-      <div className="mb-10 md:mb-12 max-w-2xl">
-        <h2 className="font-headline leading-tight tracking-[-0.02em] text-4xl md:text-5xl">
-          Choose your{" "}
-<span className="italic text-primary">horizon</span>
-        </h2>
-        <p className="mt-4 text-base text-on-surface-variant">
-          Four northern parks, one wild southern one, and two islands in the Indian Ocean.
-        </p>
+      <div className="max-w-6xl mx-auto px-6 md:px-8">
+        {/* Heading */}
+        <div className="mb-10 md:mb-12 max-w-2xl">
+          <h2 className="font-headline leading-tight tracking-[-0.02em] text-4xl md:text-5xl">
+            Choose your <span className="italic text-primary">horizon</span>
+          </h2>
+          <p className="mt-4 text-base text-on-surface-variant">
+            Four northern parks, one wild southern one, and two islands in the
+            Indian Ocean.
+          </p>
+        </div>
       </div>
+      <div className="max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12">
+        {/* Carousel */}
+        <div className="relative rounded-2xl overflow-hidden">
+          <Carousel setApi={setApi} opts={{ loop: true }} className="w-full">
+            {/* -ml-0 / pl-0 strip the default gutters for full-bleed slides */}
+            <CarouselContent className={cn(SLIDE_H, "-ml-0")}>
+              {destinations.map((dest, i) => (
+                <CarouselItem
+                  key={dest.id}
+                  className="pl-0 relative h-full"
+                  aria-label={`Slide ${i + 1}: ${dest.name}`}
+                >
+                  {/* Background image */}
+                  <img
+                    alt={dest.name}
+                    src={dest.image}
+                    className="absolute inset-0 w-full h-full object-cover"
+                    loading={i === 0 ? "eager" : "lazy"}
+                  />
 
-      {/* Carousel */}
-      <div className="relative rounded-2xl overflow-hidden">
-        <Carousel setApi={setApi} opts={{ loop: true }} className="w-full">
-          {/* -ml-0 / pl-0 strip the default gutters for full-bleed slides */}
-          <CarouselContent className={cn(SLIDE_H, "-ml-0")}>
-            {destinations.map((dest, i) => (
-              <CarouselItem
-                key={dest.id}
-                className="pl-0 relative h-full"
-                aria-label={`Slide ${i + 1}: ${dest.name}`}
-              >
-                {/* Background image */}
-                <img
-                  alt={dest.name}
-                  src={dest.image}
-                  className="absolute inset-0 w-full h-full object-cover"
-                  loading={i === 0 ? "eager" : "lazy"}
-                />
+                  {/* Gradient overlays */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/20 to-transparent" />
 
-                {/* Gradient overlays */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10" />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/20 to-transparent" />
+                  {/* Slide content */}
+                  <div className="absolute inset-0 flex flex-col justify-end px-8 md:px-16 pb-28 md:pb-32 max-w-3xl">
+                    <p className="font-mono text-xs text-white/70 mb-4">
+                      {TYPE_LABELS[dest.type]} ·{" "}
+                      {formatCoords(
+                        PLACE_COORDS[
+                          dest.id === "mafia-island" ? "mafia" : dest.id
+                        ] ?? [0, 0],
+                      )}
+                    </p>
 
-                {/* Slide content */}
-                <div className="absolute inset-0 flex flex-col justify-end px-8 md:px-16 pb-28 md:pb-32 max-w-3xl">
-                  <p className="font-mono text-xs text-white/70 mb-4">
-                    {TYPE_LABELS[dest.type]} · {formatCoords(PLACE_COORDS[dest.id === "mafia-island" ? "mafia" : dest.id] ?? [0, 0])}
-                  </p>
+                    <h3 className="font-headline text-4xl md:text-6xl text-white leading-[1.05] tracking-[-0.02em]">
+                      {dest.name}
+                    </h3>
+                    <p className="mt-2 mb-5 font-headline text-xl md:text-2xl text-white/80">
+                      {dest.heroTag}
+                    </p>
 
-                  <h3 className="font-headline text-4xl md:text-6xl text-white leading-[1.05] tracking-[-0.02em]">
-                    {dest.name}
-                  </h3>
-                  <p className="mt-2 mb-5 font-headline text-xl md:text-2xl text-white/80">{dest.heroTag}</p>
+                    <p className="text-white/70 text-sm md:text-base font-normal leading-relaxed mb-6 max-w-lg">
+                      {dest.description}
+                    </p>
 
-                  <p className="text-white/70 text-sm md:text-base font-normal leading-relaxed mb-6 max-w-lg">
-                    {dest.description}
-                  </p>
+                    {/* Highlights */}
+                    <ul className="flex flex-col gap-2 mb-8">
+                      {dest.highlights.map((h, i) => (
+                        <li
+                          key={i}
+                          className="flex items-center gap-2.5 text-sm text-white/70"
+                        >
+                          <span className="size-1 rounded-full bg-white/50 shrink-0" />
+                          {h}
+                        </li>
+                      ))}
+                    </ul>
 
-                  {/* Highlights */}
-                  <ul className="flex flex-col gap-2 mb-8">
-                    {dest.highlights.map((h, i) => (
-                      <li
-                        key={i}
-                        className="flex items-center gap-2.5 text-sm text-white/70"
-                      >
-                        <span className="size-1 rounded-full bg-white/50 shrink-0" />
-                        {h}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <Button
-                    asChild
-                    className="w-fit h-10 px-4 rounded-lg bg-primary text-on-primary hover:bg-primary-fixed text-sm font-medium gap-2 transition-colors"
-                  >
-                    <Link to={dest.href}>
-                      Explore {dest.name}
-                      <RiArrowRightSLine data-icon="inline-end" />
-                    </Link>
-                  </Button>
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-
-          {/* Bottom navigation bar */}
-          <div className="absolute bottom-0 inset-x-0 flex items-center justify-between px-8 md:px-16 py-6 z-10">
-            {/* Slide counter */}
-            <span className="font-mono text-xs text-white/60 tabular-nums select-none">
-              {String(current + 1).padStart(2, "0")}
-              <span className="mx-2 text-white/20">/</span>
-              {String(count).padStart(2, "0")}
-            </span>
-
-            {/* Dot indicators */}
-            <div className="flex items-center gap-2">
-              {destinations.map((_, i) => (
-                <Dot
-                  key={i}
-                  active={i === current}
-                  onClick={() => api?.scrollTo(i)}
-                />
+                    <Button
+                      asChild
+                      className="w-fit h-10 px-4 rounded-lg bg-primary text-on-primary hover:bg-primary-fixed text-sm font-medium gap-2 transition-colors"
+                    >
+                      <Link to={dest.href}>
+                        Explore {dest.name}
+                        <RiArrowRightSLine data-icon="inline-end" />
+                      </Link>
+                    </Button>
+                  </div>
+                </CarouselItem>
               ))}
-            </div>
+            </CarouselContent>
 
-            {/* Prev / Next */}
-            <div className="flex gap-2">
-              <Button
-                variant="outline"
-                size="icon-sm"
-                onClick={() => api?.scrollPrev()}
-                className="rounded-lg border-white/20 bg-black/30 text-white hover:bg-black/50 hover:text-white"
-                aria-label="Previous destination"
-              >
-                <RiArrowLeftLine />
-              </Button>
-              <Button
-                variant="outline"
-                size="icon-sm"
-                onClick={() => api?.scrollNext()}
-                className="rounded-lg border-white/20 bg-black/30 text-white hover:bg-black/50 hover:text-white"
-                aria-label="Next destination"
-              >
-                <RiArrowRightLine />
-              </Button>
+            {/* Bottom navigation bar */}
+            <div className="absolute bottom-0 inset-x-0 flex items-center justify-between px-8 md:px-16 py-6 z-10">
+              {/* Slide counter */}
+              <span className="font-mono text-xs text-white/60 tabular-nums select-none">
+                {String(current + 1).padStart(2, "0")}
+                <span className="mx-2 text-white/20">/</span>
+                {String(count).padStart(2, "0")}
+              </span>
+
+              {/* Dot indicators */}
+              <div className="flex items-center gap-2">
+                {destinations.map((_, i) => (
+                  <Dot
+                    key={i}
+                    active={i === current}
+                    onClick={() => api?.scrollTo(i)}
+                  />
+                ))}
+              </div>
+
+              {/* Prev / Next */}
+              <div className="flex gap-2">
+                <Button
+                  variant="outline"
+                  size="icon-sm"
+                  onClick={() => api?.scrollPrev()}
+                  className="rounded-lg border-white/20 bg-black/30 text-white hover:bg-black/50 hover:text-white"
+                  aria-label="Previous destination"
+                >
+                  <RiArrowLeftLine />
+                </Button>
+                <Button
+                  variant="outline"
+                  size="icon-sm"
+                  onClick={() => api?.scrollNext()}
+                  className="rounded-lg border-white/20 bg-black/30 text-white hover:bg-black/50 hover:text-white"
+                  aria-label="Next destination"
+                >
+                  <RiArrowRightLine />
+                </Button>
+              </div>
             </div>
-          </div>
-        </Carousel>
+          </Carousel>
+        </div>
       </div>
     </section>
   );

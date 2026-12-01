@@ -202,68 +202,71 @@ export default function GeographySection() {
 
   return (
     <section className="py-20 md:py-28">
-      {/* Heading */}
-      <div className="mb-10 md:mb-12 max-w-2xl">
-        <h2 className="font-headline leading-tight tracking-[-0.02em] text-4xl md:text-5xl">
-          Tanzania,{" "}
-<span className="italic text-primary">all in one place</span>
-        </h2>
-        <p className="mt-4 text-base text-on-surface-variant">
-          Eight places, all reached from Stone Town by light aircraft, road or boat. Select a pin
-          to open that place.
-        </p>
+      <div className="max-w-6xl mx-auto px-6 md:px-8">
+        {/* Heading */}
+        <div className="mb-10 md:mb-12 max-w-2xl">
+          <h2 className="font-headline leading-tight tracking-[-0.02em] text-4xl md:text-5xl">
+            Tanzania,{" "}
+            <span className="italic text-primary">all in one place</span>
+          </h2>
+          <p className="mt-4 text-base text-on-surface-variant">
+            Eight places, all reached from Stone Town by light aircraft, road or
+            boat. Select a pin to open that place.
+          </p>
+        </div>
       </div>
-
-      {/* Map container */}
-      <div
-        className="relative rounded-2xl overflow-hidden border border-on-surface/8"
-        style={{ height: 580, isolation: "isolate" }}
-      >
-        <MapContainer
-          center={TANZANIA_CENTER}
-          zoom={6}
-          minZoom={5}
-          maxZoom={13}
-          maxBounds={TANZANIA_BOUNDS}
-          maxBoundsViscosity={0.75}
-          className="h-full w-full"
-          zoomControl
-          scrollWheelZoom
-          attributionControl={false}
+      <div className="max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12">
+        {/* Map container */}
+        <div
+          className="relative rounded-2xl overflow-hidden border border-on-surface/8"
+          style={{ height: 580, isolation: "isolate" }}
         >
-          <TileLayer
-            url="https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png"
-            subdomains="abcd"
-            maxZoom={20}
-          />
-          {ROUTES.map((r) => (
-            <Polyline
-              key={r.id}
-              positions={r.points}
-              pathOptions={{
-                color: r.id === "grand-safari" ? "#e8c15a" : "#8fbcb5",
-                weight: 1.5,
-                opacity: 0.8,
-                dashArray: "4 6",
-                className: "map-route",
-              }}
+          <MapContainer
+            center={TANZANIA_CENTER}
+            zoom={6}
+            minZoom={5}
+            maxZoom={13}
+            maxBounds={TANZANIA_BOUNDS}
+            maxBoundsViscosity={0.75}
+            className="h-full w-full"
+            zoomControl
+            scrollWheelZoom
+            attributionControl={false}
+          >
+            <TileLayer
+              url="https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png"
+              subdomains="abcd"
+              maxZoom={20}
             />
-          ))}
-          {destinations.map((dest) => (
-            <DestinationMarker
-              key={dest.id}
-              dest={dest}
-              onNavigate={navigate}
-            />
-          ))}
-        </MapContainer>
+            {ROUTES.map((r) => (
+              <Polyline
+                key={r.id}
+                positions={r.points}
+                pathOptions={{
+                  color: r.id === "grand-safari" ? "#e8c15a" : "#8fbcb5",
+                  weight: 1.5,
+                  opacity: 0.8,
+                  dashArray: "4 6",
+                  className: "map-route",
+                }}
+              />
+            ))}
+            {destinations.map((dest) => (
+              <DestinationMarker
+                key={dest.id}
+                dest={dest}
+                onNavigate={navigate}
+              />
+            ))}
+          </MapContainer>
 
-        <Legend />
+          <Legend />
 
-        {/* Attribution */}
-        <p className="absolute bottom-2 right-3 z-[1000] text-xs text-outline select-none pointer-events-none">
-          © OpenStreetMap contributors · © CARTO
-        </p>
+          {/* Attribution */}
+          <p className="absolute bottom-2 right-3 z-[1000] text-xs text-outline select-none pointer-events-none">
+            © OpenStreetMap contributors · © CARTO
+          </p>
+        </div>
       </div>
     </section>
   );
