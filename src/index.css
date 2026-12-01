@@ -521,7 +521,51 @@
   animation: menu-fade 0.45s var(--ease-out) both;
 }
 
+/* Hero headline: each word rises out of its own line mask, then a gold route
+   line draws under the highlighted phrase */
+@keyframes word-up {
+  from { transform: translateY(110%); }
+  to { transform: none; }
+}
+@keyframes underline-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* room for descenders and italic overhang inside the mask */
+  padding: 0 0.08em 0.14em 0;
+  margin: 0 -0.08em -0.14em 0;
+}
+.word-in {
+  display: inline-block;
+  animation: word-up 0.95s var(--ease-out) both;
+  animation-delay: calc(0.95s + var(--w, 0) * 0.07s);
+}
+.hero-highlight {
+  position: relative;
+  white-space: nowrap;
+}
+.hero-highlight::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0.12em;
+  bottom: 0.02em;
+  height: 2px;
+  background: var(--color-primary);
+  transform-origin: left;
+  animation: underline-draw 0.9s var(--ease-out) both;
+  animation-delay: 1.55s;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .word-in,
+  .hero-highlight::after {
+    animation: none !important;
+  }
   .menu-overlay,
   .menu-overlay .menu-inner,
   .menu-overlay .menu-line,

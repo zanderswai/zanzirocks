@@ -55,7 +55,15 @@ const reviews = [
 
 // ─── Dot ──────────────────────────────────────────────────────────────────────
 
-function Dot({ active, index, onClick }: { active: boolean; index: number; onClick: () => void }) {
+function Dot({
+  active,
+  index,
+  onClick,
+}: {
+  active: boolean;
+  index: number;
+  onClick: () => void;
+}) {
   return (
     <button
       onClick={onClick}
@@ -76,7 +84,8 @@ function ReviewCard({ review }: { review: Review }) {
   return (
     <figure className="h-full flex flex-col rounded-2xl bg-surface-container-low border border-on-surface/8 p-6 md:p-8">
       <p className="font-mono text-xs text-outline">
-        <span className="text-on-surface-variant">{review.stars}.0/5</span> · {review.package}
+        <span className="text-on-surface-variant">{review.stars}.0/5</span> ·{" "}
+        {review.package}
       </p>
       <blockquote className="mt-5 font-headline text-xl md:text-[22px] text-on-surface leading-snug">
         &ldquo;{review.quote}&rdquo;
@@ -88,7 +97,9 @@ function ReviewCard({ review }: { review: Review }) {
           </AvatarFallback>
         </Avatar>
         <div className="flex flex-col min-w-0">
-          <span className="text-sm text-on-surface truncate">{review.name}</span>
+          <span className="text-sm text-on-surface truncate">
+            {review.name}
+          </span>
           <span className="text-xs text-outline">{review.country}</span>
         </div>
       </figcaption>
@@ -108,82 +119,91 @@ export default function CollectiveEchoSection() {
     setCurrent(api.selectedScrollSnap());
     const onSelect = () => setCurrent(api.selectedScrollSnap());
     api.on("select", onSelect);
-    return () => { api.off("select", onSelect); };
+    return () => {
+      api.off("select", onSelect);
+    };
   }, [api]);
 
   return (
     <section className="py-20 md:py-28" aria-label="Guest reviews">
-      {/* Heading */}
-      <div className="mb-10 md:mb-12 max-w-2xl">
-        <p className="font-mono text-xs text-outline mb-3">500+ trips run</p>
-        <h2 className="font-headline leading-tight tracking-[-0.02em] text-4xl md:text-5xl">
-          You don't have to take{" "}
-<span className="italic text-primary">our word for it</span>
-        </h2>
-        <p className="mt-4 text-base text-on-surface-variant">
-          Over 500 travellers have gone from beach to bush with us. Here is what a few of them
-          wrote afterwards.
-        </p>
-      </div>
-
-      {/* Carousel */}
-      <Carousel
-        setApi={setApi}
-        opts={{ loop: true, align: "start" }}
-        aria-label="Guest review carousel"
-        aria-roledescription="carousel"
-        className="w-full"
-      >
-        <CarouselContent className="-ml-4">
-          {reviews.map((review, i) => (
-            <CarouselItem
-              key={review.id}
-              className="pl-4 basis-full sm:basis-[85%] md:basis-1/2 lg:basis-1/3"
-              aria-label={`Review ${i + 1} of ${count} by ${review.name}`}
-              aria-roledescription="slide"
-            >
-              <ReviewCard review={review} />
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-
-        {/* Controls */}
-        <div className="flex items-center justify-between mt-8 px-1">
-          {/* Dot indicators */}
-          <div className="flex items-center gap-2" role="tablist" aria-label="Review slides">
-            {reviews.map((_, i) => (
-              <Dot
-                key={i}
-                index={i}
-                active={i === current}
-                onClick={() => api?.scrollTo(i)}
-              />
-            ))}
-          </div>
-
-          {/* Prev / Next */}
-          <div className="flex gap-2">
-            <Button
-              variant="outline"
-              size="icon-sm"
-              onClick={() => api?.scrollPrev()}
-              className="rounded-lg border-on-surface/12 bg-transparent hover:bg-surface-container transition-colors"
-              aria-label="Previous review"
-            >
-              <RiArrowLeftLine aria-hidden="true" />
-            </Button>
-            <Button
-              variant="outline"
-              size="icon-sm"
-              onClick={() => api?.scrollNext()}
-              className="rounded-lg border-on-surface/12 bg-transparent hover:bg-surface-container transition-colors"
-              aria-label="Next review"
-            >
-              <RiArrowRightLine aria-hidden="true" />
-            </Button>
-          </div>
+      <div className="max-w-6xl mx-auto px-6 md:px-8">
+        {/* Heading */}
+        <div className="mb-10 md:mb-12 max-w-2xl">
+          <p className="font-mono text-xs text-outline mb-3">500+ trips run</p>
+          <h2 className="font-headline leading-tight tracking-[-0.02em] text-4xl md:text-5xl">
+            You don't have to take{" "}
+            <span className="italic text-primary">our word for it</span>
+          </h2>
+          <p className="mt-4 text-base text-on-surface-variant">
+            Over 500 travellers have gone from beach to bush with us. Here is
+            what a few of them wrote afterwards.
+          </p>
         </div>
-      </Carousel>
+      </div>
+      <div className="max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12">
+        {/* Carousel */}
+        <Carousel
+          setApi={setApi}
+          opts={{ loop: true, align: "start" }}
+          aria-label="Guest review carousel"
+          aria-roledescription="carousel"
+          className="w-full"
+        >
+          <CarouselContent className="-ml-4">
+            {reviews.map((review, i) => (
+              <CarouselItem
+                key={review.id}
+                className="pl-4 basis-full sm:basis-[85%] md:basis-1/2 lg:basis-1/3"
+                aria-label={`Review ${i + 1} of ${count} by ${review.name}`}
+                aria-roledescription="slide"
+              >
+                <ReviewCard review={review} />
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+
+          {/* Controls */}
+          <div className="flex items-center justify-between mt-8 px-1">
+            {/* Dot indicators */}
+            <div
+              className="flex items-center gap-2"
+              role="tablist"
+              aria-label="Review slides"
+            >
+              {reviews.map((_, i) => (
+                <Dot
+                  key={i}
+                  index={i}
+                  active={i === current}
+                  onClick={() => api?.scrollTo(i)}
+                />
+              ))}
+            </div>
+
+            {/* Prev / Next */}
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                size="icon-sm"
+                onClick={() => api?.scrollPrev()}
+                className="rounded-lg border-on-surface/12 bg-transparent hover:bg-surface-container transition-colors"
+                aria-label="Previous review"
+              >
+                <RiArrowLeftLine aria-hidden="true" />
+              </Button>
+              <Button
+                variant="outline"
+                size="icon-sm"
+                onClick={() => api?.scrollNext()}
+                className="rounded-lg border-on-surface/12 bg-transparent hover:bg-surface-container transition-colors"
+                aria-label="Next review"
+              >
+                <RiArrowRightLine aria-hidden="true" />
+              </Button>
+            </div>
+          </div>
+        </Carousel>
+      </div>
     </section>
   );
 }
