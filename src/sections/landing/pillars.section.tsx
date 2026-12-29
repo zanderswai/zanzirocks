@@ -167,7 +167,9 @@ function Dot({ active, onClick }: { active: boolean; onClick: () => void }) {
 
 // ─── Section ──────────────────────────────────────────────────────────────────
 
-const SLIDE_H = "h-[70vh] md:h-[82vh]";
+// Phones: slides grow to fit their text (never shorter than 70vh, all the same
+// height because the track stretches its items). Desktop: a fixed 82vh frame.
+const SLIDE_H = "min-h-[70vh] md:min-h-0 md:h-[82vh]";
 
 export default function PillarsSection() {
   const [api, setApi] = useState<CarouselApi>();
@@ -207,7 +209,7 @@ export default function PillarsSection() {
               {destinations.map((dest, i) => (
                 <CarouselItem
                   key={dest.id}
-                  className="pl-0 relative h-full"
+                  className="pl-0 relative flex flex-col md:h-full"
                   aria-label={`Slide ${i + 1}: ${dest.name}`}
                 >
                   {/* Background image */}
@@ -223,7 +225,7 @@ export default function PillarsSection() {
                   <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/20 to-transparent" />
 
                   {/* Slide content */}
-                  <div className="absolute inset-0 flex flex-col justify-end px-8 md:px-16 pb-28 md:pb-32 max-w-3xl">
+                  <div className="relative flex-1 md:absolute md:inset-0 flex flex-col justify-end px-6 md:px-16 pt-40 md:pt-0 pb-24 md:pb-32 max-w-3xl">
                     <p className="font-mono text-xs text-white/70 mb-4">
                       {TYPE_LABELS[dest.type]} ·{" "}
                       {formatCoords(
@@ -272,7 +274,7 @@ export default function PillarsSection() {
             </CarouselContent>
 
             {/* Bottom navigation bar */}
-            <div className="absolute bottom-0 inset-x-0 flex items-center justify-between px-8 md:px-16 py-6 z-10">
+            <div className="absolute bottom-0 inset-x-0 flex items-center justify-between gap-3 px-6 md:px-16 py-6 z-10">
               {/* Slide counter */}
               <span className="font-mono text-xs text-white/60 tabular-nums select-none">
                 {String(current + 1).padStart(2, "0")}

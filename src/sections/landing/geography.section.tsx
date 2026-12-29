@@ -1,8 +1,9 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import type React from "react";
 import { useNavigate } from "react-router-dom";
 import {
   MapContainer,
-  TileLayer,
+  GeoJSON,
   Marker,
   Tooltip as MapTooltip,
   Polyline,
@@ -10,8 +11,58 @@ import {
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { formatCoords } from "@/lib/coords";
+// Self-hosted base map (Natural Earth borders, OpenStreetMap lakes), built by
+// scripts/build-map-data.py. Replaces CARTO tiles, which now require an API key.
+import eastAfrica from "@/data/east-africa.json";
 
 type DestType = "safari" | "island" | "gateway";
+
+// ─── Base map ─────────────────────────────────────────────────────────────────
+
+const BASE = eastAfrica as unknown as React.ComponentProps<typeof GeoJSON>["data"];
+
+/** Tanzania in a warm sand-dark, neighbours one step quieter, water as the page. */
+const baseStyle: L.StyleFunction = (feature) => {
+  const p = (feature?.properties ?? {}) as { kind?: string; focus?: boolean };
+  if (p.kind === "lake") {
+    return { stroke: true, color: "#2c3335", weight: 0.75, fillColor: "#101416", fillOpacity: 1 };
+  }
+  if (p.focus) {
+    return { stroke: true, color: "#6b6353", weight: 1, fillColor: "#27231d", fillOpacity: 1 };
+  }
+  return { stroke: true, color: "#3a352d", weight: 0.75, fillColor: "#1c1a16", fillOpacity: 1 };
+};
+
+/** Faint 2° graticule, field-journal style. */
+const GRATICULE: [number, number][][] = [
+  ...[-18, -16, -14, -12, -10, -8, -6, -4, -2, 0, 2, 4].map((lat) => [
+    [lat, 17] as [number, number],
+    [lat, 54] as [number, number],
+  ]),
+  ...[18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52].map((lng) => [
+    [-19, lng] as [number, number],
+    [5, lng] as [number, number],
+  ]),
+];
+
+/** A few quiet place names so the outline reads as a map. */
+const MAP_LABELS: { text: string; at: [number, number]; sea?: boolean }[] = [
+  { text: "Indian Ocean", at: [-9.6, 41.6], sea: true },
+  { text: "Lake Victoria", at: [-1.1, 32.9], sea: true },
+  { text: "Lake Tanganyika", at: [-6.9, 29.35], sea: true },
+  { text: "Lake Nyasa", at: [-11.4, 34.45], sea: true },
+  { text: "Kenya", at: [-0.9, 37.6] },
+  { text: "Mozambique", at: [-12.2, 38.2] },
+  { text: "Zambia", at: [-11.6, 30.6] },
+  { text: "DR Congo", at: [-4.1, 27.6] },
+];
+
+const labelIcon = (text: string, sea?: boolean) =>
+  L.divIcon({
+    className: "",
+    html: `<span class="map-label${sea ? " map-label--sea" : ""}">${text}</span>`,
+    iconSize: [0, 0],
+  });
 
 type MapDest = {
   id: string;
@@ -127,6 +178,8 @@ const ROUTES: { id: string; label: string; points: [number, number][] }[] = [
 const LEGEND_TYPES: DestType[] = ["safari", "island", "gateway"];
 
 const TANZANIA_CENTER: [number, number] = [-6.3, 35.0];
+/** Phones open one zoom level out, centred between the parks and the islands. */
+const DESTINATIONS_CENTER: [number, number] = [-5.6, 36.8];
 const TANZANIA_BOUNDS: [[number, number], [number, number]] = [
   [-13, 28],
   [0, 43],
@@ -198,6 +251,10 @@ function DestinationMarker({ dest, onNavigate }: MarkerProps) {
 // ─── Section ──────────────────────────────────────────────────────────────────
 
 export default function GeographySection() {
+  // Read once on mount: the map's initial view only.
+  const [narrow] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches,
+  );
   const navigate = useNavigate();
 
   return (
@@ -222,10 +279,10 @@ export default function GeographySection() {
           style={{ height: 580, isolation: "isolate" }}
         >
           <MapContainer
-            center={TANZANIA_CENTER}
-            zoom={6}
-            minZoom={5}
-            maxZoom={13}
+            center={narrow ? DESTINATIONS_CENTER : TANZANIA_CENTER}
+            zoom={narrow ? 5 : 6}
+            minZoom={narrow ? 5 : 6}
+            maxZoom={9}
             maxBounds={TANZANIA_BOUNDS}
             maxBoundsViscosity={0.75}
             className="h-full w-full"
@@ -233,11 +290,24 @@ export default function GeographySection() {
             scrollWheelZoom
             attributionControl={false}
           >
-            <TileLayer
-              url="https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png"
-              subdomains="abcd"
-              maxZoom={20}
-            />
+            {GRATICULE.map((line, i) => (
+              <Polyline
+                key={`g${i}`}
+                positions={line}
+                interactive={false}
+                pathOptions={{ color: "#ede8df", opacity: 0.05, weight: 1 }}
+              />
+            ))}
+            <GeoJSON data={BASE} style={baseStyle} interactive={false} />
+            {MAP_LABELS.map((l) => (
+              <Marker
+                key={l.text}
+                position={l.at}
+                icon={labelIcon(l.text, l.sea)}
+                interactive={false}
+                keyboard={false}
+              />
+            ))}
             {ROUTES.map((r) => (
               <Polyline
                 key={r.id}
@@ -264,7 +334,7 @@ export default function GeographySection() {
 
           {/* Attribution */}
           <p className="absolute bottom-2 right-3 z-[1000] text-xs text-outline select-none pointer-events-none">
-            © OpenStreetMap contributors · © CARTO
+            Natural Earth · © OpenStreetMap contributors
           </p>
         </div>
       </div>
