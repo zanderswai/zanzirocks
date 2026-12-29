@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-/* @import '@porsche-design-system/components-react/tailwindcss'; */
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/newsreader";
@@ -223,7 +222,8 @@
 /* ─── Leaflet map ─────────────────────────────────────────────────────────── */
 
 .leaflet-container {
-  background: #14120f;
+  /* the sea: a cool step away from the warm land */
+  background: #101416;
   font-family: inherit;
   cursor: grab;
 }
@@ -306,6 +306,25 @@
 }
 
 /* ─── Map tooltip ─────────────────────────────────────────────────────────── */
+
+/* Base-map place names */
+.map-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: rgb(237 232 223 / 32%);
+  pointer-events: none;
+}
+.map-label--sea {
+  font-family: var(--font-headline);
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0;
+  color: rgb(143 188 181 / 45%);
+}
 
 .leaflet-tooltip.map-tooltip {
   background: rgba(31, 28, 24, 0.96) !important;

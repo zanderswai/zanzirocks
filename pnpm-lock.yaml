@@ -35,9 +35,6 @@ importers:
       '@phosphor-icons/react':
         specifier: ^2.1.10
         version: 2.1.10(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@porsche-design-system/components-react':
-        specifier: ^3.33.0
-        version: 3.35.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(tailwindcss@4.3.0)
       '@remixicon/react':
         specifier: ^4.9.0
         version: 4.9.0(react@19.2.6)
@@ -551,40 +548,6 @@ packages:
     peerDependencies:
       react: '>= 16.8'
       react-dom: '>= 16.8'
-
-  '@porsche-design-system/components-js@3.35.0':
-    resolution: {integrity: sha512-rS2ieaA0o9nskDP3Y4uo/SjhxeaWEb5ZVWtS12FpOZh1/R4IrocBiIXKW7PlXDzQeKMgiTPUZ/nGnj3J6pzEWA==}
-    peerDependencies:
-      ag-grid-community: '>= 35.0.0 <36.0.0'
-      ag-grid-enterprise: '>= 35.0.0 <36.0.0'
-      tailwindcss: '>= 4.0.0 <5.0.0'
-    peerDependenciesMeta:
-      ag-grid-community:
-        optional: true
-      ag-grid-enterprise:
-        optional: true
-      tailwindcss:
-        optional: true
-
-  '@porsche-design-system/components-react@3.35.0':
-    resolution: {integrity: sha512-B1mN7Wm/N8fFyLNOjUxuFjIYdIOXKSSoEuBibR9t+pDKL5YPFWC9tzb2yt8m/ck3qozwfhREL/eqlGR/cSbHJQ==}
-    hasBin: true
-    peerDependencies:
-      ag-grid-community: '>= 35.0.0 <36.0.0'
-      ag-grid-enterprise: '>= 35.0.0 <36.0.0'
-      ag-grid-react: '>= 35.0.0 <36.0.0'
-      react: '>=19.0.0 <20.0.0'
-      react-dom: '>=19.0.0 <20.0.0'
-      tailwindcss: '>= 4.0.0 <5.0.0'
-    peerDependenciesMeta:
-      ag-grid-community:
-        optional: true
-      ag-grid-enterprise:
-        optional: true
-      ag-grid-react:
-        optional: true
-      tailwindcss:
-        optional: true
 
   '@radix-ui/number@1.1.1':
     resolution: {integrity: sha512-MkKCwxlXTgz6CFoJx3pCwn07GKp36+aZyu/u2Ln2VrA5DcdyCZkASEDBTd8x5whTQQL5CiYf4prXKLcgQdv29g==}
@@ -3937,18 +3900,6 @@ snapshots:
     dependencies:
       react: 19.2.6
       react-dom: 19.2.6(react@19.2.6)
-
-  '@porsche-design-system/components-js@3.35.0(tailwindcss@4.3.0)':
-    optionalDependencies:
-      tailwindcss: 4.3.0
-
-  '@porsche-design-system/components-react@3.35.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(tailwindcss@4.3.0)':
-    dependencies:
-      '@porsche-design-system/components-js': 3.35.0(tailwindcss@4.3.0)
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
-    optionalDependencies:
-      tailwindcss: 4.3.0
 
   '@radix-ui/number@1.1.1': {}
 
